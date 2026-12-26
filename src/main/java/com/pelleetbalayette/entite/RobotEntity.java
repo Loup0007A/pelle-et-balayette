@@ -45,6 +45,9 @@ public class RobotEntity extends Machine {
     /** Rayon d'action autour de la base. */
     public static final double RAYON = 12;
 
+    /** Trace pour les tests en jeu. */
+    private static final boolean TRACE = Boolean.getBoolean("pelleetbalayette.selftest");
+
     /** Null jusqu'au premier tick d'un robot apparu sans passer par l'objet (commande, distributeur…). */
     private BlockPos base;
     /** Le bac est une pelle : même stockage, même sauvegarde. */
@@ -188,6 +191,10 @@ public class RobotEntity extends Machine {
         public void tick() {
             if (!(level() instanceof ServerLevel server)) return;
             if (base == null) base = blockPosition();
+            if (TRACE && tickCount % 10 == 0) {
+                PelleEtBalayette.LOGGER.info("[SELFTEST] robot {} {} etat={} cible={} d={} chemin={} ignores={} piles={} progres={} base={}", tickCount, position(), etat(),
+                    cible == null ? null : cible.position(), cible == null ? -1 : distanceTo(cible), getNavigation().getPath() == null ? null : getNavigation().getPath().getTarget(), ignores, contenu().size(), sansProgres, base);
+            }
             switch (etat()) {
                 case MENAGE -> menage(server);
                 case RETOUR -> retour(server);
