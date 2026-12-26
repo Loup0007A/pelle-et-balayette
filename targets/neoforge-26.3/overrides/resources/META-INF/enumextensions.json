@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "PELLE_ET_BALAYETTE_BALAYER",
+      "constructor": "(ZZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "com/pelleetbalayette/client/PosesBras",
+        "field": "BALAYER"
+      }
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "PELLE_ET_BALAYETTE_LISSER",
+      "constructor": "(ZZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "com/pelleetbalayette/client/PosesBras",
+        "field": "LISSER"
+      }
+    }
+  ]
+}

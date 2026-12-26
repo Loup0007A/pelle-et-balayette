@@ -55,8 +55,7 @@ public abstract class OutilMaintenu extends Item {
         }
     }
 
-    // Pas d'animation d'usage du jeu : vu de l'extérieur, le bras reste bas et donne un coup à chaque geste ;
-    // à la première personne, HandAnimations s'occupe de tout.
+    // Pas d'animation d'usage du jeu : HandAnimations (première personne) et PosesBras (vu de l'extérieur) font tout.
 
     //#if mc26
     //$$ @Override

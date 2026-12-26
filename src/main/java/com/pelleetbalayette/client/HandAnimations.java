@@ -33,6 +33,12 @@ public class HandAnimations implements IClientItemExtensions {
     }
     //#endif
 
+    /** Vu de l'extérieur : le bras balaie ou lisse vraiment. */
+    @Override
+    public net.minecraft.client.model.HumanoidModel.ArmPose getArmPose(net.minecraft.world.entity.LivingEntity entity, InteractionHand hand, ItemStack stack) {
+        return PosesBras.de(entity, hand, stack);
+    }
+
     private boolean geste(PoseStack pose, Player player, HumanoidArm arm, ItemStack stack, float pt, float equip, float swing) {
         int cote = arm == HumanoidArm.RIGHT ? 1 : -1;
         int i = cote > 0 ? 0 : 1;

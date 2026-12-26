@@ -41,6 +41,9 @@ public final class ServerSelfTest {
         run(server, "op " + name);
         run(server, "gamemode creative " + name);
         run(server, "time set 6000");
+        // Le nom de la règle a changé en 26.x ; l'autre commande est simplement refusée.
+        run(server, "gamerule sendCommandFeedback false");
+        run(server, "gamerule send_command_feedback false");
         run(server, "weather clear 999999");
         run(server, "tp " + name + " 0.5 -60 0.5 0 35");
         run(server, "fill -10 -60 -8 44 -53 16 air");

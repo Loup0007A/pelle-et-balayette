@@ -30,7 +30,7 @@ grep -E "\[SELFTEST\]|Exception|ERROR" "$OUT/selftest.log" | head -50
 
 # ---- Client ----
 mkdir -p client/mods && cp "$JAR" client/mods/
-printf 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nsoundCategory_master:0.0\nnarrator:0\nguiScale:3\nskipMultiplayerWarning:true\njoinedFirstServer:true\nrenderDistance:8\nchatVisibility:2\n' > client/options.txt
+printf 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nsoundCategory_master:0.0\nnarrator:0\nguiScale:3\nskipMultiplayerWarning:true\njoinedFirstServer:true\nrenderDistance:8\n' > client/options.txt
 # Minecraft 26.x : choix du moteur de rendu (opengl / vulkan), BACKEND vide = valeur par défaut du jeu
 [ -n "${BACKEND:-}" ] && echo "preferredGraphicsBackend:${BACKEND}" >> client/options.txt
 # Sous Xvfb, GLX ne propose pas de visuel « sRGB » demandé par 26.x : on passe SDL par EGL

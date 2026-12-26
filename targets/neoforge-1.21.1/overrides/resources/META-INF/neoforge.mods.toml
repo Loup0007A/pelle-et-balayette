@@ -9,6 +9,7 @@ version="${version}"
 displayName="Pelle & Balayette"
 authors="Loup0007A"
 displayURL="https://github.com/Loup0007A/pelle-et-balayette"
+enumExtensions="META-INF/enumextensions.json"
 logoFile="pelle_et_balayette_logo.png"
 description='''
 Real cleaning tools in 3D: hand brush, dustpan, floor polisher, trash can, robot vacuum and ride-on sweeper.

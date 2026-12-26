@@ -73,7 +73,6 @@ public class BalayetteItem extends OutilMaintenu {
             if (dust) poussiere(level, player, new Vec3(at.x, sol.pos().getY() + 1.1, at.z), pile, duo ? other : ItemStack.EMPTY);
         }
 
-        Compat.swing(player, hand);
         // La balayette ne s'use que lorsqu'elle sert vraiment.
         if (touched > 0 || dust) {
             Compat.wear(brush, player, hand);
