@@ -293,6 +293,7 @@ public final class ClientSelfTest {
         // Il patrouille à vide 15 s, puis rentre se vider : vérifié côté serveur.
         step(700, () -> {
             shot("39_robot_rentre");
+            check(objetsPres(-5.5, 7, 5) == 0, "le robot n'a rien laissé (reste " + objetsPres(-5.5, 7, 5) + ")");
             PelleEtBalayette.LOGGER.info("[CLIENTTEST] RESULT: {}", failures == 0 ? "OK" : "ÉCHEC (" + failures + ")");
         });
         step(5, () -> mc().stop());

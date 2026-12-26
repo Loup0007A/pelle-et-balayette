@@ -225,9 +225,9 @@ public class RobotEntity extends Machine {
                 if (d < meilleure - 0.05) {
                     meilleure = d;
                     sansProgres = 0;
-                } else if (++sansProgres > 50) {
-                    // Bloqué : on oublie cet objet une minute.
-                    ignores.put(cible.getId(), server.getGameTime() + 1200);
+                } else if (++sansProgres > 80) {
+                    // Bloqué : on oublie cet objet un quart de minute, puis on retente.
+                    ignores.put(cible.getId(), server.getGameTime() + 300);
                     cible = null;
                     getNavigation().stop();
                     return;
@@ -270,7 +270,7 @@ public class RobotEntity extends Machine {
 
         private void rentrer() {
             etat(RETOUR);
-            retour = 0;
+            retour = sansProgres = 0;
             cible = null;
             recalcul = 0;
         }
@@ -299,7 +299,8 @@ public class RobotEntity extends Machine {
 
         /** Suit un chemin jusqu'à la case, puis finit tout droit : un chemin s'arrête à un demi-bloc du but. */
         private void aller(Vec3 but, double distance) {
-            if (distance < 2.2) {
+            // Coincé en ligne droite (angle de mur) : on repasse par un vrai chemin pour contourner.
+            if (distance < 2.2 && sansProgres < 15) {
                 getNavigation().stop();
                 getMoveControl().setWantedPosition(but.x, but.y, but.z, 1.0);
             } else if (--recalcul <= 0) {
