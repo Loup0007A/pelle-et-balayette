@@ -263,7 +263,9 @@ public final class ClientSelfTest {
             mc().options.keyUp.setDown(false);
             mc().options.keyRight.setDown(false);
         });
-        step(25, () -> mc().options.keyShift.setDown(true));
+        step(20, () -> { camera(CameraType.THIRD_PERSON_BACK); look(balayeuse.getYRot() + 90, 12); });
+        step(8, () -> shot("35_conducteur_de_profil"));
+        step(5, () -> mc().options.keyShift.setDown(true));
         step(12, () -> {
             mc().options.keyShift.setDown(false);
             camera(CameraType.FIRST_PERSON);
@@ -272,24 +274,25 @@ public final class ClientSelfTest {
             float cap = (float) Math.toDegrees(Math.atan2(-(balayeuse.getX() - mc().player.getX()), balayeuse.getZ() - mc().player.getZ()));
             look(cap, 25);
         });
-        step(15, () -> shot("35_balayeuse_garee"));
+        step(15, () -> shot("36_balayeuse_garee"));
 
         // Robot : coffre collé à sa base
         step(2, () -> {
             commande("setblock -6 -60 11 chest[facing=north]");
             commande("summon pelle_et_balayette:robot -5.5 -60 10.5");
             for (int i = 0; i < 5; i++) objet(new String[]{"apple", "bread", "coal", "stick", "diamond"}[i], -7.5 + i * 1.1, 6.0 + (i % 2) * 0.9);
-            commande("tp @s -5.5 -60 14.5 180 40");
+            commande("tp @s -5.5 -60 1.5 0 22");
         });
-        step(30, () -> { shot("36_robot"); robotDepart = objetsPres(-5.5, 7, 5); });
-        step(260, () -> {
+        step(30, () -> { shot("37_robot"); robotDepart = objetsPres(-5.5, 7, 5); });
+        step(70, () -> shot("37b_robot_en_route"));
+        step(230, () -> {
             int reste = objetsPres(-5.5, 7, 5);
             check(robotDepart >= 4 && reste <= 1, "le robot ramasse (" + robotDepart + " -> " + reste + ")");
-            shot("37_robot_au_travail");
+            shot("38_robot_au_travail");
         });
         // Il patrouille à vide 15 s, puis rentre se vider : vérifié côté serveur.
         step(700, () -> {
-            shot("38_robot_rentre");
+            shot("39_robot_rentre");
             PelleEtBalayette.LOGGER.info("[CLIENTTEST] RESULT: {}", failures == 0 ? "OK" : "ÉCHEC (" + failures + ")");
         });
         step(5, () -> mc().stop());

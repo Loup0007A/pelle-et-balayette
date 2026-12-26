@@ -82,7 +82,7 @@ public class BalayetteItem extends OutilMaintenu {
     }
 
     private static void poussiere(ServerLevel level, Player player, Vec3 at, Vec3 pile, ItemStack pan) {
-        level.sendParticles(ParticleTypes.POOF, at.x, at.y, at.z, 5, 0.15, 0.05, 0.15, 0.01);
+        level.sendParticles(ParticleTypes.POOF, at.x, at.y, at.z, 2, 0.1, 0.05, 0.15, 0.01);
         ItemStack dust = new ItemStack(PelleEtBalayette.POUSSIERE.get());
         if (!pan.isEmpty()) {
             List<ItemStack> contents = Compat.contents(pan);

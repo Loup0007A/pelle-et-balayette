@@ -548,6 +548,12 @@ def blocs():
     d = MODELS['poubelle']
     cuve = model_json({**d, 'elements': MESHES['poubelle']['corps'][1]})
     cuve.pop('display')
+    # 26.x : un modèle de bloc ne peut prendre ses textures que dans l'atlas des blocs
+    os.makedirs(os.path.join(ASSETS, 'textures/block'), exist_ok=True)
+    for k, v in cuve['textures'].items():
+        nom = v.split('/')[-1]
+        texture(nom).save(os.path.join(ASSETS, 'textures/block', nom + '.png'))
+        cuve['textures'][k] = f'{ID}:block/{nom}'
     write(os.path.join(ASSETS, 'models/block/poubelle.json'), cuve)
     tours = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
     write(os.path.join(ASSETS, 'blockstates/poubelle.json'),

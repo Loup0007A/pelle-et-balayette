@@ -16,6 +16,11 @@ public final class ClientInit {
         //#if neoforge
         //$$ modBus.addListener(ClientInit::extensions);
         //$$ net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(ClientEvents.class);
+        //#if mc26
+        //$$ // En 26.x le jeu n'existe pas encore ici : le test s'inscrit au démarrage du client.
+        //$$ modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) ->
+        //$$     net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(com.pelleetbalayette.debug.ClientSelfTest.class));
+        //#endif
         //#else
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(ClientEvents.class);
         //#endif

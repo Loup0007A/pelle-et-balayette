@@ -58,7 +58,7 @@ public class RobotEntity extends Machine {
     }
 
     public static AttributeSupplier.Builder attributs() {
-        return createMobAttributes().add(Attributes.MAX_HEALTH, 6).add(Attributes.MOVEMENT_SPEED, 0.17).add(Attributes.FOLLOW_RANGE, 24);
+        return createMobAttributes().add(Attributes.MAX_HEALTH, 6).add(Attributes.MOVEMENT_SPEED, 0.2).add(Attributes.FOLLOW_RANGE, 24);
     }
 
     public byte etat() {
@@ -230,11 +230,7 @@ public class RobotEntity extends Machine {
                     getNavigation().stop();
                     return;
                 }
-                if (--recalcul <= 0) {
-                    recalcul = 10;
-                    if (d < 2.2) getMoveControl().setWantedPosition(cible.getX(), cible.getY(), cible.getZ(), 1.0);
-                    else getNavigation().moveTo(cible.getX(), cible.getY(), cible.getZ(), 1.0);
-                }
+                aller(cible.position(), d);
                 return;
             }
 
@@ -296,10 +292,17 @@ public class RobotEntity extends Machine {
                 }
                 return;
             }
-            if (--recalcul <= 0) {
+            aller(but, dx * dx + dz * dz);
+        }
+
+        /** Suit un chemin jusqu'à la case, puis finit tout droit : un chemin s'arrête à un demi-bloc du but. */
+        private void aller(Vec3 but, double distance) {
+            if (distance < 2.2) {
+                getNavigation().stop();
+                getMoveControl().setWantedPosition(but.x, but.y, but.z, 1.0);
+            } else if (--recalcul <= 0) {
                 recalcul = 10;
-                if (dx * dx + dz * dz < 2.2) getMoveControl().setWantedPosition(but.x, but.y, but.z, 0.8);
-                else getNavigation().moveTo(but.x, but.y, but.z, 1.0);
+                getNavigation().moveTo(but.x, but.y, but.z, 1.0);
             }
         }
     }

@@ -55,6 +55,9 @@ public abstract class OutilMaintenu extends Item {
         }
     }
 
+    // Pas d'animation d'usage du jeu : vu de l'extérieur, le bras reste bas et donne un coup à chaque geste ;
+    // à la première personne, HandAnimations s'occupe de tout.
+
     //#if mc26
     //$$ @Override
     //$$ public InteractionResult use(Level level, Player player, InteractionHand hand) {
@@ -63,7 +66,7 @@ public abstract class OutilMaintenu extends Item {
     //$$
     //$$ @Override
     //$$ public net.minecraft.world.item.ItemUseAnimation getUseAnimation(ItemStack stack) {
-    //$$     return net.minecraft.world.item.ItemUseAnimation.BRUSH;
+    //$$     return net.minecraft.world.item.ItemUseAnimation.NONE;
     //$$ }
     //#else
     @Override
@@ -74,7 +77,7 @@ public abstract class OutilMaintenu extends Item {
 
     @Override
     public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.BRUSH;
+        return UseAnim.NONE;
     }
     //#endif
 

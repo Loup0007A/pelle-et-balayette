@@ -1,12 +1,12 @@
 {
  "textures": {
-  "acier": "pelle_et_balayette:item/acier",
-  "caoutchouc": "pelle_et_balayette:item/caoutchouc",
-  "chassis": "pelle_et_balayette:item/chassis",
-  "plastique": "pelle_et_balayette:item/plastique",
-  "vert": "pelle_et_balayette:item/vert",
-  "vert_fonce": "pelle_et_balayette:item/vert_fonce",
-  "particle": "pelle_et_balayette:item/vert"
+  "acier": "pelle_et_balayette:block/acier",
+  "caoutchouc": "pelle_et_balayette:block/caoutchouc",
+  "chassis": "pelle_et_balayette:block/chassis",
+  "plastique": "pelle_et_balayette:block/plastique",
+  "vert": "pelle_et_balayette:block/vert",
+  "vert_fonce": "pelle_et_balayette:block/vert_fonce",
+  "particle": "pelle_et_balayette:block/vert"
  },
  "elements": [
   {
