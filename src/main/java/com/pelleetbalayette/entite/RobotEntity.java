@@ -45,10 +45,8 @@ public class RobotEntity extends Machine {
     /** Rayon d'action autour de la base. */
     public static final double RAYON = 12;
 
-    /** Trace pour les tests en jeu. */
-    private static final boolean TRACE = Boolean.getBoolean("pelleetbalayette.selftest");
-
-    private BlockPos base = BlockPos.ZERO;
+    /** Null jusqu'au premier tick d'un robot apparu sans passer par l'objet (commande, distributeur…). */
+    private BlockPos base;
     /** Le bac est une pelle : même stockage, même sauvegarde. */
     private ItemStack bac = ItemStack.EMPTY;
 
@@ -189,10 +187,7 @@ public class RobotEntity extends Machine {
         @Override
         public void tick() {
             if (!(level() instanceof ServerLevel server)) return;
-            if (TRACE && tickCount % 10 == 0) {
-                PelleEtBalayette.LOGGER.info("[SELFTEST] robot {} {} etat={} cible={} d={} chemin={} ignores={} piles={} progres={}", tickCount, position(), etat(),
-                    cible, cible == null ? -1 : distanceTo(cible), getNavigation().getPath(), ignores.size(), contenu().size(), sansProgres);
-            }
+            if (base == null) base = blockPosition();
             switch (etat()) {
                 case MENAGE -> menage(server);
                 case RETOUR -> retour(server);
@@ -360,7 +355,7 @@ public class RobotEntity extends Machine {
     //$$ protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
     //$$     super.addAdditionalSaveData(out);
     //$$     out.putByte("Etat", etat());
-    //$$     out.store("Base", BlockPos.CODEC, base);
+    //$$     if (base != null) out.store("Base", BlockPos.CODEC, base);
     //$$     if (!bac.isEmpty()) out.store("Bac", ItemStack.CODEC, bac);
     //$$ }
     //$$
@@ -368,7 +363,7 @@ public class RobotEntity extends Machine {
     //$$ protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
     //$$     super.readAdditionalSaveData(in);
     //$$     etat((byte) in.getIntOr("Etat", MENAGE));
-    //$$     base = in.read("Base", BlockPos.CODEC).orElse(blockPosition());
+    //$$     base = in.read("Base", BlockPos.CODEC).orElse(null);
     //$$     bac = in.read("Bac", ItemStack.CODEC).orElse(ItemStack.EMPTY);
     //$$ }
     //#else
@@ -376,7 +371,7 @@ public class RobotEntity extends Machine {
     public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putByte("Etat", etat());
-        tag.putLong("Base", base.asLong());
+        if (base != null) tag.putLong("Base", base.asLong());
         if (!bac.isEmpty()) tag.put("Bac", Compat.saveStack(bac, level()));
     }
 
@@ -384,7 +379,7 @@ public class RobotEntity extends Machine {
     public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("Etat")) etat(tag.getByte("Etat"));
-        base = tag.contains("Base") ? BlockPos.of(tag.getLong("Base")) : blockPosition();
+        base = tag.contains("Base") ? BlockPos.of(tag.getLong("Base")) : null;
         bac = tag.contains("Bac") ? Compat.loadStack(tag.getCompound("Bac"), level()) : ItemStack.EMPTY;
     }
     //#endif

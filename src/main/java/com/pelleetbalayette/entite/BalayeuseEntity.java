@@ -161,7 +161,9 @@ public class BalayeuseEntity extends Machine {
         Vec3 gauche = new Vec3(f.z, 0, -f.x);
         for (Vec3 dir : new Vec3[]{gauche, gauche.scale(-1), f.scale(-1), f}) {
             for (double dy : new double[]{0, 1, -1}) {
-                Vec3 at = position().add(dir.scale(1.35)).add(0, dy, 0);
+                // La boîte de collision ne tourne pas avec la machine : en biais, il faut s'écarter davantage.
+                double ecart = 1.25 / Math.max(Math.abs(dir.x), Math.abs(dir.z));
+                Vec3 at = position().add(dir.scale(ecart)).add(0, dy, 0);
                 AABB place = passenger.getBoundingBox().move(at.subtract(passenger.position()));
                 if (level().noCollision(passenger, place) && !level().noCollision(passenger, place.move(0, -0.6, 0))) return at;
             }
