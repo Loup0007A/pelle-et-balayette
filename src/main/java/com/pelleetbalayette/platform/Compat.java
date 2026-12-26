@@ -12,8 +12,10 @@ import net.minecraft.world.item.ItemStack;
 //$$ import net.minecraft.resources.Identifier;
 //$$ import net.minecraft.resources.ResourceKey;
 //#endif
+//#if forge
+import net.minecraft.nbt.CompoundTag;
+//#endif
 //#if mc1201
-//$$ import net.minecraft.nbt.CompoundTag;
 //$$ import net.minecraft.nbt.ListTag;
 //#else
 import net.minecraft.core.component.DataComponents;
@@ -86,11 +88,12 @@ public final class Compat {
 
     /** Vrai si l'objet au sol est réservé à un autre joueur. */
     public static boolean reservedForOther(ItemEntity entity, Player player) {
-        //#if mc1201
-        //$$ CompoundTag saved = entity.saveWithoutId(new CompoundTag());
-        //$$ return saved.hasUUID("Owner") && !saved.getUUID("Owner").equals(player.getUUID());
+        //#if neoforge
+        //$$ return entity.getTarget() != null && !entity.getTarget().equals(player.getUUID());
         //#else
-        return entity.getTarget() != null && !entity.getTarget().equals(player.getUUID());
+        // Forge n'expose pas le destinataire : on le lit dans les données sauvegardées.
+        CompoundTag saved = entity.saveWithoutId(new CompoundTag());
+        return saved.hasUUID("Owner") && !saved.getUUID("Owner").equals(player.getUUID());
         //#endif
     }
 
