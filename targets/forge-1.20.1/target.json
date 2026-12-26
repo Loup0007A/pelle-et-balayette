@@ -12,9 +12,16 @@
     [
       "ResourceLocation.withDefaultNamespace(",
       "new ResourceLocation("
+    ],
+    [
+      "ResourceLocation.parse(",
+      "new ResourceLocation("
     ]
   ],
   "delete": [
-    "resources/data/pelle_et_balayette/recipe"
+    "resources/data/pelle_et_balayette/recipe",
+    "resources/data/pelle_et_balayette/advancement",
+    "resources/data/pelle_et_balayette/loot_table",
+    "resources/data/minecraft/tags/block"
   ]
 }

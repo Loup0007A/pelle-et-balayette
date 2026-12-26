@@ -1,11 +1,12 @@
 package com.pelleetbalayette.item;
 
+import com.pelleetbalayette.PelleEtBalayette;
+import com.pelleetbalayette.bloc.PoubelleBlockEntity;
 import com.pelleetbalayette.platform.Compat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
@@ -17,10 +18,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 //#if !mc26
 import net.minecraft.world.InteractionResultHolder;
@@ -43,24 +42,6 @@ public class PelleItem extends Item {
         super(properties);
     }
 
-    /** Range {@code stack} dans la liste ; ce qui ne rentre pas reste dans {@code stack}. */
-    static int insert(List<ItemStack> contents, ItemStack stack) {
-        // Ni pelle dans la pelle, ni boîte de Shulker.
-        if (stack.getItem() instanceof PelleItem || !stack.getItem().canFitInsideContainerItems()) return 0;
-        int before = stack.getCount();
-        for (ItemStack held : contents) {
-            if (stack.isEmpty()) break;
-            if (!Compat.sameItem(held, stack)) continue;
-            int n = Math.max(0, Math.min(stack.getCount(), held.getMaxStackSize() - held.getCount()));
-            held.grow(n);
-            stack.shrink(n);
-        }
-        while (!stack.isEmpty() && contents.size() < CAPACITY) {
-            contents.add(stack.split(stack.getMaxStackSize()));
-        }
-        return before - stack.getCount();
-    }
-
     //#if mc26
     //$$ @Override
     //$$ public InteractionResult use(Level level, Player player, InteractionHand hand) {
@@ -81,7 +62,7 @@ public class PelleItem extends Item {
         ItemStack pan = player.getItemInHand(hand);
         if (player.isShiftKeyDown()) return dump(level, player, pan);
         if (!level.isClientSide()) {
-            Vec3 center = player.position().add(Floor.forward(player).scale(1.8));
+            Vec3 center = player.position().add(Floor.forward(player.getYRot()).scale(1.8));
             scoopAt(level, player, pan, center);
         }
         return true;
@@ -110,7 +91,7 @@ public class PelleItem extends Item {
     private void scoopAt(Level level, Player player, ItemStack pan, Vec3 center) {
         if (player.isSpectator()) return;
         if (Floor.scoop(player, pan, Floor.around(level, center, RADIUS)) > 0) {
-            play(level, player, SoundEvents.ITEM_PICKUP, 0.8f);
+            play(level, player, PelleEtBalayette.SON_PELLE.get(), 1.0f);
         }
     }
 
@@ -118,8 +99,11 @@ public class PelleItem extends Item {
         List<ItemStack> contents = Compat.contents(pan);
         if (contents.isEmpty()) return false;
         if (level.isClientSide()) return true;
-        Vec3 forward = Floor.forward(player);
+        Vec3 forward = Floor.forward(player.getYRot());
         Vec3 at = player.position().add(forward.scale(1.2));
+        // Nez contre un mur : on renverse à ses pieds plutôt que dans le mur.
+        BlockPos devant = BlockPos.containing(at.x, at.y + 0.5, at.z);
+        if (!level.getBlockState(devant).getCollisionShape(level, devant).isEmpty()) at = player.position();
         for (ItemStack stack : contents) {
             ItemEntity entity = new ItemEntity(level, at.x, at.y + 0.5, at.z, stack);
             entity.setDeltaMovement(forward.x * 0.08, 0.1, forward.z * 0.08);
@@ -127,7 +111,7 @@ public class PelleItem extends Item {
             level.addFreshEntity(entity);
         }
         Compat.setContents(pan, new ArrayList<>());
-        play(level, player, SoundEvents.BUNDLE_DROP_CONTENTS, 0.9f);
+        play(level, player, PelleEtBalayette.SON_VIDER.get(), 0.95f);
         return true;
     }
 
@@ -143,48 +127,33 @@ public class PelleItem extends Item {
         //#endif
         if (be instanceof BaseContainerBlockEntity locked && !locked.canOpen(player)) return;
 
-        Container target = (Container) be;
-        BlockState state = level.getBlockState(pos);
-        if (state.getBlock() instanceof ChestBlock chest) {
-            Container both = ChestBlock.getContainer(chest, state, level, pos, false);
-            if (both == null) return; // coffre bloqué par un bloc ou un chat
-            target = both;
-        }
-
+        Container target = Conteneurs.a(level, pos);
+        if (target == null) return;
         List<ItemStack> contents = Compat.contents(pan);
-        boolean moved = false;
-        for (ItemStack stack : contents) moved |= put(target, stack);
-        contents.removeIf(ItemStack::isEmpty);
-        if (moved) {
-            target.setChanged();
+        if (Conteneurs.vider(contents, target)) {
             Compat.setContents(pan, contents);
-            play(level, player, SoundEvents.BUNDLE_INSERT, 1.0f);
+            play(level, player, PelleEtBalayette.SON_VIDER.get(), 1.0f);
+            Compat.swing(player, context.getHand());
+            if (be instanceof PoubelleBlockEntity) Compat.award(player, "grand_menage");
         }
     }
 
-    /** D'abord compléter les piles existantes, puis les cases vides. */
-    private static boolean put(Container target, ItemStack stack) {
-        int before = stack.getCount();
-        for (int pass = 0; pass < 2; pass++) {
-            for (int i = 0; i < target.getContainerSize() && !stack.isEmpty(); i++) {
-                if (!target.canPlaceItem(i, stack)) continue;
-                ItemStack slot = target.getItem(i);
-                int max = Math.min(stack.getMaxStackSize(), target.getMaxStackSize());
-                if (pass == 0 && !slot.isEmpty() && Compat.sameItem(slot, stack)) {
-                    int n = Math.max(0, Math.min(stack.getCount(), max - slot.getCount()));
-                    slot.grow(n);
-                    stack.shrink(n);
-                } else if (pass == 1 && slot.isEmpty()) {
-                    target.setItem(i, stack.split(max));
-                }
-            }
-        }
-        return stack.getCount() < before;
-    }
-
-    private static void play(Level level, Player player, SoundEvent sound, float pitch) {
+    static void play(Level level, Player player, SoundEvent sound, float pitch) {
         level.playSound(null, player.getX(), player.getY(), player.getZ(), sound, SoundSource.PLAYERS, 0.8f, pitch);
     }
+
+    /** Le remplissage ne doit pas faire « replonger » la pelle dans la main. */
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack before, ItemStack after, boolean slotChanged) {
+        return slotChanged || before.getItem() != after.getItem();
+    }
+
+    //#if forge
+    @Override
+    public void initializeClient(Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+        consumer.accept(new com.pelleetbalayette.client.HandAnimations());
+    }
+    //#endif
 
     // ── Jauge de remplissage sous l'icône ──
 

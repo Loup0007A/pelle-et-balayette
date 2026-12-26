@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "a_l_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:iron_ingot"
+            ]
+          }
+        ]
+      }
+    },
+    "a_la_recette": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "pelle_et_balayette:poubelle"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a_la_recette",
+      "a_l_ingredient"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "pelle_et_balayette:poubelle"
+    ]
+  }
+}

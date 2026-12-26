@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ISI",
+    "IFI",
+    "BMB"
+  ],
+  "key": {
+    "I": "minecraft:iron_block",
+    "S": "minecraft:saddle",
+    "F": "minecraft:blast_furnace",
+    "B": "pelle_et_balayette:balayette",
+    "M": "minecraft:minecart"
+  },
+  "result": {
+    "id": "pelle_et_balayette:balayeuse",
+    "count": 1
+  }
+}

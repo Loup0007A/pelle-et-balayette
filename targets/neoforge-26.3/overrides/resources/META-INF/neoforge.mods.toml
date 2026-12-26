@@ -11,10 +11,11 @@ authors="Loup0007A"
 displayURL="https://github.com/Loup0007A/pelle-et-balayette"
 logoFile="pelle_et_balayette_logo.png"
 description='''
-A hand brush and a dustpan, finely modelled in 3D, and actually useful:
-sweep scattered items into a neat pile, scoop them up and tip them into a chest.
+Real cleaning tools in 3D: hand brush, dustpan, floor polisher, trash can, robot vacuum and ride-on sweeper.
+Hold the Forward key over an item for its animated manual.
 
-Une balayette et une pelle à poussière en 3D, vraiment utiles : balayez, ramassez, videz dans un coffre.
+De vrais outils de ménage en 3D : balayette, pelle, lisseuse, poubelle, aspirateur robot et balayeuse.
+Maintenez la touche Avancer sur un objet pour voir son mode d'emploi animé.
 '''
 
 [[dependencies.pelle_et_balayette]]

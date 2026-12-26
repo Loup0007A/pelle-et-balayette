@@ -1,0 +1,147 @@
+{
+ "balayer_pierre": {
+  "subtitle": "subtitles.pelle_et_balayette.balayer",
+  "sounds": [
+   "pelle_et_balayette:balayer_pierre1",
+   "pelle_et_balayette:balayer_pierre2",
+   "pelle_et_balayette:balayer_pierre3",
+   "pelle_et_balayette:balayer_pierre4"
+  ]
+ },
+ "balayer_bois": {
+  "subtitle": "subtitles.pelle_et_balayette.balayer",
+  "sounds": [
+   "pelle_et_balayette:balayer_bois1",
+   "pelle_et_balayette:balayer_bois2",
+   "pelle_et_balayette:balayer_bois3",
+   "pelle_et_balayette:balayer_bois4"
+  ]
+ },
+ "balayer_terre": {
+  "subtitle": "subtitles.pelle_et_balayette.balayer",
+  "sounds": [
+   "pelle_et_balayette:balayer_terre1",
+   "pelle_et_balayette:balayer_terre2",
+   "pelle_et_balayette:balayer_terre3",
+   "pelle_et_balayette:balayer_terre4"
+  ]
+ },
+ "balayer_herbe": {
+  "subtitle": "subtitles.pelle_et_balayette.balayer",
+  "sounds": [
+   "pelle_et_balayette:balayer_herbe1",
+   "pelle_et_balayette:balayer_herbe2",
+   "pelle_et_balayette:balayer_herbe3",
+   "pelle_et_balayette:balayer_herbe4"
+  ]
+ },
+ "balayer_sable": {
+  "subtitle": "subtitles.pelle_et_balayette.balayer",
+  "sounds": [
+   "pelle_et_balayette:balayer_sable1",
+   "pelle_et_balayette:balayer_sable2",
+   "pelle_et_balayette:balayer_sable3",
+   "pelle_et_balayette:balayer_sable4"
+  ]
+ },
+ "balayer_tissu": {
+  "subtitle": "subtitles.pelle_et_balayette.balayer",
+  "sounds": [
+   "pelle_et_balayette:balayer_tissu1",
+   "pelle_et_balayette:balayer_tissu2",
+   "pelle_et_balayette:balayer_tissu3",
+   "pelle_et_balayette:balayer_tissu4"
+  ]
+ },
+ "balayer_metal": {
+  "subtitle": "subtitles.pelle_et_balayette.balayer",
+  "sounds": [
+   "pelle_et_balayette:balayer_metal1",
+   "pelle_et_balayette:balayer_metal2",
+   "pelle_et_balayette:balayer_metal3",
+   "pelle_et_balayette:balayer_metal4"
+  ]
+ },
+ "balayer_verre": {
+  "subtitle": "subtitles.pelle_et_balayette.balayer",
+  "sounds": [
+   "pelle_et_balayette:balayer_verre1",
+   "pelle_et_balayette:balayer_verre2",
+   "pelle_et_balayette:balayer_verre3",
+   "pelle_et_balayette:balayer_verre4"
+  ]
+ },
+ "balayer_neige": {
+  "subtitle": "subtitles.pelle_et_balayette.balayer",
+  "sounds": [
+   "pelle_et_balayette:balayer_neige1",
+   "pelle_et_balayette:balayer_neige2",
+   "pelle_et_balayette:balayer_neige3",
+   "pelle_et_balayette:balayer_neige4"
+  ]
+ },
+ "pelle_ramasse": {
+  "subtitle": "subtitles.pelle_et_balayette.pelle_ramasse",
+  "sounds": [
+   "pelle_et_balayette:pelle_ramasse1",
+   "pelle_et_balayette:pelle_ramasse2"
+  ]
+ },
+ "pelle_vide": {
+  "subtitle": "subtitles.pelle_et_balayette.pelle_vide",
+  "sounds": [
+   "pelle_et_balayette:pelle_vide1",
+   "pelle_et_balayette:pelle_vide2"
+  ]
+ },
+ "lisser": {
+  "subtitle": "subtitles.pelle_et_balayette.lisser",
+  "sounds": [
+   "pelle_et_balayette:lisser1",
+   "pelle_et_balayette:lisser2",
+   "pelle_et_balayette:lisser3"
+  ]
+ },
+ "poubelle_ouvre": {
+  "subtitle": "subtitles.pelle_et_balayette.poubelle_ouvre",
+  "sounds": [
+   "pelle_et_balayette:poubelle_ouvre"
+  ]
+ },
+ "poubelle_ferme": {
+  "subtitle": "subtitles.pelle_et_balayette.poubelle_ferme",
+  "sounds": [
+   "pelle_et_balayette:poubelle_ferme"
+  ]
+ },
+ "aspirateur_boucle": {
+  "subtitle": "subtitles.pelle_et_balayette.aspirateur_boucle",
+  "sounds": [
+   "pelle_et_balayette:aspirateur_boucle"
+  ]
+ },
+ "balayeuse_boucle": {
+  "subtitle": "subtitles.pelle_et_balayette.balayeuse_boucle",
+  "sounds": [
+   "pelle_et_balayette:balayeuse_boucle"
+  ]
+ },
+ "robot_marche": {
+  "subtitle": "subtitles.pelle_et_balayette.robot_marche",
+  "sounds": [
+   "pelle_et_balayette:robot_marche"
+  ]
+ },
+ "robot_arret": {
+  "subtitle": "subtitles.pelle_et_balayette.robot_arret",
+  "sounds": [
+   "pelle_et_balayette:robot_arret"
+  ]
+ },
+ "robot_fini": {
+  "subtitle": "subtitles.pelle_et_balayette.robot_fini",
+  "sounds": [
+   "pelle_et_balayette:robot_fini"
+  ]
+ }
+}

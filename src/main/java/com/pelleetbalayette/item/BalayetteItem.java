@@ -1,29 +1,20 @@
 package com.pelleetbalayette.item;
 
+import com.pelleetbalayette.PelleEtBalayette;
 import com.pelleetbalayette.platform.Compat;
+import com.pelleetbalayette.sol.Sol;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-//#if !mc26
-import net.minecraft.world.InteractionResultHolder;
-//#endif
 
 import java.util.List;
-import java.util.function.Consumer;
 
-/** La balayette : un coup, et les objets éparpillés devant soi filent en un petit tas. */
-public class BalayetteItem extends Item {
+/** La balayette : à chaque coup, les objets devant soi filent vers un petit tas, et le sol rend parfois sa poussière. */
+public class BalayetteItem extends OutilMaintenu {
 
     /** Portée du coup de balayette. */
     public static final double REACH = 5.0;
@@ -34,80 +25,73 @@ public class BalayetteItem extends Item {
         super(properties);
     }
 
-    //#if mc26
-    //$$ @Override
-    //$$ public InteractionResult use(Level level, Player player, InteractionHand hand) {
-    //$$     sweep(level, player, hand);
-    //$$     return InteractionResult.SUCCESS;
-    //$$ }
-    //#else
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        sweep(level, player, hand);
-        return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
+    protected String[] infobulle() {
+        return new String[]{"item.pelle_et_balayette.balayette.usage", "item.pelle_et_balayette.balayette.duo"};
     }
-    //#endif
 
-    private void sweep(Level level, Player player, InteractionHand hand) {
-        ItemStack brush = player.getItemInHand(hand);
-        if (Compat.coolingDown(player, brush)) return;
-        Compat.cooldown(player, brush, 10);
-        if (!(level instanceof ServerLevel server)) return;
-
-        Vec3 forward = Floor.forward(player);
+    @Override
+    protected void geste(ServerLevel level, Player player, InteractionHand hand, ItemStack brush) {
+        if (player.isSpectator()) return;
+        Vec3 forward = Floor.forward(player.getYRot());
         Vec3 pile = player.position().add(forward.scale(PILE_DISTANCE));
         ItemStack other = player.getItemInHand(hand == InteractionHand.MAIN_HAND
             ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
+        boolean duo = other.getItem() instanceof PelleItem;
 
         List<ItemEntity> swept = Floor.around(level, player.position(), REACH);
         swept.removeIf(e -> {
             Vec3 to = new Vec3(e.getX() - player.getX(), 0, e.getZ() - player.getZ());
             return to.lengthSqr() > 1.0e-4 && to.normalize().dot(forward) < 0.5;
         });
-
         int touched = swept.size();
+
         // Pelle dans l'autre main : on balaie directement dedans.
-        if (other.getItem() instanceof PelleItem) {
-            Floor.scoop(player, other, swept);
+        if (duo) {
+            if (Floor.scoop(player, other, swept) > 0) PelleItem.play(level, player, PelleEtBalayette.SON_PELLE.get(), 1.05f);
             swept.removeIf(e -> !e.isAlive());
         }
         for (ItemEntity item : swept) {
-            Vec3 delta = new Vec3(pile.x - item.getX(), 0, pile.z - item.getZ()).scale(0.12);
+            Vec3 delta = new Vec3(pile.x - item.getX(), 0, pile.z - item.getZ());
+            // Déjà dans le tas : on le laisse tranquille, sinon il sautillerait à chaque coup.
+            if (delta.lengthSqr() < 0.09) continue;
+            delta = delta.scale(0.12);
             if (delta.length() > 0.6) delta = delta.normalize().scale(0.6);
             item.setDeltaMovement(delta.x, 0.16, delta.z);
             Compat.markMoved(item);
         }
 
+        // Le sol balayé : bruit, miettes et peut-être un mouton de poussière.
         Vec3 side = new Vec3(-forward.z, 0, forward.x);
-        for (int i = -3; i <= 3; i++) {
-            Vec3 at = player.position().add(forward.scale(2.4 - Math.abs(i) * 0.15)).add(side.scale(i * 0.35));
-            server.sendParticles(ParticleTypes.POOF, at.x, at.y + 0.1, at.z, 1, 0.05, 0.02, 0.05, 0.01);
+        Vec3 at = player.position().add(forward.scale(1.5)).add(side.scale((level.getRandom().nextFloat() - 0.5) * 1.6));
+        Sol sol = Sol.sous(level, at);
+        boolean dust = false;
+        if (sol != null) {
+            sol.bruit(level, at, 0.9f);
+            for (int i = -1; i <= 1; i++) sol.miettes(level, player.position().add(forward.scale(1.6)).add(side.scale(i * 0.5)), 3);
+            dust = sol.poussiere(level, 1f);
+            if (dust) poussiere(level, player, new Vec3(at.x, sol.pos().getY() + 1.1, at.z), pile, duo ? other : ItemStack.EMPTY);
         }
-        level.playSound(null, player.getX(), player.getY(), player.getZ(),
-            SoundEvents.BRUSH_GENERIC, SoundSource.PLAYERS, 1.0f, 1.1f);
-        // La balayette ne s'use que lorsqu'elle pousse vraiment quelque chose.
-        if (touched > 0) Compat.wear(brush, player, hand);
+
+        Compat.swing(player, hand);
+        // La balayette ne s'use que lorsqu'elle sert vraiment.
+        if (touched > 0 || dust) {
+            Compat.wear(brush, player, hand);
+            Compat.award(player, "coup_de_balai");
+        }
     }
 
-    private void tooltip(Consumer<Component> out) {
-        out.accept(Component.translatable("item.pelle_et_balayette.balayette.usage").withStyle(net.minecraft.ChatFormatting.GRAY));
-        out.accept(Component.translatable("item.pelle_et_balayette.balayette.duo").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+    private static void poussiere(ServerLevel level, Player player, Vec3 at, Vec3 pile, ItemStack pan) {
+        level.sendParticles(ParticleTypes.POOF, at.x, at.y, at.z, 5, 0.15, 0.05, 0.15, 0.01);
+        ItemStack dust = new ItemStack(PelleEtBalayette.POUSSIERE.get());
+        if (!pan.isEmpty()) {
+            List<ItemStack> contents = Compat.contents(pan);
+            if (Conteneurs.ajouter(contents, dust, PelleItem.CAPACITY) > 0) Compat.setContents(pan, contents);
+            if (dust.isEmpty()) return;
+        }
+        ItemEntity entity = new ItemEntity(level, at.x, at.y, at.z, dust);
+        entity.setDeltaMovement((pile.x - at.x) * 0.12, 0.14, (pile.z - at.z) * 0.12);
+        entity.setPickUpDelay(10);
+        level.addFreshEntity(entity);
     }
-
-    //#if mc26
-    //$$ @Override
-    //$$ public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
-    //$$     tooltip(out);
-    //$$ }
-    //#elif mc1201
-    //$$ @Override
-    //$$ public void appendHoverText(ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-    //$$     tooltip(lines::add);
-    //$$ }
-    //#else
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        tooltip(lines::add);
-    }
-    //#endif
 }

@@ -1,12 +1,23 @@
 package com.pelleetbalayette.platform;
 
 import com.pelleetbalayette.PelleEtBalayette;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 //#if mc26
 //$$ import net.minecraft.core.registries.Registries;
 //$$ import net.minecraft.resources.Identifier;
@@ -19,12 +30,12 @@ import net.minecraft.nbt.CompoundTag;
 //$$ import net.minecraft.nbt.ListTag;
 //#else
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.component.ItemContainerContents;
 //#endif
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiFunction;
 
 /** Tout ce qui change d'une version de Minecraft à l'autre. Référence : 1.21.1. */
 public final class Compat {
@@ -38,6 +49,95 @@ public final class Compat {
         //#else
         return new Item.Properties();
         //#endif
+    }
+
+    public static BlockBehaviour.Properties blockProperties(String name) {
+        //#if mc26
+        //$$ return BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, PelleEtBalayette.id(name)));
+        //#else
+        return BlockBehaviour.Properties.of();
+        //#endif
+    }
+
+    public static Item.Properties blockItemProperties(String name) {
+        //#if mc26
+        //$$ return properties(name).useBlockDescriptionPrefix();
+        //#else
+        return properties(name);
+        //#endif
+    }
+
+    public static BlockBehaviour.Properties passThrough(BlockBehaviour.Properties p) {
+        //#if mc26
+        //$$ return p.noCollision();
+        //#else
+        return p.noCollission();
+        //#endif
+    }
+
+    /** On garde un pas correct en balayant (avant 26.x : voir ClientEvents.onMove). */
+    public static Item.Properties sweepSpeed(Item.Properties p) {
+        //#if mc26
+        //$$ return p.component(DataComponents.USE_EFFECTS, new net.minecraft.world.item.component.UseEffects(false, true, 0.6f));
+        //#else
+        return p;
+        //#endif
+    }
+
+    public static <T extends BlockEntity> BlockEntityType<T> blockEntityType(BiFunction<BlockPos, BlockState, T> factory, Block block) {
+        //#if mc26
+        //$$ return new BlockEntityType<>(factory::apply, java.util.Set.of(block));
+        //#else
+        return BlockEntityType.Builder.of(factory::apply, block).build(null);
+        //#endif
+    }
+
+    public static <T extends Entity> EntityType<T> entityType(String name, EntityType.EntityFactory<T> factory, float width, float height) {
+        EntityType.Builder<T> b = EntityType.Builder.of(factory, MobCategory.MISC).sized(width, height).clientTrackingRange(8).updateInterval(2);
+        //#if mc26
+        //$$ return b.build(ResourceKey.create(Registries.ENTITY_TYPE, PelleEtBalayette.id(name)));
+        //#else
+        return b.build(PelleEtBalayette.MOD_ID + ":" + name);
+        //#endif
+    }
+
+    /** Geste du bras, montré aussi au joueur lui-même. */
+    public static void swing(LivingEntity entity, InteractionHand hand) {
+        //#if mc26
+        //$$ entity.swing(hand, entity.getItemInHand(hand).getInteractAnimation(), true);
+        //#else
+        entity.swing(hand, true);
+        //#endif
+    }
+
+    /** Petit message au-dessus de la barre d'objets. */
+    public static void overlay(Player player, Component message) {
+        //#if mc26
+        //$$ player.sendOverlayMessage(message);
+        //#else
+        player.displayClientMessage(message, true);
+        //#endif
+    }
+
+    /** Vrai du côté qui décide du mouvement (le client du conducteur). */
+    public static boolean pilots(Entity entity) {
+        //#if mc26
+        //$$ return entity.isLocalInstanceAuthoritative();
+        //#else
+        return entity.isControlledByLocalInstance();
+        //#endif
+    }
+
+    /** Donne un succès du mod. */
+    public static void award(Player player, String name) {
+        if (!(player instanceof ServerPlayer sp)) return;
+        net.minecraft.server.MinecraftServer server = sp.createCommandSourceStack().getServer();
+        //#if mc1201
+        //$$ var advancement = server.getAdvancements().getAdvancement(PelleEtBalayette.id(name));
+        //#else
+        var advancement = server.getAdvancements().get(PelleEtBalayette.id(name));
+        //#endif
+        if (advancement != null) sp.getAdvancements().award(advancement, "fait");
     }
 
     /** Copie modifiable de ce que contient la pelle (piles non vides). */
@@ -83,6 +183,41 @@ public final class Compat {
         //$$ return ItemStack.isSameItemSameTags(a, b);
         //#else
         return ItemStack.isSameItemSameComponents(a, b);
+        //#endif
+    }
+
+    public static void name(ItemStack stack, Component name) {
+        //#if mc1201
+        //$$ stack.setHoverName(name);
+        //#else
+        stack.set(DataComponents.CUSTOM_NAME, name);
+        //#endif
+    }
+
+    //#if !mc26
+    public static net.minecraft.nbt.CompoundTag saveStack(ItemStack stack, net.minecraft.world.level.Level level) {
+        //#if mc1201
+        //$$ return stack.save(new CompoundTag());
+        //#else
+        return (net.minecraft.nbt.CompoundTag) stack.save(level.registryAccess());
+        //#endif
+    }
+
+    public static ItemStack loadStack(net.minecraft.nbt.CompoundTag tag, net.minecraft.world.level.Level level) {
+        //#if mc1201
+        //$$ return ItemStack.of(tag);
+        //#else
+        return ItemStack.parseOptional(level.registryAccess(), tag);
+        //#endif
+    }
+    //#endif
+
+    /** Vrai si l'objet au sol est réservé à un joueur, quel qu'il soit. */
+    public static boolean reserved(ItemEntity entity) {
+        //#if neoforge
+        //$$ return entity.getTarget() != null;
+        //#else
+        return entity.saveWithoutId(new CompoundTag()).hasUUID("Owner");
         //#endif
     }
 

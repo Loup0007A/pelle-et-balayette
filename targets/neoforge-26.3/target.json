@@ -71,6 +71,18 @@
     [
       ".isSingleplayer()",
       ".hasSingleplayerServer()"
+    ],
+    [
+      "re:\\bGuiGraphics\\b",
+      "GuiGraphicsExtractor"
+    ],
+    [
+      "re:\\.mulPose\\((?=(?:com\\.mojang\\.math\\.)?Axis\\.)",
+      ".rotate("
+    ],
+    [
+      "PushReaction.DESTROY",
+      "PushReaction.POPPED"
     ]
   ]
 }

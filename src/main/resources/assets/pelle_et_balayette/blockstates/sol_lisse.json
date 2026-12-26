@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "usure=0": {
+   "model": "pelle_et_balayette:block/sol_lisse_0"
+  },
+  "usure=1": {
+   "model": "pelle_et_balayette:block/sol_lisse_1"
+  },
+  "usure=2": {
+   "model": "pelle_et_balayette:block/sol_lisse_2"
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "pelle_et_balayette:block/poubelle"
+  },
+  "facing=east": {
+   "model": "pelle_et_balayette:block/poubelle",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "pelle_et_balayette:block/poubelle",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "pelle_et_balayette:block/poubelle",
+   "y": 270
+  }
+ }
+}

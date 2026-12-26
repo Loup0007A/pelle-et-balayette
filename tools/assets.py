@@ -14,6 +14,17 @@ ASSETS = os.path.join(ROOT, 'src/main/resources/assets', ID)
 
 # ───────────── textures 16×16 ─────────────
 
+BASES = {
+    'bois': (168, 116, 66), 'bois_fonce': (112, 72, 40), 'crin': (224, 186, 98), 'crin_pointe': (190, 146, 66),
+    'laiton': (214, 168, 70), 'email': (44, 128, 138), 'email_fonce': (30, 92, 104), 'acier': (176, 186, 192),
+    'caoutchouc': (52, 52, 58), 'ficelle': (178, 48, 44),
+    'jaune': (240, 180, 36), 'jaune_fonce': (198, 138, 22), 'chassis': (74, 80, 92), 'gyrophare': (255, 132, 30),
+    'phare': (255, 246, 206), 'cuir': (92, 52, 40), 'plastique': (236, 238, 242), 'plastique_gris': (150, 158, 170),
+    'led': (72, 232, 128), 'feutre': (214, 204, 186), 'poussiere': (150, 143, 134), 'vert': (62, 112, 74),
+    'vert_fonce': (42, 80, 54), 'chenille': (40, 40, 44)}
+TEXTURES = list(BASES)
+
+
 def shade(c, k):
     return tuple(max(0, min(255, int(v * k))) for v in c)
 
@@ -21,9 +32,7 @@ def shade(c, k):
 def texture(kind):
     rnd = random.Random(kind)
     im = Image.new('RGBA', (16, 16))
-    base = {'bois': (168, 116, 66), 'bois_fonce': (112, 72, 40), 'crin': (224, 186, 98), 'crin_pointe': (190, 146, 66),
-            'laiton': (214, 168, 70), 'email': (44, 128, 138), 'email_fonce': (30, 92, 104), 'acier': (176, 186, 192),
-            'caoutchouc': (52, 52, 58), 'ficelle': (178, 48, 44)}[kind]
+    base = BASES[kind]
     grain = [rnd.uniform(0.86, 1.12) for _ in range(16)]
     for y in range(16):
         for x in range(16):
@@ -32,12 +41,20 @@ def texture(kind):
                 k *= grain[(y + (1 if (x + y * 3) % 11 > 6 else 0)) % 16]
             elif kind.startswith('crin'):
                 k *= grain[x] * (1.08 - y * 0.012)
-            elif kind in ('laiton', 'acier'):
+            elif kind in ('laiton', 'acier', 'chassis'):
                 k *= 1.22 if (x + y) % 9 in (0, 1) else (0.9 if y % 5 == 4 else 1.0)
-            elif kind.startswith('email'):
+            elif kind.startswith(('email', 'jaune', 'vert', 'plastique')):
                 k *= 1.28 if (x - y) % 13 == 3 else 1.0
                 if rnd.random() < 0.02:
                     k *= 1.35
+            elif kind == 'chenille':
+                k *= 1.45 if y % 4 == 0 else (0.8 if y % 4 == 2 else 1.0)
+            elif kind in ('feutre', 'poussiere'):
+                k *= rnd.uniform(0.82, 1.16)
+            elif kind == 'cuir':
+                k *= 1.35 if (x % 5 == 0 or y % 5 == 0) else 1.0
+            elif kind in ('phare', 'led', 'gyrophare'):
+                k *= 1.12 if 3 < x < 12 and 3 < y < 12 else 0.9
             elif kind == 'caoutchouc':
                 k *= 1.25 if (x % 3 == 0 and y % 3 == 0) else 1.0
             elif kind == 'ficelle':
@@ -46,7 +63,6 @@ def texture(kind):
     return im
 
 
-TEXTURES = ['bois', 'bois_fonce', 'crin', 'crin_pointe', 'laiton', 'email', 'email_fonce', 'acier', 'caoutchouc', 'ficelle']
 
 
 # ───────────── modèles ─────────────
@@ -130,6 +146,194 @@ def pelle():
     e.append(box(9, 2.5, 23.4, 10, 3.5, 25, 'acier'))
     e.append(box(6.25, 2.5, 25, 9.75, 3.5, 25.8, 'acier'))
     return e
+
+
+def roue(cx, cy, cz, r, w, tex='chenille', moyeu='acier'):
+    """Roue ronde (axe x) : quatre pavés croisés par 22,5° et un moyeu."""
+    e = []
+    h = r * 0.4142
+    for a in (0, 45, -45):
+        e.append(box(cx - w / 2 + abs(a) * 0.0004, cy - r, cz - h, cx + w / 2 - abs(a) * 0.0004, cy + r, cz + h, tex,
+                     ('x', a, [cx, cy, cz]) if a else None))
+    e.append(box(cx - w / 2 + 0.01, cy - h, cz - r, cx + w / 2 - 0.01, cy + h, cz + r, tex))
+    e.append(box(cx - w / 2 - 0.2, cy - r * 0.4, cz - r * 0.4, cx + w / 2 + 0.2, cy + r * 0.4, cz + r * 0.4, moyeu))
+    return e
+
+
+def disque(cx, y1, y2, cz, r, tex, eps=0.0):
+    """Disque horizontal (octogone) : quatre pavés tournés, bords rabotés pour ne jamais scintiller."""
+    h = r * 0.4142
+    e = []
+    for n, a in enumerate((0, 45, -45)):
+        d = eps + n * 0.02
+        e.append(box(cx - r, y1 + d, cz - h, cx + r, y2 - d, cz + h, tex, ('y', a, [cx, y1, cz]) if a else None))
+    e.append(box(cx - h, y1 + 0.05, cz - r, cx + h, y2 - 0.05, cz + r, tex))
+    return e
+
+
+def brosse_disque(cx, y, cz, r):
+    """Brosse ronde qui tourne à plat : moyeu, plateau et huit touffes évasées."""
+    e = disque(cx, y + 1.6, y + 2.6, cz, r * 0.62, 'chassis')
+    e.append(box(cx - 0.7, y + 2.5, cz - 0.7, cx + 0.7, y + 4, cz + 0.7, 'acier'))
+    for a in (0, 45):
+        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            x, z = cx + dx * r * 0.68, cz + dz * r * 0.68
+            e.append(box(x - 0.95, y, z - 0.95, x + 0.95, y + 1.7, z + 0.95, 'crin', ('y', a, [cx, y, cz]) if a else None))
+            x, z = cx + dx * r * 0.88, cz + dz * r * 0.88
+            e.append(box(x - 0.55, y, z - 0.55, x + 0.55, y + 0.9, z + 0.55, 'crin_pointe', ('y', a, [cx, y, cz]) if a else None))
+    return e
+
+
+def lisseuse():
+    """Balai à feutre : semelle large, rotule en laiton, long manche."""
+    e = [box(1, 0, 4.5, 15, 1.2, 11.5, 'feutre'), box(0.6, 1.2, 4.1, 15.4, 2.2, 11.9, 'bois'),
+         box(1.6, 2.2, 5.2, 14.4, 2.8, 10.8, 'bois_fonce')]
+    for x in (2.2, 12.8):
+        for z in (5.8, 9.2):
+            e.append(box(x, 2.8, z, x + 1, 3.1, z + 1, 'laiton'))
+    e += [box(5.6, 2.8, 6.4, 6.6, 5, 9.6, 'laiton'), box(9.4, 2.8, 6.4, 10.4, 5, 9.6, 'laiton'),
+          box(5.2, 3.6, 7.4, 10.8, 4.6, 8.6, 'acier'), box(7, 3.2, 7, 9, 7, 9, 'laiton'),
+          box(7.25, 7, 7.25, 8.75, 27, 8.75, 'bois'), box(7, 9, 7, 9, 9.6, 9, 'ficelle'),
+          box(7, 16, 7, 9, 23, 9, 'bois_fonce'), box(6.9, 15.6, 6.9, 9.1, 16.2, 9.1, 'ficelle'),
+          box(6.9, 22.8, 6.9, 9.1, 23.4, 9.1, 'ficelle'), box(6.9, 27, 6.9, 9.1, 28.2, 9.1, 'laiton'),
+          box(7.4, 28.2, 6.6, 8.6, 30.4, 7.4, 'ficelle'), box(7.4, 28.2, 8.6, 8.6, 30.4, 9.4, 'ficelle'),
+          box(7.4, 30.4, 6.6, 8.6, 31.2, 9.4, 'ficelle')]
+    return e
+
+
+def poubelle_cuve():
+    """Cuve hexagonale à nervures, cerclages, poignées et pédale (façade vers -z)."""
+    e = [box(3, 0, 3, 13, 1, 13, 'vert_fonce'), box(3, 1, 3, 13, 12, 4, 'vert'), box(3, 1, 12, 13, 12, 13, 'vert'),
+         box(3, 1, 4, 4, 12, 12, 'vert'), box(12, 1, 4, 13, 12, 12, 'vert'), box(4, 1, 4, 12, 1.4, 12, 'chassis')]
+    # doublure intérieure sombre, visible couvercle ouvert
+    e += [box(4, 1.4, 4, 12, 11.9, 4.1, 'chassis'), box(4, 1.4, 11.9, 12, 11.9, 12, 'chassis'),
+          box(4, 1.4, 4.1, 4.1, 11.9, 11.9, 'chassis'), box(11.9, 1.4, 4.1, 12, 11.9, 11.9, 'chassis')]
+    for x in (4.2, 7.4, 10.6):
+        e.append(box(x, 1.6, 2.6, x + 1.2, 9.6, 3, 'vert_fonce'))
+        e.append(box(x, 1.6, 13, x + 1.2, 9.6, 13.4, 'vert_fonce'))
+        e.append(box(2.6, 1.6, x, 3, 9.6, x + 1.2, 'vert_fonce'))
+        e.append(box(13, 1.6, x, 13.4, 9.6, x + 1.2, 'vert_fonce'))
+    for y, h in ((0.6, 0.8), (10.4, 1.0)):
+        e += [box(2.5, y, 2.5, 13.5, y + h, 3.02, 'acier'), box(2.5, y, 12.98, 13.5, y + h, 13.5, 'acier'),
+              box(2.5, y, 3.02, 3.02, y + h, 12.98, 'acier'), box(12.98, y, 3.02, 13.5, y + h, 12.98, 'acier')]
+    for x1, x2 in ((1.6, 2.5), (13.5, 14.4)):
+        e += [box(x1, 8, 6, x2, 8.8, 6.8, 'acier'), box(x1, 8, 9.2, x2, 8.8, 10, 'acier')]
+    e += [box(1.4, 7.8, 6, 2, 9, 10, 'chassis'), box(14, 7.8, 6, 14.6, 9, 10, 'chassis')]
+    e += [box(6.4, 0.2, 1.2, 9.6, 0.8, 2.5, 'caoutchouc'), box(6.2, 6, 2.3, 9.8, 8.4, 2.65, 'plastique'),
+          box(7.6, 6.4, 2.2, 8.4, 8, 2.35, 'vert_fonce'), box(6, 11.4, 13, 10, 12.4, 13.8, 'acier')]
+    return e
+
+
+def poubelle_couvercle():
+    e = [box(2.4, 12, 2.4, 13.6, 12.8, 13.6, 'acier'), box(3, 12.8, 3, 13, 13.6, 13, 'vert'),
+         box(4.2, 13.6, 4.2, 11.8, 14.2, 11.8, 'vert_fonce'), box(6, 14.2, 7.4, 6.8, 15.2, 8.6, 'acier'),
+         box(9.2, 14.2, 7.4, 10, 15.2, 8.6, 'acier'), box(6, 15.2, 7.4, 10, 15.9, 8.6, 'chassis'),
+         box(6.6, 12.1, 1.9, 9.4, 12.7, 2.4, 'chassis')]
+    return e
+
+
+def robot_corps():
+    e = disque(8, 0.7, 2.8, 8, 6.4, 'plastique')
+    e += disque(8, 2.8, 3.3, 8, 5.6, 'plastique_gris')
+    e += disque(8, 1.3, 2.1, 8, 6.55, 'chassis')
+    # pare-chocs avant, capteurs, bouton
+    e += [box(4.6, 1.0, 1.05, 11.4, 2.5, 1.6, 'caoutchouc'), box(5.4, 1.5, 0.95, 6.6, 2.1, 1.05, 'acier'),
+          box(9.4, 1.5, 0.95, 10.6, 2.1, 1.05, 'acier'), box(7.5, 1.4, 0.95, 8.5, 2.2, 1.05, 'phare'),
+          box(6.6, 3.3, 3.6, 9.4, 3.45, 5, 'chassis'), box(5.4, 3.3, 11.2, 10.6, 3.45, 12.2, 'email')]
+    return e
+
+
+def robot_tourelle():
+    return disque(8, 3.3, 4.2, 8.6, 1.9, 'chassis') + disque(8, 4.2, 4.6, 8.6, 2.1, 'email') + [box(7.6, 3.5, 6.5, 8.4, 4.0, 6.75, 'phare')]
+
+
+def robot_brosse(cx, cz):
+    e = [box(cx - 0.5, 0.35, cz - 0.5, cx + 0.5, 0.8, cz + 0.5, 'acier')]
+    for a in (0, 45):
+        e.append(box(cx - 2.4, 0.1, cz - 0.22, cx + 2.4, 0.42, cz + 0.22, 'crin', ('y', a, [cx, 0.2, cz]) if a else None))
+        e.append(box(cx - 0.22, 0.12, cz - 2.4, cx + 0.22, 0.4, cz + 2.4, 'crin_pointe', ('y', a, [cx, 0.2, cz]) if a else None))
+    return e
+
+
+def balayeuse_corps():
+    """Balayeuse autoportée, avant vers -z. Unités modèle (16 = un bloc), au sol y = 0."""
+    e = [box(-1, 4, -6, 17, 7, 22, 'chassis'),
+         # nez et trémie
+         box(0, 7, -7, 16, 11, 1, 'jaune'), box(1, 11, -6, 15, 12.5, 0, 'jaune_fonce'), box(-0.4, 5, -8, 16.4, 7.4, -6.8, 'caoutchouc'),
+         box(2, 8, -7.4, 5, 10, -7, 'phare'), box(11, 8, -7.4, 14, 10, -7, 'phare'), box(6.2, 7.9, -7.3, 9.8, 10.1, -7, 'chassis'),
+         # plancher et marchepieds
+         box(0, 7, 1, 16, 7.6, 10, 'caoutchouc'), box(-2.4, 5, 2, -1, 5.8, 9, 'acier'), box(17, 5, 2, 18.4, 5.8, 9, 'acier'),
+         # capot moteur
+         box(0, 7, 12, 16, 14, 23, 'jaune'), box(1, 14, 13, 15, 15.4, 22, 'jaune_fonce'), box(-0.3, 9, 12.6, 16.3, 10, 23.3, 'chassis'),
+         # siège
+         box(3, 14.6, 9.4, 13, 15.4, 12, 'chassis'), box(3, 12.6, 6.4, 13, 14.4, 14, 'cuir'), box(3.4, 14.4, 12.4, 12.6, 22, 14.2, 'cuir'),
+         box(5, 7.6, 9, 11, 12.6, 12, 'chassis'),
+         # colonne de direction
+         box(7, 7.6, 0.2, 9, 14.4, 1.6, 'chassis'), box(5.4, 12.4, -0.4, 10.6, 14, 1.2, 'jaune_fonce'),
+         # pot d'échappement, mât
+         box(14, 15.4, 18, 15.2, 20.5, 19.2, 'acier'), box(13.7, 20.5, 17.7, 15.5, 21.1, 19.5, 'chassis'),
+         box(1.2, 15.4, 19.6, 1.9, 23, 20.3, 'acier')]
+    for x in (3.4, 6, 8.6, 11.2):
+        e.append(box(x, 9.9 + 0.9, 23, x + 1.4, 13, 23.25, 'chassis'))
+    # garde-boue
+    for x1, x2 in ((-2.6, 0), (16, 18.6)):
+        e.append(box(x1, 8.4, 13.4, x2, 9.4, 21.6, 'chassis'))
+    # bras des brosses
+    e += [box(-2.4, 5.4, -7, -0.9, 6.4, -4.6, 'acier'), box(16.9, 5.4, -7, 18.4, 6.4, -4.6, 'acier')]
+    return e
+
+
+def balayeuse_volant():
+    e = [box(7.6, 14, -0.1, 8.4, 15.4, 0.7, 'acier')]
+    e += [box(4.6, 15.2, -3, 11.4, 16, -2.2, 'caoutchouc'), box(4.6, 15.2, 2.8, 11.4, 16, 3.6, 'caoutchouc'),
+          box(4.6, 15.21, -2.2, 5.4, 15.99, 2.8, 'caoutchouc'), box(10.6, 15.21, -2.2, 11.4, 15.99, 2.8, 'caoutchouc'),
+          box(5.4, 15.35, 0, 10.6, 15.85, 0.6, 'acier'), box(7.7, 15.36, -2.2, 8.3, 15.84, 2.8, 'acier'),
+          box(7.1, 15.3, -0.6, 8.9, 16.1, 1.2, 'jaune_fonce')]
+    return e
+
+
+def rouleau(cy, cz, r, x1, x2):
+    """Brosse cylindrique (axe x)."""
+    e = [box(x1 - 0.5, cy - 0.6, cz - 0.6, x2 + 0.5, cy + 0.6, cz + 0.6, 'acier')]
+    for n, a in enumerate((0, 22.5, 45, -22.5)):
+        d = n * 0.07
+        e.append(box(x1 + d, cy - r, cz - 0.6, x2 - d, cy + r, cz + 0.6, 'crin', ('x', a, [8, cy, cz]) if a else None))
+        e.append(box(x1 + d + 0.03, cy - 0.6, cz - r, x2 - d - 0.03, cy + 0.6, cz + r, 'crin_pointe', ('x', a, [8, cy, cz]) if a else None))
+    return e
+
+
+def poussiere():
+    """Mouton de poussière."""
+    return [box(4, 0, 5, 12, 3, 11, 'poussiere'), box(5, 0, 3.6, 10.6, 2.2, 12.4, 'poussiere', ('y', 22.5, [8, 0, 8])),
+            box(5.4, 3, 6, 10.4, 5, 10, 'poussiere', ('y', -22.5, [8, 0, 8])), box(3, 0, 7, 5, 1.6, 9.4, 'poussiere'),
+            box(11, 0, 6, 13.2, 1.3, 8.4, 'poussiere'), box(6.8, 5, 7.2, 8.6, 6, 8.8, 'poussiere'),
+            box(9.4, 2.6, 5.6, 11, 4, 7, 'poussiere', ('z', 22.5, [10, 3, 6])), box(4.4, 2.8, 9, 6, 4, 10.4, 'poussiere', ('x', 22.5, [5, 3, 9.6]))]
+
+
+# Pièces mobiles : nom → (pivot en unités modèle, éléments). « corps » ne bouge pas.
+MESHES = {
+    'balayette': {'corps': ([8, 8, 8], balayette())},
+    'pelle': {'corps': ([8, 8, 8], pelle())},
+    'lisseuse': {'corps': ([8, 0, 8], lisseuse()[:9]), 'manche': ([8, 4.1, 8], lisseuse()[9:])},
+    'poussiere': {'corps': ([8, 0, 8], poussiere())},
+    'poubelle': {'corps': ([8, 0, 8], poubelle_cuve()), 'couvercle': ([8, 12, 13.4], poubelle_couvercle())},
+    'robot': {'corps': ([8, 0, 8], robot_corps()), 'tourelle': ([8, 0, 8.6], robot_tourelle()),
+              'voyant': ([8, 3.4, 4.3], [box(7.6, 3.45, 3.9, 8.4, 3.62, 4.7, 'led')]),
+              'brosse_g': ([3.4, 0, 3.4], robot_brosse(3.4, 3.4)), 'brosse_d': ([12.6, 0, 3.4], robot_brosse(12.6, 3.4))},
+    'balayeuse': {'corps': ([8, 0, 8], balayeuse_corps()), 'volant': ([8, 15.4, 0.3], balayeuse_volant()),
+                  'gyrophare': ([1.55, 23, 19.95], [box(0.4, 23, 18.8, 2.7, 23.5, 21.1, 'chassis'),
+                                                   box(0.65, 23.5, 19.05, 2.45, 25.6, 20.85, 'gyrophare'),
+                                                   box(0.6, 23.9, 19.6, 1.0, 25.2, 20.3, 'phare')]),
+                  'roue_avg': ([-0.2, 3, 5.4], roue(-0.6, 3, 5.4, 3, 2.4)), 'roue_avd': ([16.2, 3, 5.4], roue(16.6, 3, 5.4, 3, 2.4)),
+                  'roue_arg': ([-0.6, 4, 17.5], roue(-1.2, 4, 17.5, 4, 2.6)), 'roue_ard': ([16.6, 4, 17.5], roue(17.2, 4, 17.5, 4, 2.6)),
+                  'brosse_g': ([-1.6, 0, -7.6], brosse_disque(-1.6, 0.1, -7.6, 4.4)),
+                  'brosse_d': ([17.6, 0, -7.6], brosse_disque(17.6, 0.1, -7.6, 4.4)),
+                  'rouleau': ([8, 2.6, 0], rouleau(2.6, 0, 2.5, 1, 15))},
+}
+
+
+def tout(nom):
+    return [el for _, els in MESHES[nom].values() for el in els]
 
 
 # ───────────── rendu (même convention que Minecraft) ─────────────
@@ -246,6 +450,28 @@ MODELS = {
 }
 
 
+def bloc_en_main(s, y=2.5):
+    return {'thirdperson_righthand': t([75, 45, 0], [0, y, 0], s), 'thirdperson_lefthand': t([75, 45, 0], [0, y, 0], s),
+            'firstperson_righthand': t([0, 135, 0], [0, y, 0], s), 'firstperson_lefthand': t([0, 135, 0], [0, y, 0], s)}
+
+
+MODELS['lisseuse'] = {
+    'elements': tout('lisseuse'), 'gui': (30, 35, -40), 'fixed': (0, 0, -45), 'particle': 'feutre',
+    # semelle devant, manche vers l'épaule du joueur
+    'hands': {
+        'thirdperson_righthand': t([65, 0, 0], [0, 2, -4], 0.62), 'thirdperson_lefthand': t([65, 0, 0], [0, 2, -4], 0.62),
+        'firstperson_righthand': t([50, 10, -4], [-1, 2, -9], 0.52), 'firstperson_lefthand': t([50, 10, -4], [-1, 2, -9], 0.52),
+    }}
+MODELS['poussiere'] = {'elements': tout('poussiere'), 'gui': (30, 30, 0), 'fixed': (0, 180, 0), 'particle': 'poussiere',
+                       'hands': bloc_en_main(0.4)}
+MODELS['poubelle'] = {'elements': tout('poubelle'), 'gui': (30, 225, 0), 'fixed': (0, 180, 0), 'particle': 'vert',
+                      'hands': bloc_en_main(0.4, 4)}
+MODELS['robot'] = {'elements': tout('robot'), 'gui': (40, 205, 0), 'fixed': (90, 180, 0), 'particle': 'plastique',
+                   'hands': bloc_en_main(0.5, 6)}
+MODELS['balayeuse'] = {'elements': tout('balayeuse'), 'gui': (25, 215, 0), 'fixed': (0, 90, 0), 'particle': 'jaune',
+                       'hands': bloc_en_main(0.3)}
+
+
 def model_json(spec):
     elements = []
     for el in spec['elements']:
@@ -261,7 +487,8 @@ def model_json(spec):
         elements.append(out)
     display = dict(spec['hands'])
     display['gui'] = fitted(spec['elements'], spec['gui'], 15.5)
-    display['ground'] = t([0, 0, 0], [0, 2, 0], 0.4)
+    ys = [el['from'][1] for el in spec['elements']]
+    display['ground'] = t([0, 0, 0], [0, round(2 + (8 - min(ys)) * 0.4 - 3, 2), 0], 0.4)
     display['fixed'] = fitted(spec['elements'], spec['fixed'], 22)
     used = sorted({el['tex'] for el in spec['elements']})
     textures = {n: f'{ID}:item/{n}' for n in used}
@@ -286,6 +513,57 @@ def logo(size):
     return im
 
 
+PALETTE = {n: i for i, n in enumerate(TEXTURES)}
+
+
+def mesh_json(parts):
+    """Forme compacte lue par mesh/Mesh.java : [x1,y1,z1,x2,y2,z2,texture] + éventuellement [axe,angle,ox,oy,oz]."""
+    out = {}
+    for nom, (pivot, els) in parts.items():
+        rows = []
+        for el in els:
+            row = [round(v, 3) for v in el['from'] + el['to']] + [PALETTE[el['tex']]]
+            if el['rot']:
+                a, deg, o = el['rot']
+                row += ['xyz'.index(a), deg] + [round(v, 3) for v in o]
+            rows.append(row)
+        out[nom] = {'pivot': pivot, 'boites': rows}
+    return out
+
+
+def sol_lisse(age):
+    """Vernis translucide : reflets en diagonale, de plus en plus discrets."""
+    im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    force = (1.0, 0.6, 0.3)[age]
+    for y in range(16):
+        for x in range(16):
+            d = (x + y) % 16
+            a = 26 + (70 if d in (3, 4) else 40 if d in (2, 5) else 22 if d == 10 else 0)
+            im.putpixel((x, y), (236, 246, 255, int(a * force)))
+    return im
+
+
+def blocs():
+    """Modèles et états des blocs."""
+    d = MODELS['poubelle']
+    cuve = model_json({**d, 'elements': MESHES['poubelle']['corps'][1]})
+    cuve.pop('display')
+    write(os.path.join(ASSETS, 'models/block/poubelle.json'), cuve)
+    tours = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
+    write(os.path.join(ASSETS, 'blockstates/poubelle.json'),
+          {'variants': {f'facing={f}': {'model': f'{ID}:block/poubelle', **({'y': a} if a else {})} for f, a in tours.items()}})
+    os.makedirs(os.path.join(ASSETS, 'textures/block'), exist_ok=True)
+    for age in range(3):
+        sol_lisse(age).save(os.path.join(ASSETS, 'textures/block', f'sol_lisse_{age}.png'))
+        write(os.path.join(ASSETS, 'models/block', f'sol_lisse_{age}.json'), {
+            'render_type': 'minecraft:translucent', 'ambientocclusion': False,
+            'textures': {'all': f'{ID}:block/sol_lisse_{age}', 'particle': f'{ID}:block/sol_lisse_{age}'},
+            'elements': [{'from': [0, 0.2, 0], 'to': [16, 0.2, 16],
+                          'faces': {'up': {'uv': [0, 0, 16, 16], 'texture': '#all'}}}]})
+    write(os.path.join(ASSETS, 'blockstates/sol_lisse.json'),
+          {'variants': {f'usure={a}': {'model': f'{ID}:block/sol_lisse_{a}'} for a in range(3)}})
+
+
 def main():
     os.makedirs(os.path.join(ASSETS, 'textures/item'), exist_ok=True)
     for name in TEXTURES:
@@ -295,13 +573,24 @@ def main():
         # définition d'item (Minecraft 1.21.4 et plus ; ignorée avant)
         write(os.path.join(ASSETS, 'items', name + '.json'),
               {'model': {'type': 'minecraft:model', 'model': f'{ID}:item/{name}'}})
+    atlas = Image.new('RGBA', (256, 32), (0, 0, 0, 0))
+    for name, i in PALETTE.items():
+        atlas.paste(texture(name), (i % 16 * 16, i // 16 * 16))
+    os.makedirs(os.path.join(ASSETS, 'textures/entity'), exist_ok=True)
+    atlas.save(os.path.join(ASSETS, 'textures/entity/materiaux.png'))
+    for name, parts in MESHES.items():
+        path = os.path.join(ASSETS, 'meshes', name + '.json')
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as f:
+            json.dump(mesh_json(parts), f, separators=(',', ':'))
+    blocs()
     logo(400).save(os.path.join(ROOT, 'curseforge/avatar.png'))
     logo(256).save(os.path.join(ROOT, 'src/main/resources', ID + '_logo.png'))
     if '--preview' in sys.argv:
-        sheet = Image.new('RGBA', (1600, 1200), (198, 198, 198, 255))
-        for row, name in enumerate(('balayette', 'pelle')):
-            for col, angles in enumerate((MODELS[name]['gui'], (15, -20 if row == 0 else 110, 0), (90, 0, 0) if row else (0, 0, 0))):
-                sheet.alpha_composite(render(MODELS[name]['elements'], angles, 520), (10 + col * 530, 40 + row * 600))
+        noms = ('balayette', 'pelle', 'lisseuse', 'poubelle', 'robot', 'balayeuse')
+        sheet = Image.new('RGBA', (1500, 1000), (198, 198, 198, 255))
+        for n, name in enumerate(noms):
+            sheet.alpha_composite(render(MODELS[name]['elements'], MODELS[name]['gui'], 470), (15 + n % 3 * 500, 15 + n // 3 * 500))
         os.makedirs(os.path.join(ROOT, 'curseforge/screenshots'), exist_ok=True)
         sheet.save(os.path.join(ROOT, 'curseforge/screenshots/modeles.png'))
 

@@ -142,7 +142,7 @@ jobs:
           for d in all/buildlog-*; do [ -d "$d" ] && cp "$d"/*.log "/tmp/logs/$NAME/" 2>/dev/null; done
           {
             echo "build: ${{ needs.build.result }}  test: ${{ needs.test.result }}  ${GITHUB_SHA}"
-            for f in /tmp/logs/$NAME/*/clienttest.log; do [ -f "$f" ] && echo "$(basename $(dirname $f)): $(grep -o 'RESULT: .*' "$f" | tail -1)"; done
+            for f in /tmp/logs/$NAME/*/clienttest.log; do [ -f "$f" ] && echo "$(basename $(dirname $f)): client $(grep -o 'RESULT: .*' "$f" | tail -1), serveur $(grep -o 'RESULT: .*' "$(dirname $f)/selftest.log" | tail -1)"; done
           } > "/tmp/logs/$NAME/status.txt"
           cat "/tmp/logs/$NAME/status.txt"
           cd /tmp/logs

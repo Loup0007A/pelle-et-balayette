@@ -1,0 +1,20 @@
+{
+  "criteria": {
+    "fait": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "pelle_et_balayette:balayette"
+    },
+    "frame": "task",
+    "title": {
+      "translate": "advancements.pelle_et_balayette.coup_de_balai.title"
+    },
+    "description": {
+      "translate": "advancements.pelle_et_balayette.coup_de_balai.description"
+    },
+    "background": "minecraft:textures/block/smooth_stone.png"
+  }
+}

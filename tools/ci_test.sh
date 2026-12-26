@@ -2,7 +2,7 @@
 # Test en jeu d'un jar : vrai serveur (mise en scène) + vrai client (portablemc, Xvfb, rendu logiciel)
 # qui balaie, ramasse, vide la pelle dans un coffre et prend des captures.
 # Usage : tools/ci_test.sh <jar> <loader: forge|neoforge> <version du loader> <nom du test>
-#   ex.   tools/ci_test.sh out/pelle-et-balayette-1.0.0-forge-1.21.1.jar forge 1.21.1-52.0.7 forge-1.21.1
+#   ex.   tools/ci_test.sh out/pelle-et-balayette-1.1.0-forge-1.21.1.jar forge 1.21.1-52.0.7 forge-1.21.1
 set -u
 JAR="$(realpath "$1")"; LOADER="$2"; LV="$3"; NAME="$4"
 OUT="$PWD/ci-out/$NAME"; mkdir -p "$OUT/screenshots"
@@ -56,4 +56,5 @@ cp client/crash-reports/*.txt "$OUT/" 2>/dev/null || true
 ls "$OUT/screenshots" | wc -l
 pkill -f "nogui" || true
 wait
-grep -q "\[SELFTEST\] READY" "$OUT/selftest.log" && grep -q "\[CLIENTTEST\] RESULT: OK" "$OUT/clienttest.log"
+grep "\[SELFTEST\]" "$OUT/selftest.log" | tail -14
+grep -q "\[SELFTEST\] RESULT: OK" "$OUT/selftest.log" && grep -q "\[CLIENTTEST\] RESULT: OK" "$OUT/clienttest.log"

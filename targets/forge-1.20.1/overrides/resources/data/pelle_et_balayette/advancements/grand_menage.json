@@ -1,0 +1,20 @@
+{
+  "criteria": {
+    "fait": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "pelle_et_balayette:poubelle"
+    },
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.pelle_et_balayette.grand_menage.title"
+    },
+    "description": {
+      "translate": "advancements.pelle_et_balayette.grand_menage.description"
+    }
+  },
+  "parent": "pelle_et_balayette:coup_de_balai"
+}
