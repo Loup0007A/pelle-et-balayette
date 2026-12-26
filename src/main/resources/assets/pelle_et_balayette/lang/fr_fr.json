@@ -1,0 +1,10 @@
+{
+  "item.pelle_et_balayette.balayette": "Balayette",
+  "item.pelle_et_balayette.balayette.usage": "Clic droit : balayer les objets en un tas",
+  "item.pelle_et_balayette.balayette.duo": "Pelle dans l'autre main : on balaie dedans",
+  "item.pelle_et_balayette.pelle": "Pelle à poussière",
+  "item.pelle_et_balayette.pelle.fill": "Piles : %s / %s",
+  "item.pelle_et_balayette.pelle.scoop": "Clic droit : ramasser les objets",
+  "item.pelle_et_balayette.pelle.unload": "Accroupi + clic droit sur un coffre : vider dedans",
+  "item.pelle_et_balayette.pelle.dump": "Accroupi + clic droit ailleurs : renverser"
+}

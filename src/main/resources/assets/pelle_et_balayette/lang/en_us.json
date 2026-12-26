@@ -1,0 +1,10 @@
+{
+  "item.pelle_et_balayette.balayette": "Hand Brush",
+  "item.pelle_et_balayette.balayette.usage": "Right-click: sweep items into a pile",
+  "item.pelle_et_balayette.balayette.duo": "Dustpan in the other hand: sweep straight into it",
+  "item.pelle_et_balayette.pelle": "Dustpan",
+  "item.pelle_et_balayette.pelle.fill": "Stacks: %s / %s",
+  "item.pelle_et_balayette.pelle.scoop": "Right-click: scoop up items",
+  "item.pelle_et_balayette.pelle.unload": "Sneak + right-click a container: empty into it",
+  "item.pelle_et_balayette.pelle.dump": "Sneak + right-click elsewhere: tip it out"
+}

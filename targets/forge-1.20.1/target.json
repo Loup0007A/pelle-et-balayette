@@ -1,0 +1,20 @@
+{
+  "tags": [
+    "forge",
+    "mc120",
+    "mc1201"
+  ],
+  "rewrites": [
+    [
+      "ResourceLocation.fromNamespaceAndPath(",
+      "new ResourceLocation("
+    ],
+    [
+      "ResourceLocation.withDefaultNamespace(",
+      "new ResourceLocation("
+    ]
+  ],
+  "delete": [
+    "resources/data/pelle_et_balayette/recipe"
+  ]
+}

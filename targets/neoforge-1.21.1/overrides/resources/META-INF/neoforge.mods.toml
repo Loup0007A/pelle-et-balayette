@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+issueTrackerURL="https://github.com/Loup0007A/pelle-et-balayette/issues"
+
+[[mods]]
+modId="pelle_et_balayette"
+version="${version}"
+displayName="Pelle & Balayette"
+authors="Loup0007A"
+displayURL="https://github.com/Loup0007A/pelle-et-balayette"
+logoFile="pelle_et_balayette_logo.png"
+description='''
+A hand brush and a dustpan, finely modelled in 3D, and actually useful:
+sweep scattered items into a neat pile, scoop them up and tip them into a chest.
+
+Une balayette et une pelle à poussière en 3D, vraiment utiles : balayez, ramassez, videz dans un coffre.
+'''
+
+[[dependencies.pelle_et_balayette]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.0,21.2)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.pelle_et_balayette]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21,1.21.2)"
+    ordering="NONE"
+    side="BOTH"
