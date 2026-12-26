@@ -304,16 +304,19 @@ public class RobotEntity extends Machine {
             aller(but, dx * dx + dz * dz);
         }
 
-        /** Suit un chemin jusqu'à la case, puis finit tout droit : un chemin s'arrête à un demi-bloc du but. */
+        /**
+         * Va jusqu'au point exact. Un chemin du jeu s'arrête avant le but : dès qu'il est fini, ou tout près,
+         * on termine en ligne droite ; coincé contre un angle de mur, on repasse par un chemin pour contourner.
+         */
         private void aller(Vec3 but, double distance) {
-            // Coincé en ligne droite (angle de mur) : on repasse par un vrai chemin pour contourner.
             if (distance < 2.2 && sansProgres < 15) {
                 getNavigation().stop();
-                getMoveControl().setWantedPosition(but.x, but.y, but.z, 1.0);
             } else if (--recalcul <= 0) {
                 recalcul = 10;
-                getNavigation().moveTo(but.x, but.y, but.z, 1.0);
+                var chemin = getNavigation().createPath(BlockPos.containing(but), 0);
+                if (chemin != null) getNavigation().moveTo(chemin, 1.0);
             }
+            if (getNavigation().isDone()) getMoveControl().setWantedPosition(but.x, but.y, but.z, 1.0);
         }
     }
 
