@@ -227,12 +227,12 @@ def t(rotation, translation, scale):
 MODELS = {
     'balayette': {
         'elements': balayette(), 'gui': (32, -30, 22.5), 'fixed': (90, 180, 45), 'particle': 'crin',
-        # le manche (+x) revient vers le joueur
+        # le manche (+x) revient vers le joueur. Main gauche : Minecraft inverse lui-même y, z et le décalage x.
         'hands': {
             'thirdperson_righthand': t([0, -90, 0], [0, 1.5, -4], 0.6),
-            'thirdperson_lefthand': t([0, -90, 0], [0, 1.5, -4], 0.6),
-            'firstperson_righthand': t([10, -75, 0], [0.5, 2.5, -1], 0.55),
-            'firstperson_lefthand': t([10, -105, 0], [0.5, 2.5, -1], 0.55),
+            'thirdperson_lefthand': t([0, 90, 0], [0, 1.5, -4], 0.6),
+            'firstperson_righthand': t([10, -68, 0], [-0.5, 5.5, -1.5], 0.42),
+            'firstperson_lefthand': t([10, 112, 0], [-0.5, 5.5, -1.5], 0.42),
         }},
     'pelle': {
         'elements': pelle(), 'gui': (35, 135, 0), 'fixed': (90, 180, 45), 'particle': 'email',
@@ -240,8 +240,8 @@ MODELS = {
         'hands': {
             'thirdperson_righthand': t([0, 0, 0], [0, 1.5, -5.5], 0.55),
             'thirdperson_lefthand': t([0, 0, 0], [0, 1.5, -5.5], 0.55),
-            'firstperson_righthand': t([8, 14, 0], [0.5, 2.5, -2], 0.48),
-            'firstperson_lefthand': t([8, -14, 0], [0.5, 2.5, -2], 0.48),
+            'firstperson_righthand': t([14, 18, 0], [-0.5, 5.5, -2], 0.4),
+            'firstperson_lefthand': t([14, 18, 0], [-0.5, 5.5, -2], 0.4),
         }},
 }
 
@@ -262,7 +262,7 @@ def model_json(spec):
     display = dict(spec['hands'])
     display['gui'] = fitted(spec['elements'], spec['gui'], 15.5)
     display['ground'] = t([0, 0, 0], [0, 2, 0], 0.4)
-    display['fixed'] = fitted(spec['elements'], spec['fixed'], 14)
+    display['fixed'] = fitted(spec['elements'], spec['fixed'], 22)
     used = sorted({el['tex'] for el in spec['elements']})
     textures = {n: f'{ID}:item/{n}' for n in used}
     textures['particle'] = f'{ID}:item/{spec["particle"]}'
