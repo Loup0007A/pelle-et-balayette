@@ -11,3 +11,4 @@
 - Recettes : une copie par format (`src/main`, `targets/forge-1.20.1`, `targets/neoforge-26.3`).
 - Le mod ajoute des objets : requis côté serveur et client.
 - Nouvelle version = `mod_version` dans `gradle.properties` + section `## x.y.z` dans `CHANGELOG.md`.
+- Images de présentation : `debug/Vitrine.java`, tournées par le job `vitrine` quand le message de commit contient `[vitrine]`. Vidéos dans `ci-logs/main/vitrine/*.mp4`, à convertir avec `tools/gifs.sh`.

@@ -10,6 +10,7 @@
 - **Sept nouveaux succès**, dont un défi.
 - Mode d'emploi : scènes plus grandes, un chapitre sur le mouton de poussière, une étape de plus pour le robot.
 - L'ancien objet « Mouton de poussière » s'appelle maintenant « Boule de poussière ».
+- L'aspirateur robot reste à son étage et contourne les meubles au lieu de grimper dessus.
 - Corrigé : le nom donné à un engin se perdait quand on le reposait.
 
 **EN**
@@ -20,6 +21,7 @@
 - **Seven new advancements**, including a challenge.
 - Manual: larger scenes, a chapter on the dust bunny, one more step for the robot.
 - The old "Dust Bunny" item is now called "Dust Ball".
+- The robot vacuum stays on its floor and goes around furniture instead of climbing it.
 - Fixed: a machine lost its custom name when placed again.
 
 ## 1.1.0

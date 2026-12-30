@@ -358,6 +358,14 @@ public final class ClientSelfTest {
             mc().options.keyShift.setDown(false);
             check(mouton.isRemoved() && held().getItem() == PelleEtBalayette.MOUTON.get() && Compat.color(held()) == 0x3AB3DA, "repris en main avec sa couleur");
             shot("43_mouton_en_main");
+            // Une petite bande livrée à elle-même, qui se dispute la poussière.
+            for (int i = 0; i < 4; i++) commande("summon pelle_et_balayette:mouton " + (i - 1) + " -60 -7 {Repas:" + (i == 0 ? 7 : 1) + "}");
+            for (int i = 0; i < 10; i++) commande(String.format(java.util.Locale.ROOT, "summon item %.1f -59.8 %.1f {Item:{id:\"pelle_et_balayette:poussiere\",Count:3b,count:3}}", -2 + i % 5 * 1.1, -6.5 + i / 5 * 1.2));
+        });
+        step(20, () -> boules = boules());
+        step(100, () -> shot("44_moutons_a_table"));
+        step(200, () -> {
+            check(boules >= 20 && boules() < boules / 2, "les moutons mangent seuls (" + boules + " -> " + boules() + ")");
             PelleEtBalayette.LOGGER.info("[CLIENTTEST] RESULT: {}", failures == 0 ? "OK" : "ÉCHEC (" + failures + ")");
         });
         step(5, () -> mc().stop());
@@ -377,6 +385,12 @@ public final class ClientSelfTest {
         //#else
         mc().gameMode.interact(mc().player, e, InteractionHand.MAIN_HAND);
         //#endif
+    }
+
+    private static int boules, perdu;
+
+    private static int boules() {
+        return items().stream().filter(e -> e.getItem().getItem() == PelleEtBalayette.POUSSIERE.get()).mapToInt(e -> e.getItem().getCount()).sum();
     }
 
     private static double robotHaut = -60;
@@ -417,7 +431,14 @@ public final class ClientSelfTest {
     }
 
     private static void tick() {
-        if (!ENABLED || mc().player == null || mc().level == null) return;
+        if (!ENABLED) return;
+        if (mc().player == null || mc().level == null) {
+            if (built && ++perdu == 100) {
+                PelleEtBalayette.LOGGER.error("[CLIENTTEST] RESULT: ÉCHEC (connexion perdue : le serveur est tombé ?)");
+                mc().stop();
+            }
+            return;
+        }
         if (!built) {
             if (++inGame < 200) return;
             build();

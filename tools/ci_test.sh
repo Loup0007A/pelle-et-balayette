@@ -45,7 +45,7 @@ if [[ "$LV" =~ ^2[6-9]\. ]]; then
   echo "version installée : $VERSION"
   LAUNCH=(--jvm "$(command -v java)")
 fi
-LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x720x24" timeout 1700 \
+LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x720x24" timeout -k 10 ${LIMITE:-900} \
   portablemc --main-dir "$PWD/mcmain" start --mc-dir "$PWD/client" "${LAUNCH[@]}" "$VERSION" \
   -u Tester --join-server 127.0.0.1 --resolution 1280x720 \
   --jvm-arg=-Xmx3G,-Dpelleetbalayette.clienttest=true${VITRINE:+,-Dpelleetbalayette.vitrine=true} > "$OUT/clienttest.log" 2>&1
@@ -59,13 +59,13 @@ if [ -n "${VITRINE:-}" ]; then
     ffmpeg -v error -y -framerate 10 -i "client/screenshots/${n}_%03d.png" -c:v libx264 -crf 14 -pix_fmt yuv420p "$OUT/$n.mp4" || true
     cp client/screenshots/${n}_*0.png "$OUT/screenshots/"
   done
-  cp client/crash-reports/*.txt "$OUT/" 2>/dev/null || true
+  cp client/crash-reports/*.txt srv/crash-reports/*.txt "$OUT/" 2>/dev/null || true
   pkill -f "nogui" || true
   ls -l "$OUT"
   exit 0
 fi
 cp client/screenshots/*.png "$OUT/screenshots/" 2>/dev/null || true
-cp client/crash-reports/*.txt "$OUT/" 2>/dev/null || true
+cp client/crash-reports/*.txt srv/crash-reports/*.txt "$OUT/" 2>/dev/null || true
 ls "$OUT/screenshots" | wc -l
 pkill -f "nogui" || true
 wait

@@ -1,8 +1,17 @@
 # 🧹 Pelle & Balayette
 
-Un mod Minecraft pour faire le ménage pour de vrai : balayette, pelle, lisseuse, poubelle, aspirateur robot et balayeuse à conduire.
+**Le ménage devient un jeu.** Balayez, trouvez des petits trésors, adoptez un mouton de poussière, et regardez votre chat faire le tour du salon sur l'aspirateur robot.
 
-![Modèles](curseforge/screenshots/modeles.png)
+![Un chat se promène sur l'aspirateur robot](curseforge/screenshots/chat.gif)
+
+| | |
+|---|---|
+| ![Moutons de poussière](curseforge/screenshots/moutons.gif) | ![Balayage](curseforge/screenshots/balayage.gif) |
+| **Un compagnon tout en poussière.** Il vous suit, mange ce qui traîne et éternue des trouvailles. | **Un vrai coup de balai.** Bruit, miettes et poussière changent selon le sol. |
+| ![Balayeuse](curseforge/screenshots/balayeuse.gif) | ![Mode d'emploi](curseforge/screenshots/manuel.gif) |
+| **Une balayeuse à conduire.** Elle avale tout sur 3 blocs de large. | **Un mode d'emploi 3D animé** pour chaque outil, sans quitter le jeu. |
+
+![Toutes les couleurs](curseforge/screenshots/couleurs.png)
 
 ## 📦 Jars
 
@@ -30,6 +39,28 @@ Le mod ajoute des objets : il doit être installé **sur le serveur et sur le cl
 | Aspirateur robot | Clic droit au sol | Nettoie seul à 12 blocs autour, se vide dans le conteneur collé à sa base |
 | Balayeuse | Clic droit pour monter | Se conduit, avale tout sur 3 blocs de large (27 piles) |
 
+### 🐰 Le mouton de poussière
+
+En balayant, la poussière détale parfois sur ses pattes. Il fuit la balayette, alors rangez-la et tendez-lui une **boule de poussière** : en une à trois bouchées, il vous adopte.
+
+- Il vous suit, et avale la poussière qui traîne. **Au neuvième repas, il éternue une trouvaille.**
+- Clic droit à main vide : assis ou debout. Accroupi + clic droit à main vide : le reprendre en main.
+- Les teintures lui vont très bien.
+
+### 🐱 Taxi !
+
+Un chat debout près d'un aspirateur robot en marche vient s'asseoir dessus et se laisse promener une minute environ. Un chat à qui vous avez dit « assis » reste à sa place.
+
+### 🎨 Couleurs
+
+Clic droit avec une teinture sur le robot, la balayeuse ou un mouton de poussière. La couleur, comme le nom donné à l'enclume, reste sur l'objet quand on le reprend.
+
+### 💎 Trouvailles
+
+Chaque coup de balai a 2 % de chance de déterrer quelque chose, différent selon le sol : graines dans l'herbe, coquillages dans le sable, pépites sous le tapis… Les créateurs de packs peuvent remplacer chaque table (`data/pelle_et_balayette/loot_table/balayage/<sol>.json`).
+
+### ⚙️ Les engins
+
 Un clic sur le robot l'arrête ou le relance ; accroupi + clic droit le reprend. Accroupi + clic droit ouvre le bac de la balayeuse ; trois coups la récupèrent.
 
 ### 🌫️ Poussière
@@ -40,7 +71,7 @@ Chance par coup de balayette (aucune sur un sol lissé) :
 |---|---|---|---|---|---|---|---|---|
 | 45 % | 32 % | 28 % | 20 % | 18 % | 10 % | 6 % | 5 % | 4 % |
 
-Neuf moutons de poussière font un bloc de gravier. Chaque sol a aussi son propre bruit de balayage.
+Neuf boules de poussière font un bloc de gravier. Chaque sol a aussi son propre bruit de balayage.
 
 ## 🔨 Recettes
 
@@ -57,7 +88,7 @@ b bâton · P planches · H blé (balayette) · F lingot de fer · R rayon de mi
 
 ## 🏆 Succès
 
-**Coup de balai** : balayer pour la première fois. **Grand ménage** : vider sa pelle dans une poubelle.
+Neuf, du premier **Coup de balai** au défi **Taxi !**. Ils ont leur propre onglet.
 
 ## 🛠️ Développement
 
@@ -67,3 +98,4 @@ b bâton · P planches · H blé (balayette) · F lingot de fer · R rayon de mi
 - `python3 tools/sounds.py` : bruitages, entièrement synthétisés. `python3 tools/data.py` : recettes, livre de craft, succès, langues.
 - `tools/apercu/Apercu.java` : rend les scènes du mode d'emploi hors du jeu.
 - La CI compile les quatre cibles et les teste en jeu (branche `ci-logs`).
+- Un message de commit contenant `[vitrine]` refait le tournage des images de présentation (`debug/Vitrine.java`).

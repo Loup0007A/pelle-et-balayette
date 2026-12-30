@@ -253,6 +253,8 @@ public class MoutonEntity extends PathfinderMob implements Teintable {
 
         @Override
         public void tick() {
+            // Le jeu ne revérifie canContinueToUse qu'un tick sur deux : la boule a pu être mangée entre-temps, par lui ou par un autre.
+            if (cible == null || !mangeable(cible)) return;
             getLookControl().setLookAt(cible, 30, 30);
             if (distanceToSqr(cible) < 0.7) {
                 ItemStack reste = cible.getItem().copy();

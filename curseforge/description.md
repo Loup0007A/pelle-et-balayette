@@ -4,21 +4,45 @@
 Pelle & Balayette — Hand Brush and Dustpan
 
 ## Summary
-Real cleaning tools, finely modelled in 3D: hand brush, dustpan, floor polisher, trash can, robot vacuum and a ride-on sweeper. Animated 3D manual included.
+Sweep up little treasures, adopt a living dust bunny, let your cat ride the robot vacuum and drive a street sweeper. Detailed 3D tools, each with an animated in-game manual.
 
 ## Description
 
-**Tidy up, for real.** Everything works in-game, and every tool explains itself: hold the Forward key over an item to watch an animated 3D manual.
+**Cleaning, but fun.** Sweep your floors, dig up little treasures, adopt a dust bunny, and watch your cat tour the living room on a robot vacuum.
 
-- **Hand brush**: hold right-click to sweep items into one pile. Each floor has its own sound, and its own chance of giving a dust bunny.
-- **Dustpan**: scoops up to 9 stacks and empties into any container. Hold it in your other hand to sweep straight into it.
-- **Floor polisher**: a floor stays smooth for 3 days, with no dust and slightly faster walking.
-- **Trash can**: 27 slots and an animated lid. Sneak + click empty-handed, twice, to throw everything away.
-- **Robot vacuum**: roams up to 12 blocks around its base, then goes home to empty itself into the chest or trash can next to it.
+![Cat on a robot vacuum](https://raw.githubusercontent.com/Loup0007A/pelle-et-balayette/main/curseforge/screenshots/chat.gif)
+
+### Adopt a dust bunny
+While you sweep, the dust sometimes runs off on its own feet. Offer it a dust ball and it adopts you. It follows you, gobbles up dust lying around, and **sneezes out a find after its ninth meal**. Make it sit, dye it, or carry it with you.
+
+![Dust bunnies](https://raw.githubusercontent.com/Loup0007A/pelle-et-balayette/main/curseforge/screenshots/moutons.gif)
+
+### Sweeping that feels right
+Nine kinds of floor, each with its own sound, crumbs, dust and finds: seeds in the grass, shells in the sand, nuggets under the carpet.
+
+![Sweeping](https://raw.githubusercontent.com/Loup0007A/pelle-et-balayette/main/curseforge/screenshots/balayage.gif)
+
+### Bigger tools for bigger messes
+- **Dustpan**: scoops 9 stacks and empties into any container.
+- **Floor polisher**: 3 days without dust, and you walk a little faster.
+- **Trash can**: 27 slots, animated lid. Sneak + click empty-handed, twice, to throw it all away.
+- **Robot vacuum**: cleans up to 12 blocks around its base, then goes home to empty itself. Cats love it.
 - **Ride-on sweeper**: climb aboard and drive. It swallows everything 3 blocks wide.
 
-Two advancements, all recipes in the recipe book, English and French.
+![Ride-on sweeper](https://raw.githubusercontent.com/Loup0007A/pelle-et-balayette/main/curseforge/screenshots/balayeuse.gif)
 
-Locked containers, spawn protection and adventure mode are respected.
+### In every colour
+Click the robot, the sweeper or a dust bunny with any dye.
+
+![Colours](https://raw.githubusercontent.com/Loup0007A/pelle-et-balayette/main/curseforge/screenshots/couleurs.png)
+
+### No wiki needed
+Hold the Forward key over any item to open its animated 3D manual. Rotate, pause, jump between steps.
+
+![Manual](https://raw.githubusercontent.com/Loup0007A/pelle-et-balayette/main/curseforge/screenshots/manuel.gif)
+
+**Also:** nine advancements, every recipe in the recipe book, English and French. Locked containers, spawn protection and adventure mode are respected.
+
+**For modpacks:** finds are plain loot tables (`pelle_et_balayette:balayage/<floor>`), so data packs can change them.
 
 Required on both server and client. Forge 1.20.1 and 1.21.1, NeoForge 1.21.1 and 26.3.

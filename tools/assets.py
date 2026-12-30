@@ -533,7 +533,7 @@ MODELS['balayeuse'] = {'elements': tout('balayeuse'), 'gui': (25, 215, 0), 'fixe
 
 
 MODELS['mouton'] = {'elements': tout('mouton'), 'gui': (18, 205, 0), 'fixed': (0, 0, 0), 'particle': 'poussiere',
-                    'hands': bloc_en_main(0.6, 4)}
+                    'hands': bloc_en_main(0.42, 4.5)}
 
 
 def model_json(spec):
