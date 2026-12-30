@@ -1,5 +1,15 @@
 # Journal des versions
 
+## 1.2.1
+
+**FR**
+- Corrigé : le jeu ou le serveur pouvait planter quand un mouton de poussière mangeait une boule au sol. **Ne gardez pas la 1.2.0.**
+- Le mouton de poussière tient mieux dans la main.
+
+**EN**
+- Fixed: the game or server could crash when a dust bunny ate a dust ball off the floor. **Please replace 1.2.0.**
+- The dust bunny sits better in your hand.
+
 ## 1.2.0
 
 **FR**

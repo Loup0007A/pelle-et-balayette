@@ -2,7 +2,7 @@
 # Test en jeu d'un jar : vrai serveur (mise en scène) + vrai client (portablemc, Xvfb, rendu logiciel)
 # qui balaie, ramasse, vide la pelle dans un coffre et prend des captures.
 # Usage : tools/ci_test.sh <jar> <loader: forge|neoforge> <version du loader> <nom du test>
-#   ex.   tools/ci_test.sh out/pelle-et-balayette-1.2.0-forge-1.21.1.jar forge 1.21.1-52.0.7 forge-1.21.1
+#   ex.   tools/ci_test.sh out/pelle-et-balayette-1.2.1-forge-1.21.1.jar forge 1.21.1-52.0.7 forge-1.21.1
 set -u
 JAR="$(realpath "$1")"; LOADER="$2"; LV="$3"; NAME="$4"
 OUT="$PWD/ci-out/$NAME"; mkdir -p "$OUT/screenshots"

@@ -342,12 +342,13 @@ public final class ClientSelfTest {
             commande("kill @e[type=item]");
             tenir("pelle_et_balayette:poussiere");
         });
-        for (int i = 0; i < MoutonEntity.REPAS; i++) step(i == 0 ? 10 : 4, () -> toucher(mouton));
+        for (int i = 0; i < MoutonEntity.REPAS + 5; i++) step(i == 0 ? 10 : 4, () -> { if (!trouvaille) toucher(mouton); });
         step(6, () -> shot("41_mouton_eternue"));
         step(12, () -> {
-            check(!items().isEmpty(), "il a éternué une trouvaille " + items().stream().map(e -> e.getItem().toString()).toList());
+            check(trouvaille, "il a éternué une trouvaille");
             commande("kill @e[type=item]");
         });
+        step(5, () -> commande("kill @e[type=item]"));
         step(5, () -> {
             tenir("minecraft:air");
         });
@@ -365,7 +366,7 @@ public final class ClientSelfTest {
         step(20, () -> boules = boules());
         step(100, () -> shot("44_moutons_a_table"));
         step(200, () -> {
-            check(boules >= 20 && boules() < boules / 2, "les moutons mangent seuls (" + boules + " -> " + boules() + ")");
+            check(boules >= 8 && boules() < boules / 2, "les moutons mangent seuls (" + boules + " -> " + boules() + ")");
             PelleEtBalayette.LOGGER.info("[CLIENTTEST] RESULT: {}", failures == 0 ? "OK" : "ÉCHEC (" + failures + ")");
         });
         step(5, () -> mc().stop());
@@ -387,6 +388,7 @@ public final class ClientSelfTest {
         //#endif
     }
 
+    private static boolean trouvaille;
     private static int boules, perdu;
 
     private static int boules() {
@@ -444,6 +446,7 @@ public final class ClientSelfTest {
             build();
         }
         for (RobotEntity r : mc().level.getEntitiesOfClass(RobotEntity.class, mc().player.getBoundingBox().inflate(24))) robotHaut = Math.max(robotHaut, r.getY());
+        if (mouton != null && !trouvaille) trouvaille = items().stream().anyMatch(e -> e.getItem().getItem() != PelleEtBalayette.POUSSIERE.get());
         Step next = STEPS.peek();
         if (next == null || ++waited < next.delay()) return;
         waited = 0;

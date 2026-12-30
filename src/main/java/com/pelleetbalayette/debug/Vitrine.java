@@ -171,8 +171,9 @@ final class Vitrine {
         }
         for (int i = 0; i < 3; i++) c(String.format(Locale.ROOT, "summon pelle_et_balayette:balayeuse %.1f -60 6.2 {Couleur:%d,Rotation:[%df,0f]}", 203.6 + i * 2.9, new int[]{0xF38BAA, 0x3AB3DA, 0x80C71F}[i], 160 + i * 20));
         c("gamemode spectator");
-        c("tp @s 206.1 -57.6 -4.2 0 29");
+        c("tp @s 206.1 -57.9 -3.0 0 30");
         step(40, () -> { cacher(true); sansInterface = false; });
+        step(40, () -> {});
         filmer("couleurs", 1);
         c("kill @e[type=!player]");
         step(30, () -> commande("kill @e[type=!player]"));
