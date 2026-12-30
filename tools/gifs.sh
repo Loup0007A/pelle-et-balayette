@@ -8,8 +8,10 @@ gif() { # nom, première image, nombre d'images, largeur
 }
 gif chat 0 90 720
 gif moutons 0 80 600
-gif balayage 0 60 600
-gif balayeuse 0 60 600
+gif balayage 2 58 600
+gif balayeuse 4 45 560
 gif manuel 0 125 600
-cp "$D/screenshots/couleurs_000.png" "$O/couleurs.png"
+ffmpeg -v error -y -i "$D/screenshots/couleurs_000.png" -vf "crop=830:390:190:85,scale=1660:-2:flags=neighbor" "$O/couleurs.png"
+# Images fixes pour la galerie CurseForge
+for i in chat:060 moutons:050 balayage:040 balayeuse:040 manuel:080; do cp "$D/screenshots/${i%%:*}_${i##*:}.png" "$O/${i%%:*}.png"; done
 ls -l "$O"
