@@ -23,6 +23,7 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -97,6 +98,11 @@ public class RobotEntity extends Machine {
     @Override
     protected boolean coup(Player player) {
         return true;
+    }
+
+    @Override
+    protected PathNavigation createNavigation(Level level) {
+        return new NavigationRobot(this, level);
     }
 
     @Override

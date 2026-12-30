@@ -304,6 +304,7 @@ public final class ClientSelfTest {
         step(70, () -> shot("37b_robot_en_route"));
         step(230, () -> {
             int reste = objetsPres(-5.5, 7, 5);
+            check(robotHaut < -59.5, "le robot est resté au sol (" + robotHaut + ")");
             check(robotDepart >= 4 && reste <= 1, "le robot ramasse (" + robotDepart + " -> " + reste + ")");
             shot("38_robot_au_travail");
         });
@@ -313,9 +314,11 @@ public final class ClientSelfTest {
             check(objetsPres(-5.5, 7, 5) == 0, "le robot n'a rien laissé (reste " + objetsPres(-5.5, 7, 5) + ")");
             robot = mc().level.getEntitiesOfClass(RobotEntity.class, mc().player.getBoundingBox().inflate(20)).stream().findFirst().orElse(null);
             check(robot != null, "robot toujours là");
+            check(robotHaut < -59.5, "le robot n'a grimpé sur rien (" + robotHaut + ")");
             // Un chat apprivoisé, debout, à portée du robot.
             commande("execute at @e[type=pelle_et_balayette:robot,limit=1] run summon cat ~1.5 ~ ~1.5");
         });
+        step(5, () -> commande("execute at @e[type=pelle_et_balayette:robot,limit=1] run tp @s ~ ~ ~-4 0 30"));
         step(5, () -> commande("data modify entity @e[type=cat,limit=1] Owner set from entity @s UUID"));
         step(200, () -> {
             check(robot.getFirstPassenger() instanceof Cat, "un chat est monté sur le robot (" + robot.getFirstPassenger() + ")");
@@ -343,6 +346,9 @@ public final class ClientSelfTest {
         step(6, () -> shot("41_mouton_eternue"));
         step(12, () -> {
             check(!items().isEmpty(), "il a éternué une trouvaille " + items().stream().map(e -> e.getItem().toString()).toList());
+            commande("kill @e[type=item]");
+        });
+        step(5, () -> {
             tenir("minecraft:air");
         });
         step(10, () -> toucher(mouton));
@@ -373,6 +379,7 @@ public final class ClientSelfTest {
         //#endif
     }
 
+    private static double robotHaut = -60;
     private static RobotEntity robot;
     private static MoutonEntity mouton;
     private static BalayeuseEntity balayeuse;
@@ -415,6 +422,7 @@ public final class ClientSelfTest {
             if (++inGame < 200) return;
             build();
         }
+        for (RobotEntity r : mc().level.getEntitiesOfClass(RobotEntity.class, mc().player.getBoundingBox().inflate(24))) robotHaut = Math.max(robotHaut, r.getY());
         Step next = STEPS.peek();
         if (next == null || ++waited < next.delay()) return;
         waited = 0;

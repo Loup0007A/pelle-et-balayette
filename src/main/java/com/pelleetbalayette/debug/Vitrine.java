@@ -26,6 +26,10 @@ final class Vitrine {
     /** Vrai pendant un plan à la première personne : on cache l'interface mais pas la main. */
     static boolean sansInterface;
 
+    private static void champ(int fov) {
+        mc().options.fov().set(fov);
+    }
+
     private static void cacher(boolean oui) {
         //#if !mc26
         mc().options.hideGui = oui;
@@ -84,8 +88,8 @@ final class Vitrine {
             c("setblock " + (x + 9) + " -60 13 oak_fence");
             c("setblock " + (x + 9) + " -59 13 oak_fence");
             c("setblock " + (x + 9) + " -58 13 lantern");
-            c("fill " + (x + 2) + " -60 -4 " + (x + 2) + " -57 -4 cherry_log");
-            c("fill " + x + " -57 -6 " + (x + 4) + " -55 -2 cherry_leaves[persistent=true] keep");
+            c("place feature minecraft:cherry " + (x + 3) + " -60 -5");
+            c("place feature minecraft:cherry " + (x + 8) + " -60 17");
         }
     }
 
@@ -100,8 +104,10 @@ final class Vitrine {
             "time set 3500", "weather clear 999999", "gamemode spectator", "tp @s 206 -56 -3 0 28", "clear @s"}) c(s);
         step(100, () -> {});
         c("kill @e[type=!player]");
+        step(30, () -> commande("kill @e[type=!player]"));
+        step(30, () -> {});
         salon();
-        step(40, () -> cacher(true));
+        step(40, () -> { champ(42); cacher(true); champ(45); });
 
         // 1. Le chat en taxi
         c("summon pelle_et_balayette:robot 201.5 -60 6.5");
@@ -110,12 +116,14 @@ final class Vitrine {
         double[][] ou = {{203.6, 4.4}, {205.2, 6.9}, {206.9, 4.2}, {208.8, 6.6}, {209.9, 3.4}, {207.2, 2.2}};
         for (int i = 0; i < ou.length; i++) objet(trainent[i], ou[i][0], ou[i][1]);
         c("ride @e[type=cat,limit=1] mount @e[type=pelle_et_balayette:robot,limit=1]");
-        c("tp @s 206.5 -58.9 -1.6 0 34");
+        c("tp @s 206 -58.3 -2.6 0 25");
         c("tick rate 6");
         step(6, () -> {});
         filmer("chat", 110);
         c("tick rate 20");
         c("kill @e[type=!player]");
+        step(30, () -> commande("kill @e[type=!player]"));
+        step(30, () -> {});
 
         // 2. Les moutons de poussière
         String maitre = mc().player.getUUID().toString();
@@ -123,7 +131,7 @@ final class Vitrine {
         for (int i = 0; i < 5; i++) {
             c(String.format(Locale.ROOT, "summon pelle_et_balayette:mouton %.1f -60 %.1f {Couleur:%d,Repas:%d,Maitre:\"%s\"}", 203.5 + i * 1.5, 6.8 - (i % 2) * 0.9, teintes[i], i == 2 ? 7 : 2, maitre));
         }
-        c("tp @s 206.5 -59.9 -0.4 0 20");
+        c("tp @s 206.3 -60.0 -0.6 0 15");
         step(20, () -> {});
         c("tick rate 6");
         double[][] miettes = {{204.4, 4.2}, {206.6, 3.4}, {208.6, 4.4}, {205.4, 3.0}, {207.4, 5.0}, {206.4, 4.4}};
@@ -131,6 +139,8 @@ final class Vitrine {
         filmer("moutons", 100);
         c("tick rate 20");
         c("kill @e[type=!player]");
+        step(30, () -> commande("kill @e[type=!player]"));
+        step(30, () -> {});
 
         // 3. Balayer, à la première personne
         for (int i = 0; i < 10; i++) objet(new String[]{"apple", "bread", "gold_ingot", "carrot", "diamond", "cookie", "emerald", "coal", "iron_ingot", "sweet_berries"}[i],
@@ -139,7 +149,7 @@ final class Vitrine {
         c("item replace entity @s hotbar.0 with pelle_et_balayette:balayette");
         c("item replace entity @s weapon.offhand with air");
         c("tp @s 206.5 -60 1.4 0 36");
-        step(30, () -> { select(0); cacher(false); sansInterface = true; });
+        step(30, () -> { select(0); champ(62); cacher(false); sansInterface = true; });
         c("tick rate 6");
         filmer("balayage", 8);
         step(1, () -> mc().options.keyUse.setDown(true));
@@ -150,31 +160,37 @@ final class Vitrine {
         step(1, () -> mc().options.keyUse.setDown(false));
         c("tick rate 20");
         c("kill @e[type=!player]");
+        step(30, () -> commande("kill @e[type=!player]"));
+        step(30, () -> {});
 
         // 4. La gamme de couleurs
         int[] gamme = {0xB02E26, 0xF9801D, 0xFED83D, 0x80C71F, 0x3AB3DA, 0x8932B8, 0xF38BAA};
         for (int i = 0; i < gamme.length; i++) {
-            c(String.format(Locale.ROOT, "summon pelle_et_balayette:robot %.1f -60 3.6 {Etat:0b,Couleur:%d,Rotation:[180f,0f]}", 203.1 + i * 1.15, gamme[i]));
-            c(String.format(Locale.ROOT, "summon pelle_et_balayette:mouton %.1f -60 2.3 {Couleur:%d,Assis:1,Maitre:\"%s\",Rotation:[180f,0f]}", 203.6 + i * 0.97, gamme[(i + 3) % 7], maitre));
+            c(String.format(Locale.ROOT, "summon pelle_et_balayette:robot %.1f -60 3.9 {Etat:0b,Couleur:%d,Rotation:[180f,0f]}", 202.7 + i * 1.12, gamme[i]));
+            c(String.format(Locale.ROOT, "summon pelle_et_balayette:mouton %.1f -60 2.6 {Couleur:%d,Assis:1,Maitre:\"%s\",Rotation:[180f,0f]}", 203.0 + i * 1.02, gamme[(i + 3) % 7], maitre));
         }
         for (int i = 0; i < 3; i++) c(String.format(Locale.ROOT, "summon pelle_et_balayette:balayeuse %.1f -60 6.2 {Couleur:%d,Rotation:[%df,0f]}", 203.6 + i * 2.9, new int[]{0xF38BAA, 0x3AB3DA, 0x80C71F}[i], 160 + i * 20));
         c("gamemode spectator");
-        c("tp @s 206.5 -59.0 -2.2 0 24");
+        c("tp @s 206.1 -57.6 -4.2 0 29");
         step(40, () -> { cacher(true); sansInterface = false; });
         filmer("couleurs", 1);
         c("kill @e[type=!player]");
+        step(30, () -> commande("kill @e[type=!player]"));
+        step(30, () -> {});
 
         // 5. La balayeuse dans la rue
         c("tp @s 268 -56 5 -90 20");
         step(60, () -> {});
         rue();
         c("kill @e[type=!player]");
+        step(30, () -> commande("kill @e[type=!player]"));
+        step(30, () -> {});
         for (int i = 0; i < 44; i++) objet(trainent[i % 6], 247 + i * 0.95, 3.7 + (i * 7 % 5) * 0.65);
         c("gamemode creative");
         c("tp @s 241.5 -60 5 -90 10");
         c("summon pelle_et_balayette:balayeuse 241.5 -60 5 {Rotation:[-90f,0f]}");
         step(30, () -> commande("ride @s mount @e[type=pelle_et_balayette:balayeuse,limit=1]"));
-        step(20, () -> { look(-52, 14); camera(CameraType.THIRD_PERSON_FRONT); mc().options.keyUp.setDown(true); });
+        step(20, () -> { look(-124, 12); champ(58); camera(CameraType.THIRD_PERSON_FRONT); mc().options.keyUp.setDown(true); });
         c("tick rate 6");
         step(4, () -> {});
         filmer("balayeuse", 70);
