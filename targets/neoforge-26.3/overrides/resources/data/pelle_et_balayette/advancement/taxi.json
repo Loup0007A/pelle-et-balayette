@@ -1,0 +1,20 @@
+{
+  "criteria": {
+    "fait": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "pelle_et_balayette:robot"
+    },
+    "frame": "challenge",
+    "title": {
+      "translate": "advancements.pelle_et_balayette.taxi.title"
+    },
+    "description": {
+      "translate": "advancements.pelle_et_balayette.taxi.description"
+    }
+  },
+  "parent": "pelle_et_balayette:employe_du_mois"
+}

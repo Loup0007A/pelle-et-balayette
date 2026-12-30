@@ -12,6 +12,15 @@ public final class Plateau {
 
     private static final Rendu.Texture GRIS = new Rendu.Texture(1, 1, new int[]{0xFF9A9A9A});
 
+    private static final Rendu.Texture COEUR = coeur();
+
+    private static Rendu.Texture coeur() {
+        String[] forme = {".XX.XX.", "XXXXXXX", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."};
+        int[] px = new int[49];
+        for (int i = 0; i < 49; i++) px[i] = forme[i / 7].charAt(i % 7) == 'X' ? (i == 8 ? 0xFFFFC2C8 : 0xFFE8364A) : 0;
+        return new Rendu.Texture(7, 7, px);
+    }
+
     private final Function<String, Rendu.Texture> chargeur;
     private final Map<String, Rendu.Texture> textures = new HashMap<>();
     public Rendu r;
@@ -94,6 +103,11 @@ public final class Plateau {
     /** Grain de poussière, face à la caméra. */
     public void grain(float x, float y, float z, float taille, int argb) {
         r.panneau(null, argb, true, x, y, z, taille, 0.05f);
+    }
+
+    /** Petit cœur rouge, face à la caméra. */
+    public void coeur(float x, float y, float z, float taille) {
+        r.panneau(COEUR, -1, false, x, y, z, taille, 0.4f);
     }
 
     /** Bouffée de {@code n} grains, à l'âge {@code k} (0 naît, 1 disparaît). */

@@ -5,7 +5,7 @@
     python3 tools/assets.py --preview  # en plus : curseforge/screenshots/modeles.png
 """
 import json, math, os, random, sys
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageEnhance
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ID = 'pelle_et_balayette'
@@ -21,7 +21,13 @@ BASES = {
     'jaune': (240, 180, 36), 'jaune_fonce': (198, 138, 22), 'chassis': (74, 80, 92), 'gyrophare': (255, 132, 30),
     'phare': (255, 246, 206), 'cuir': (92, 52, 40), 'plastique': (236, 238, 242), 'plastique_gris': (150, 158, 170),
     'led': (72, 232, 128), 'feutre': (214, 204, 186), 'poussiere': (150, 143, 134), 'vert': (62, 112, 74),
-    'vert_fonce': (42, 80, 54), 'chenille': (40, 40, 44)}
+    'vert_fonce': (42, 80, 54), 'chenille': (40, 40, 44),
+    # matières neutres, teintes en jeu
+    'peinture': (240, 240, 240), 'peinture_fonce': (198, 198, 198), 'duvet': (236, 236, 236),
+    'oeil': (24, 22, 30), 'rose': (238, 150, 160)}
+TEIGNABLES = ('peinture', 'peinture_fonce', 'duvet')
+# Couleurs d'origine : les mêmes que dans mesh/Modeles.java
+COULEURS = {'robot': (0x35, 0xA7, 0xB5), 'balayeuse': (0xF7, 0xBC, 0x2C), 'mouton': (0xE2, 0xD6, 0xC6)}
 TEXTURES = list(BASES)
 
 
@@ -43,12 +49,14 @@ def texture(kind):
                 k *= grain[x] * (1.08 - y * 0.012)
             elif kind in ('laiton', 'acier', 'chassis'):
                 k *= 1.22 if (x + y) % 9 in (0, 1) else (0.9 if y % 5 == 4 else 1.0)
-            elif kind.startswith(('email', 'jaune', 'vert', 'plastique')):
+            elif kind.startswith(('email', 'jaune', 'vert', 'plastique', 'peinture')):
                 k *= 1.28 if (x - y) % 13 == 3 else 1.0
                 if rnd.random() < 0.02:
                     k *= 1.35
             elif kind == 'chenille':
                 k *= 1.45 if y % 4 == 0 else (0.8 if y % 4 == 2 else 1.0)
+            elif kind == 'duvet':
+                k *= rnd.uniform(0.88, 1.08)
             elif kind in ('feutre', 'poussiere'):
                 k *= rnd.uniform(0.82, 1.16)
             elif kind == 'cuir':
@@ -234,17 +242,17 @@ def poubelle_couvercle():
 
 def robot_corps():
     e = disque(8, 0.7, 2.8, 8, 6.4, 'plastique')
-    e += disque(8, 2.8, 3.3, 8, 5.6, 'plastique_gris')
+    e += disque(8, 2.8, 3.3, 8, 5.6, 'peinture')
     e += disque(8, 1.3, 2.1, 8, 6.55, 'chassis')
     # pare-chocs avant, capteurs, bouton
     e += [box(4.6, 1.0, 1.05, 11.4, 2.5, 1.6, 'caoutchouc'), box(5.4, 1.5, 0.95, 6.6, 2.1, 1.05, 'acier'),
           box(9.4, 1.5, 0.95, 10.6, 2.1, 1.05, 'acier'), box(7.5, 1.4, 0.95, 8.5, 2.2, 1.05, 'phare'),
-          box(6.6, 3.3, 3.6, 9.4, 3.45, 5, 'chassis'), box(5.4, 3.3, 11.2, 10.6, 3.45, 12.2, 'email')]
+          box(6.6, 3.3, 3.6, 9.4, 3.45, 5, 'chassis'), box(6, 3.3, 11.4, 10, 3.45, 11.8, 'chassis'), box(6, 3.3, 12.2, 10, 3.45, 12.6, 'chassis')]
     return e
 
 
 def robot_tourelle():
-    return disque(8, 3.3, 4.2, 8.6, 1.9, 'chassis') + disque(8, 4.2, 4.6, 8.6, 2.1, 'email') + [box(7.6, 3.5, 6.5, 8.4, 4.0, 6.75, 'phare')]
+    return disque(8, 3.3, 4.2, 8.6, 1.9, 'chassis') + disque(8, 4.2, 4.6, 8.6, 2.1, 'plastique') + [box(7.6, 3.5, 6.5, 8.4, 4.0, 6.75, 'phare')]
 
 
 def robot_brosse(cx, cz):
@@ -259,17 +267,17 @@ def balayeuse_corps():
     """Balayeuse autoportée, avant vers -z. Unités modèle (16 = un bloc), au sol y = 0."""
     e = [box(-1, 4, -6, 17, 7, 22, 'chassis'),
          # nez et trémie
-         box(0, 7, -7, 16, 11, 1, 'jaune'), box(1, 11, -6, 15, 12.5, 0, 'jaune_fonce'), box(-0.4, 5, -8, 16.4, 7.4, -6.8, 'caoutchouc'),
+         box(0, 7, -7, 16, 11, 1, 'peinture'), box(1, 11, -6, 15, 12.5, 0, 'peinture_fonce'), box(-0.4, 5, -8, 16.4, 7.4, -6.8, 'caoutchouc'),
          box(2, 8, -7.4, 5, 10, -7, 'phare'), box(11, 8, -7.4, 14, 10, -7, 'phare'), box(6.2, 7.9, -7.3, 9.8, 10.1, -7, 'chassis'),
          # plancher et marchepieds
          box(0, 7, 1, 16, 7.6, 10, 'caoutchouc'), box(-2.4, 5, 2, -1, 5.8, 9, 'acier'), box(17, 5, 2, 18.4, 5.8, 9, 'acier'),
          # capot moteur
-         box(0, 7, 12, 16, 14, 23, 'jaune'), box(1, 14, 13, 15, 15.4, 22, 'jaune_fonce'), box(-0.3, 9, 12.6, 16.3, 10, 23.3, 'chassis'),
+         box(0, 7, 12, 16, 14, 23, 'peinture'), box(1, 14, 13, 15, 15.4, 22, 'peinture_fonce'), box(-0.3, 9, 12.6, 16.3, 10, 23.3, 'chassis'),
          # siège
          box(3, 14.6, 9.4, 13, 15.4, 12, 'chassis'), box(3, 12.6, 6.4, 13, 14.4, 14, 'cuir'), box(3.4, 14.4, 12.4, 12.6, 22, 14.2, 'cuir'),
          box(5, 7.6, 9, 11, 12.6, 12, 'chassis'),
          # colonne de direction
-         box(7, 7.6, 0.2, 9, 14.4, 1.6, 'chassis'), box(5.4, 12.4, -0.4, 10.6, 14, 1.2, 'jaune_fonce'),
+         box(7, 7.6, 0.2, 9, 14.4, 1.6, 'chassis'), box(5.4, 12.4, -0.4, 10.6, 14, 1.2, 'peinture_fonce'),
          # pot d'échappement, mât
          box(14, 15.4, 18, 15.2, 20.5, 19.2, 'acier'), box(13.7, 20.5, 17.7, 15.5, 21.1, 19.5, 'chassis'),
          box(1.2, 15.4, 19.6, 1.9, 23, 20.3, 'acier')]
@@ -288,7 +296,7 @@ def balayeuse_volant():
     e += [box(4.6, 15.2, -3, 11.4, 16, -2.2, 'caoutchouc'), box(4.6, 15.2, 2.8, 11.4, 16, 3.6, 'caoutchouc'),
           box(4.6, 15.21, -2.2, 5.4, 15.99, 2.8, 'caoutchouc'), box(10.6, 15.21, -2.2, 11.4, 15.99, 2.8, 'caoutchouc'),
           box(5.4, 15.35, 0, 10.6, 15.85, 0.6, 'acier'), box(7.7, 15.36, -2.2, 8.3, 15.84, 2.8, 'acier'),
-          box(7.1, 15.3, -0.6, 8.9, 16.1, 1.2, 'jaune_fonce')]
+          box(7.1, 15.3, -0.6, 8.9, 16.1, 1.2, 'peinture_fonce')]
     return e
 
 
@@ -310,6 +318,46 @@ def poussiere():
             box(9.4, 2.6, 5.6, 11, 4, 7, 'poussiere', ('z', 22.5, [10, 3, 6])), box(4.4, 2.8, 9, 6, 4, 10.4, 'poussiere', ('x', 22.5, [5, 3, 9.6]))]
 
 
+def mouton_corps():
+    """Le mouton de poussière vivant : une boule de duvet, avant vers -z."""
+    e = [box(4.6, 1.2, 4.8, 11.4, 6.8, 11.2, 'duvet'),
+         box(5.4, 0.8, 4.2, 10.6, 6.2, 11.9, 'duvet'), box(4.0, 1.7, 5.6, 12.0, 5.9, 10.6, 'duvet'),
+         box(5.6, 6.2, 5.6, 10.4, 7.6, 10.4, 'duvet', ('y', 22.5, [8, 6, 8])),
+         box(5.4, 1.4, 5.4, 10.6, 6.7, 10.6, 'duvet', ('y', 45, [8, 4, 8])),
+         box(5.0, 1.5, 5.2, 11.0, 6.5, 10.8, 'duvet', ('z', 22.5, [8, 4, 8])),
+         # houppe, mèches et queue
+         box(7.3, 7.2, 5.4, 8.7, 8.7, 6.6, 'duvet', ('z', 22.5, [8, 7, 6])), box(6.5, 7.2, 6.6, 7.7, 8.3, 7.8, 'duvet', ('x', -22.5, [7, 7, 7])),
+         box(6.7, 2.6, 11.4, 9.3, 5.2, 13.4, 'duvet', ('x', 22.5, [8, 4, 12])),
+         # museau et joues
+         box(7.4, 3.2, 3.75, 8.6, 4.0, 4.25, 'rose'), box(4.9, 2.5, 4.0, 6.1, 3.1, 4.85, 'rose'), box(9.9, 2.5, 4.0, 11.1, 3.1, 4.85, 'rose')]
+    for x in (5.6, 8.8):
+        e += [box(x, 0, 4.4, x + 1.6, 1.3, 6.6, 'duvet'), box(x, 0, 9.0, x + 1.6, 1.3, 11.2, 'duvet')]
+    return e
+
+
+def mouton_yeux():
+    e = []
+    for x in (5.2, 9.0):
+        e += [box(x, 3.3, 3.9, x + 1.8, 5.6, 4.85, 'oeil'), box(x + 0.2, 4.6, 3.8, x + 0.95, 5.35, 4.0, 'plastique'),
+              box(x + 1.2, 3.6, 3.8, x + 1.55, 3.95, 4.0, 'plastique')]
+    return e
+
+
+def mouton_oreille(x, a):
+    o = [x, 6.6, 8]
+    return [box(x - 1.0, 6.4, 7.2, x + 1.0, 10.2, 8.7, 'duvet', ('z', a, o)), box(x - 0.55, 7.0, 7.0, x + 0.55, 9.8, 7.3, 'rose', ('z', a, o)),
+            box(x - 0.6, 10.2, 7.45, x + 0.6, 10.9, 8.45, 'duvet', ('z', a, o))]
+
+
+def deplacer(els, dx, dy, dz):
+    out = []
+    for el in els:
+        d = (dx, dy, dz)
+        r = el['rot'] and (el['rot'][0], el['rot'][1], [a + b for a, b in zip(el['rot'][2], d)])
+        out.append({**el, 'from': [a + b for a, b in zip(el['from'], d)], 'to': [a + b for a, b in zip(el['to'], d)], 'rot': r})
+    return out
+
+
 # Pièces mobiles : nom → (pivot en unités modèle, éléments). « corps » ne bouge pas.
 MESHES = {
     'balayette': {'corps': ([8, 8, 8], balayette())},
@@ -320,6 +368,8 @@ MESHES = {
     'robot': {'corps': ([8, 0, 8], robot_corps()), 'tourelle': ([8, 0, 8.6], robot_tourelle()),
               'voyant': ([8, 3.4, 4.3], [box(7.6, 3.45, 3.9, 8.4, 3.62, 4.7, 'led')]),
               'brosse_g': ([3.4, 0, 3.4], robot_brosse(3.4, 3.4)), 'brosse_d': ([12.6, 0, 3.4], robot_brosse(12.6, 3.4))},
+    'mouton': {'corps': ([8, 0, 8], mouton_corps()), 'yeux': ([8, 4.4, 4.1], mouton_yeux()),
+               'oreille_g': ([6.0, 6.8, 8], mouton_oreille(6.0, 22.5)), 'oreille_d': ([10.0, 6.8, 8], mouton_oreille(10.0, -22.5))},
     'balayeuse': {'corps': ([8, 0, 8], balayeuse_corps()), 'volant': ([8, 15.4, 0.3], balayeuse_volant()),
                   'gyrophare': ([1.55, 23, 19.95], [box(0.4, 23, 18.8, 2.7, 23.5, 21.1, 'chassis'),
                                                    box(0.65, 23.5, 19.05, 2.45, 25.6, 20.85, 'gyrophare'),
@@ -330,6 +380,13 @@ MESHES = {
                   'brosse_d': ([17.6, 0, -7.6], brosse_disque(17.6, 0.1, -7.6, 4.4)),
                   'rouleau': ([8, 2.6, 0], rouleau(2.6, 0, 2.5, 1, 15))},
 }
+
+
+for _nom, _rgb in COULEURS.items():
+    for _, _els in MESHES[_nom].values():
+        for _el in _els:
+            if _el['tex'] in TEIGNABLES:
+                _el['teinte'] = _rgb
 
 
 def tout(nom):
@@ -378,7 +435,10 @@ def polygons(elements, angles):
             if n[2] <= 1e-6:
                 continue
             light = 0.55 + 0.45 * max(0.0, (n[0] * -0.3 + n[1] * 0.8 + n[2] * 0.52))
-            out.append(([verts[i] for i in idx], shade(colors[el['tex']], light)))
+            c = colors[el['tex']]
+            if el.get('teinte'):
+                c = tuple(a * b // 255 for a, b in zip(c, el['teinte']))
+            out.append(([verts[i] for i in idx], shade(c, light)))
     return out
 
 
@@ -472,6 +532,10 @@ MODELS['balayeuse'] = {'elements': tout('balayeuse'), 'gui': (25, 215, 0), 'fixe
                        'hands': bloc_en_main(0.3)}
 
 
+MODELS['mouton'] = {'elements': tout('mouton'), 'gui': (18, 205, 0), 'fixed': (0, 0, 0), 'particle': 'poussiere',
+                    'hands': bloc_en_main(0.6, 4)}
+
+
 def model_json(spec):
     elements = []
     for el in spec['elements']:
@@ -479,7 +543,8 @@ def model_json(spec):
         dx, dy, dz = (min(16.0, round(b - a, 3)) for a, b in zip(f, to))
         sizes = {'north': (dx, dy), 'south': (dx, dy), 'east': (dz, dy), 'west': (dz, dy), 'up': (dx, dz), 'down': (dx, dz)}
         out = {'from': [round(v, 3) for v in f], 'to': [round(v, 3) for v in to],
-               'faces': {k: {'uv': [0, 0, w, h], 'texture': '#' + el['tex']} for k, (w, h) in sizes.items()}}
+               'faces': {k: {'uv': [0, 0, w, h], 'texture': '#' + el['tex'], **({'tintindex': 0} if el.get('teinte') else {})}
+                         for k, (w, h) in sizes.items()}}
         if el['rot']:
             axis, angle, origin = el['rot']
             out['rotation'] = {'angle': angle, 'axis': axis, 'origin': [round(v, 3) for v in origin]}
@@ -504,12 +569,24 @@ def write(path, data):
 
 
 def logo(size):
-    im = Image.new('RGBA', (size, size), (38, 44, 58, 255))
+    """La mascotte juchée sur le robot, sous une balayette, sur fond ensoleillé."""
+    im = Image.new('RGBA', (size, size))
     d = ImageDraw.Draw(im)
-    d.ellipse([size * 0.06, size * 0.06, size * 0.94, size * 0.94], fill=(58, 68, 90, 255))
-    part = int(size * 0.68)
-    im.alpha_composite(render(MODELS['pelle']['elements'], MODELS['pelle']['gui'], part), (int(size * 0.04), int(size * 0.30)))
-    im.alpha_composite(render(MODELS['balayette']['elements'], MODELS['balayette']['gui'], part), (int(size * 0.28), int(size * 0.02)))
+    for y in range(size):
+        k = y / size
+        d.line([(0, y), (size, y)], fill=tuple(int(a + (b - a) * k) for a, b in zip((255, 214, 92), (246, 142, 62))) + (255,))
+    halo = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    h = ImageDraw.Draw(halo)
+    for a in range(0, 360, 30):
+        h.pieslice([-size * 0.4, -size * 0.34, size * 1.4, size * 1.46], a, a + 15, fill=(255, 255, 255, 34))
+    im.alpha_composite(halo)
+    d.ellipse([size * 0.13, size * 0.76, size * 0.87, size * 0.95], fill=(168, 78, 40, 255))
+    groupe = tout('robot') + deplacer(tout('mouton'), 0, 4.6, 0.4)
+    part = int(size * 0.84)
+    clair = lambda i: ImageEnhance.Brightness(i).enhance(1.22)
+    im.alpha_composite(clair(render(groupe, (20, 202, 0), part)), ((size - part) // 2, int(size * 0.14)))
+    brosse = int(size * 0.44)
+    im.alpha_composite(clair(render(MODELS['balayette']['elements'], (30, -32, 40), brosse)), (int(size * 0.02), int(size * 0.02)))
     return im
 
 
@@ -570,6 +647,13 @@ def blocs():
           {'variants': {f'usure={a}': {'model': f'{ID}:block/sol_lisse_{a}'} for a in range(3)}})
 
 
+def teintes(nom):
+    if nom not in COULEURS:
+        return {}
+    r, g, b = COULEURS[nom]
+    return {'tints': [{'type': 'minecraft:dye', 'default': (0xFF << 24 | r << 16 | g << 8 | b) - (1 << 32)}]}
+
+
 def main():
     os.makedirs(os.path.join(ASSETS, 'textures/item'), exist_ok=True)
     for name in TEXTURES:
@@ -578,7 +662,7 @@ def main():
         write(os.path.join(ASSETS, 'models/item', name + '.json'), model_json(spec))
         # définition d'item (Minecraft 1.21.4 et plus ; ignorée avant)
         write(os.path.join(ASSETS, 'items', name + '.json'),
-              {'model': {'type': 'minecraft:model', 'model': f'{ID}:item/{name}'}})
+              {'model': {'type': 'minecraft:model', 'model': f'{ID}:item/{name}', **teintes(name)}})
     atlas = Image.new('RGBA', (256, 32), (0, 0, 0, 0))
     for name, i in PALETTE.items():
         atlas.paste(texture(name), (i % 16 * 16, i // 16 * 16))
@@ -593,10 +677,10 @@ def main():
     logo(400).save(os.path.join(ROOT, 'curseforge/avatar.png'))
     logo(256).save(os.path.join(ROOT, 'src/main/resources', ID + '_logo.png'))
     if '--preview' in sys.argv:
-        noms = ('balayette', 'pelle', 'lisseuse', 'poubelle', 'robot', 'balayeuse')
-        sheet = Image.new('RGBA', (1500, 1000), (198, 198, 198, 255))
+        noms = ('balayette', 'pelle', 'lisseuse', 'poubelle', 'robot', 'balayeuse', 'mouton', 'poussiere')
+        sheet = Image.new('RGBA', (2000, 1000), (198, 198, 198, 255))
         for n, name in enumerate(noms):
-            sheet.alpha_composite(render(MODELS[name]['elements'], MODELS[name]['gui'], 470), (15 + n % 3 * 500, 15 + n // 3 * 500))
+            sheet.alpha_composite(render(MODELS[name]['elements'], MODELS[name]['gui'], 470), (15 + n % 4 * 500, 15 + n // 4 * 500))
         os.makedirs(os.path.join(ROOT, 'curseforge/screenshots'), exist_ok=True)
         sheet.save(os.path.join(ROOT, 'curseforge/screenshots/modeles.png'))
 

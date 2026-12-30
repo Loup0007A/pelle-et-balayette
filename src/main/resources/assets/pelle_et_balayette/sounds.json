@@ -143,5 +143,27 @@
   "sounds": [
    "pelle_et_balayette:robot_fini"
   ]
+ },
+ "mouton_couine": {
+  "subtitle": "subtitles.pelle_et_balayette.mouton_couine",
+  "sounds": [
+   "pelle_et_balayette:mouton_couine1",
+   "pelle_et_balayette:mouton_couine2",
+   "pelle_et_balayette:mouton_couine3",
+   "pelle_et_balayette:mouton_couine4"
+  ]
+ },
+ "mouton_eternue": {
+  "subtitle": "subtitles.pelle_et_balayette.mouton_eternue",
+  "sounds": [
+   "pelle_et_balayette:mouton_eternue1",
+   "pelle_et_balayette:mouton_eternue2"
+  ]
+ },
+ "trouvaille": {
+  "subtitle": "subtitles.pelle_et_balayette.trouvaille",
+  "sounds": [
+   "pelle_et_balayette:trouvaille"
+  ]
  }
 }

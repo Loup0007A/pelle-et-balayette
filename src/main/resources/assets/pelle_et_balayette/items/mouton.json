@@ -1,0 +1,12 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "pelle_et_balayette:item/mouton",
+  "tints": [
+   {
+    "type": "minecraft:dye",
+    "default": -1911098
+   }
+  ]
+ }
+}

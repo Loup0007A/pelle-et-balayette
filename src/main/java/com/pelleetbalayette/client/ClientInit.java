@@ -13,6 +13,9 @@ public final class ClientInit {
 
     public static void init(IEventBus modBus) {
         modBus.addListener(ClientInit::renderers);
+        //#if !mc26
+        modBus.addListener(ClientInit::couleurs);
+        //#endif
         //#if neoforge
         //$$ modBus.addListener(ClientInit::extensions);
         //$$ net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(ClientEvents.class);
@@ -30,8 +33,25 @@ public final class ClientInit {
     private static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(PelleEtBalayette.ROBOT_TYPE.get(), c -> new Renderers.DeMachine<>(c, 0.35f));
         event.registerEntityRenderer(PelleEtBalayette.BALAYEUSE_TYPE.get(), c -> new Renderers.DeMachine<>(c, 0.9f));
+        event.registerEntityRenderer(PelleEtBalayette.MOUTON_TYPE.get(), c -> new Renderers.DeMachine<>(c, 0.25f));
         event.registerBlockEntityRenderer(PelleEtBalayette.POUBELLE_ENTITE.get(), c -> new Renderers.DePoubelle());
     }
+
+    //#if !mc26
+    /** L'icône prend la couleur de l'engin (en 26.x : « tints » dans assets/…/items). */
+    private static void couleurs(net.minecraftforge.client.event.RegisterColorHandlersEvent.Item event) {
+        teinte(event, com.pelleetbalayette.mesh.Modeles.ROBOT, PelleEtBalayette.ROBOT.get());
+        teinte(event, com.pelleetbalayette.mesh.Modeles.BALAYEUSE, PelleEtBalayette.BALAYEUSE.get());
+        teinte(event, com.pelleetbalayette.mesh.Modeles.MOUTON, PelleEtBalayette.MOUTON.get());
+    }
+
+    private static void teinte(net.minecraftforge.client.event.RegisterColorHandlersEvent.Item event, int origine, net.minecraft.world.item.Item item) {
+        event.register((stack, i) -> {
+            int c = com.pelleetbalayette.platform.Compat.color(stack);
+            return 0xFF000000 | (c < 0 ? origine : c);
+        }, item);
+    }
+    //#endif
 
     //#if neoforge
     //$$ private static void extensions(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {

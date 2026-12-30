@@ -20,7 +20,7 @@ public class Apercu {
                 return image(ImageIO.read(in));
             } catch (IOException e) { throw new UncheckedIOException(e); }
         });
-        Rendu r = new Rendu(720, 430, image(ImageIO.read(new File(a[1], "textures/entity/materiaux.png"))));
+        Rendu r = new Rendu(720, 330, image(ImageIO.read(new File(a[1], "textures/entity/materiaux.png"))));
         plateau.r = r;
         for (int i = 3; i < a.length; i += 2) {
             Scene s = Scenes.toutes().get(Scenes.numero(a[i]));
@@ -29,7 +29,7 @@ public class Apercu {
                 long t0 = System.nanoTime();
                 int[] ciel = s.ciel(t);
                 r.effacer(ciel[0], ciel[1]);
-                r.camera(s.cx, -0.1f, s.cz, s.lacet, 32, s.blocs);
+                r.camera(s.cx, -0.35f, s.cz, s.lacet, 32, s.blocs);
                 s.dessiner(plateau, t);
                 double ms = (System.nanoTime() - t0) / 1e6;
                 BufferedImage im = new BufferedImage(r.w, r.h, BufferedImage.TYPE_INT_RGB);

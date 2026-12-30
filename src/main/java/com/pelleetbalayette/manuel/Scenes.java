@@ -6,13 +6,13 @@ import org.joml.Matrix4f;
 
 import java.util.List;
 
-/** Les six modes d'emploi. */
+/** Les modes d'emploi. */
 public final class Scenes {
 
     private Scenes() {}
 
     private static final String[] OBJETS = {"cobblestone*", "apple", "iron_ingot", "bread", "gold_ingot", "coal", "diamond", "stick"};
-    private static final List<Scene> TOUTES = List.of(new Balayette(), new Pelle(), new Lisseuse(), new Poubelle(), new Robot(), new Balayeuse());
+    private static final List<Scene> TOUTES = List.of(new Balayette(), new Pelle(), new Lisseuse(), new Poubelle(), new Robot(), new Balayeuse(), new Mouton());
 
     public static List<Scene> toutes() {
         return TOUTES;
@@ -292,9 +292,9 @@ public final class Scenes {
         private static final float[][] TRESORS = {{3.2f, 1.2f, 112}, {4.4f, 1.4f, 132}, {5.4f, 1.6f, 150}, {5.6f, 3.4f, 184}, {4.6f, 3.65f, 202}, {3.6f, 3.9f, 220}, {2.4f, 3.0f, 246}};
 
         Robot() {
-            super("robot", 470, 3.5f, 2.5f, 10f, 30,
+            super("robot", 580, 3.5f, 2.5f, 10f, 30,
                 new Etape(0, 1, Geste.CLIC, 1.5f, 0.3f, 1.5f), new Etape(80, 2, Geste.AUCUN, 4.4f, 0.3f, 1.4f),
-                new Etape(250, 3, Geste.AUCUN, 1.5f, 0.9f, 0.5f), new Etape(380, 4, Geste.CLIC, 1.5f, 0.3f, 1.5f));
+                new Etape(250, 3, Geste.AUCUN, 1.5f, 0.9f, 0.5f), new Etape(380, 4, Geste.CLIC, 1.5f, 0.3f, 1.5f), new Etape(465, 5, Geste.CLIC, 1.5f, 0.3f, 1.5f));
         }
 
         private static float[] position(float t) {
@@ -317,6 +317,8 @@ public final class Scenes {
             }
             return (float) Math.toDegrees(Math.atan2(-dx, dz));
         }
+
+        private static final int[] TEINTES = {Modeles.ROBOT, 0xF38BAA, 0xFED83D, 0x80C71F, 0x8932B8};
 
         @Override
         public void dessiner(Plateau p, float t) {
@@ -350,7 +352,10 @@ public final class Scenes {
             int etat = t < 60 || pause ? 0 : t > 250 && t < 300 ? 2 : 1;
             float cap = t < 82 ? -90 : t > 286 ? cap(286) : cap(t);
             p.ombre(pos[0], pos[1], 0.42f * chute);
-            Modeles.robot(p.r, Modeles.place(pos[0], y, pos[1], cap), tourne, tourne * 0.4f, etat);
+            int n = t < 482 ? 0 : Math.min(4, 1 + (int) ((t - 482) / 22));
+            int couleur = TEINTES[n];
+            if (n > 0) p.bouffee(pos[0], 0.25f, pos[1], (t - 482 - (n - 1) * 22) / 14f, 14, 0.7f, couleur);
+            Modeles.robot(p.r, Modeles.place(pos[0], y, pos[1], cap), tourne, tourne * 0.4f, etat, couleur);
             if (etat != 0 && t > 82 && t < 288) {
                 for (int i = 1; i < 5; i++) {
                     float[] q = position(t - i * 2.2f);
@@ -405,7 +410,7 @@ public final class Scenes {
             float braquage = t > 112 && t < 260 ? Math.max(-26, Math.min(26, 26 * sin(lineaire(t, 112, 260) * 2 * PI))) : 0;
             p.ombre(x, z, 0.95f);
             float ronron = t < 270 ? 0.006f * sin(t * 2.4f) : 0;
-            Modeles.balayeuse(p.r, Modeles.place(x, ronron, z, cap), roue, marche, braquage, t < 270 ? t * 11 : 270 * 11);
+            Modeles.balayeuse(p.r, Modeles.place(x, ronron, z, cap), roue, marche, braquage, t < 270 ? t * 11 : 270 * 11, Modeles.BALAYEUSE);
             if (t < 270) for (int i = 0; i < 4; i++) {
                 float k = (t / 24f + i / 4f) % 1;
                 p.grain(x - 0.62f - k * 0.3f, 1.2f + k * 0.8f, z + 0.35f, 0.09f + 0.1f * k, (int) (120 * (1 - k)) << 24 | 0x8A8A8A);
@@ -417,6 +422,88 @@ public final class Scenes {
                 p.ombre(7.4f, 0.55f, 0.5f * pose);
                 Modeles.poubelle(p.r, Modeles.place(7.4f, 1.5f * (1 - pose), 0.55f, 0), doux(t, 320, 332) * (1 - lineaire(t, 412, 420)));
                 p.jauge(x, 1.75f, z, 1 - lineaire(t, 330, 408), 0xE8B94A);
+            }
+        }
+    }
+
+    // ───────────────────────── Mouton de poussière ─────────────────────────
+
+    private static final class Mouton extends Scene {
+
+        /** Bonds : instant de départ, d'arrivée, puis position visée. */
+        private static final float[][] BONDS = {{44, 58, 3.2f, 1.6f}, {58, 72, 4.1f, 2.0f}, {72, 86, 4.6f, 3.0f}, {150, 164, 4.0f, 2.9f}, {164, 178, 3.4f, 2.8f},
+            {236, 248, 2.6f, 2.4f}, {254, 266, 1.8f, 2.0f}, {272, 284, 1.2f, 2.7f}, {290, 302, 1.8f, 3.5f}, {308, 320, 2.7f, 3.3f}};
+        private static final int[] TEINTES = {Modeles.MOUTON, 0xF38BAA, 0x3AB3DA, 0xFED83D, 0x80C71F};
+
+        Mouton() {
+            super("mouton", 520, 3, 2.5f, 8.6f, 26,
+                new Etape(0, 1, Geste.MAINTENIR, 2.4f, 0.3f, 1.6f), new Etape(110, 2, Geste.CLIC, 4.6f, 0.6f, 3.0f),
+                new Etape(230, 3, Geste.AUCUN, 2.7f, 0.6f, 3.3f), new Etape(400, 4, Geste.CLIC, 2.7f, 0.6f, 3.3f));
+        }
+
+        @Override
+        public void dessiner(Plateau p, float t) {
+            for (int x = 0; x < 6; x++) for (int z = 0; z < 5; z++) p.sol(x > 0 && x < 5 && z > 0 && z < 4 ? "light_blue_wool" : "oak_planks", x, z, x + 1, z + 1);
+            // La balayette le débusque.
+            float part = doux(t, 48, 66);
+            if (part < 1) {
+                float a = t * 0.314f, x = cos(a), leve = Math.max(0, -sin(a));
+                balayette(p, 2.4f + 0.7f * x, leve * 0.25f + part * 2, 1.7f + 0.3f * sin(a) + part, 18 * x, leve * 14);
+            }
+            p.bouffee(2.4f, 0.05f, 1.6f, lineaire(t, 34, 62), 18, 0.8f, 0xC8C0B4);
+
+            float x = 2.4f, z = 1.6f, saut = 0, elan = 0.12f * sin(t * 0.12f), cap = 200;
+            for (float[] b : BONDS) {
+                float k = lineaire(t, b[0], b[1]);
+                if (k <= 0) break;
+                if (k < 1) {
+                    saut = 0.42f * 4 * k * (1 - k);
+                    elan = 0.9f * cos(PI * 2 * k - 0.9f);
+                }
+                cap = (float) Math.toDegrees(Math.atan2(-(b[2] - x), b[3] - z));
+                x = va(x, b[2], k);
+                z = va(z, b[3], k);
+            }
+            // Offrande, cœurs.
+            float don = lineaire(t, 122, 146);
+            if (don < 1 && t > 112) saute(p, "poussiere", don, 5.6f, 0.9f, 4.4f, x, 0.3f, z, 0.35f, true);
+            for (int i = 0; i < 5; i++) {
+                float k = lineaire(t, 150 + i * 5, 186 + i * 5);
+                if (k > 0 && k < 1) p.coeur(x + 0.42f * cos(i * 2.4f), 0.75f + k * 0.8f, z + 0.42f * sin(i * 2.4f), 0.26f * (1 - k * 0.5f));
+            }
+            // Repas : cinq boules semées sur le parcours.
+            for (int i = 5; i < BONDS.length; i++) {
+                float[] b = BONDS[i];
+                float vient = lineaire(t, 226 - (10 - i) * 3, 238 - (10 - i) * 3), mange = lineaire(t, b[1] - 3, b[1] + 3);
+                if (vient > 0 && mange < 1) p.objet("poussiere", b[2], 0.03f + (1 - vient) * 1.2f, b[3], 0.42f * (1 - mange));
+                p.bouffee(b[2], 0.1f, b[3], lineaire(t, b[1] - 2, b[1] + 14), 7, 0.35f, 0xC8C0B4);
+            }
+            // Il gonfle, puis éternue.
+            float gonfle = doux(t, 326, 344) * (1 - lineaire(t, 344, 347));
+            float recul = lineaire(t, 344, 358);
+            if (t > 322) cap = 24;
+            if (recul > 0) {
+                x += 0.14f * doux(t, 344, 358);
+                z -= 0.35f * doux(t, 344, 358);
+                saut += 0.3f * 4 * recul * (1 - recul);
+            }
+            p.bouffee(x - 0.3f, 0.3f, z + 0.6f, lineaire(t, 344, 372), 22, 0.9f, 0xF0F0F0);
+            float jet = lineaire(t, 345, 366);
+            if (jet > 0 && t < 505) saute(p, "diamond", jet, x, 0.35f, z, 1.7f, jet >= 1 ? flotte(t, 1) : 0.05f, 4.3f, 0.35f, false);
+            for (int i = 0; i < 6; i++) {
+                float k = (t / 30f + i / 6f) % 1;
+                if (t > 366 && t < 505) p.grain(1.7f + 0.35f * cos(i * 2.1f), 0.15f + k * 0.7f, 4.3f + 0.35f * sin(i * 2.1f), 0.06f, (int) (255 * (1 - k)) << 24 | 0x7CF07C);
+            }
+
+            int n = t < 412 ? 0 : Math.min(4, 1 + (int) ((t - 412) / 20));
+            if (n > 0) p.bouffee(x, 0.3f, z, (t - 412 - (n - 1) * 20) / 14f, 14, 0.7f, TEINTES[n]);
+            float tasse = doux(t, 492, 498) * (1 - doux(t, 512, 518));
+            float c = t % 83;
+            p.ombre(x, z, 0.36f);
+            if (t > 34) {
+                float s = 1.7f * doux(t, 34, 40) * (1 + 0.14f * gonfle);
+                Modeles.mouton(p.r, Modeles.place(x, saut, z, cap).scale(s), 0, elan + gonfle * 0.5f, tasse,
+                    gonfle > 0.4f || recul > 0 && recul < 0.6f ? 0 : c < 4 ? Math.abs(c - 2) / 2 : 1, -1, TEINTES[n]);
             }
         }
     }

@@ -124,11 +124,38 @@ jobs:
           name: test-${{ matrix.name }}
           path: ci-out/${{ matrix.name }}
 
+  # ─────────────── 2 bis. Tournage de la vitrine (message de commit contenant « [vitrine] ») ───────────────
+  vitrine:
+    name: Vitrine
+    runs-on: ubuntu-latest
+    needs: build
+    if: contains(github.event.head_commit.message, '[vitrine]')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/download-artifact@v4
+        with:
+          name: jar-neoforge-1.21.1
+          path: out
+      - name: Tournage
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb ffmpeg libgl1-mesa-dri mesa-utils libegl1 libegl-mesa0 > /dev/null
+          pip install -q portablemc==5.0.6
+          VITRINE=1 bash tools/ci_test.sh out/*.jar neoforge 21.1.265 vitrine
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-vitrine
+          path: ci-out/vitrine
+
   # ─────────────── 3. Journaux et captures sur la branche ci-logs ───────────────
   logs:
     name: Publish logs
     runs-on: ubuntu-latest
-    needs: [ build, test ]
+    needs: [ build, test, vitrine ]
     if: always() && github.ref_name != 'ci-logs' && !startsWith(github.ref_name, 'mc-libs-')
     steps:
       - uses: actions/download-artifact@v4

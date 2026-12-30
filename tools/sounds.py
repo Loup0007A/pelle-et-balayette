@@ -181,6 +181,43 @@ def bips(notes):
     return norme(np.concatenate(x + [np.zeros(int(SR * 0.05))]), 0.1)
 
 
+def couinement(rng, notes=2):
+    """Petite voix de la mascotte : notes brèves et rondes, qui montent puis retombent."""
+    x = []
+    for _ in range(notes):
+        n = int(SR * rng.uniform(0.07, 0.12))
+        t = np.linspace(0, 1, n)
+        f = rng.uniform(900, 1250) * (1 + 0.35 * np.sin(np.pi * t))
+        p = 2 * np.pi * np.cumsum(f) / SR
+        x += [(np.sin(p) + 0.3 * np.sin(2 * p) + 0.12 * np.sin(3 * p)) * np.sin(np.pi * t) ** 0.7, np.zeros(int(SR * 0.03))]
+    x = np.concatenate(x)
+    return norme(x + 0.05 * bande(rng.normal(size=len(x)), 1500, 6000) * (np.abs(x) > 0.05), 0.09)
+
+
+def eternuement(rng):
+    """« Ah… tchi ! » : une inspiration qui monte, puis un souffle sec."""
+    n1, n2, n3 = int(SR * 0.22), int(SR * 0.05), int(SR * 0.26)
+    t = np.linspace(0, 1, n1)
+    p = 2 * np.pi * np.cumsum(620 + 420 * t ** 2) / SR
+    ah = (np.sin(p) + 0.35 * np.sin(2 * p)) * t ** 0.8 * np.minimum(1, (1 - t) * 12) * 0.5
+    u = np.linspace(0, 1, n3)
+    tchi = bande(rng.normal(size=n3), 2200, 9000) * np.exp(-u * 7) * 2.2
+    q = 2 * np.pi * np.cumsum(1500 - 700 * u) / SR
+    return norme(np.concatenate([ah, np.zeros(n2), tchi + 0.7 * np.sin(q) * np.exp(-u * 9)]), 0.11)
+
+
+def tintement(rng):
+    """Une trouvaille : trois notes de clochette, partiels inharmoniques."""
+    n = int(SR * 0.9)
+    x = np.zeros(n)
+    for i, f in enumerate((1318.5, 1661.2, 1975.5)):
+        d = int(SR * 0.075 * i)
+        t = np.arange(n - d) / SR
+        for k, a, c in ((1, 1, 5), (2.76, .35, 9), (5.4, .14, 15)):
+            x[d:] += a * np.sin(2 * np.pi * f * k * t) * np.exp(-t * c) * np.minimum(1, t * 900)
+    return norme(x * np.linspace(1, 0, n) ** 0.5, 0.08)
+
+
 def ecrire(nom, x):
     d = os.path.join(ASSETS, 'sounds')
     os.makedirs(d, exist_ok=True)
@@ -217,6 +254,9 @@ def main():
     ajoute('robot_marche', [bips(((784, .09), (0, .02), (1047, .09), (0, .02), (1319, .18)))])
     ajoute('robot_arret', [bips(((1319, .09), (0, .02), (1047, .09), (0, .02), (784, .18)))])
     ajoute('robot_fini', [bips(((1047, .12), (0, .04), (1047, .16)))])
+    ajoute('mouton_couine', [couinement(np.random.default_rng(960 + v), 1 + v % 3) for v in range(4)])
+    ajoute('mouton_eternue', [eternuement(np.random.default_rng(970 + v)) for v in range(2)])
+    ajoute('trouvaille', [tintement(np.random.default_rng(980))])
     with open(os.path.join(ASSETS, 'sounds.json'), 'w', encoding='utf-8') as f:
         json.dump(sons, f, indent=1)
         f.write('\n')

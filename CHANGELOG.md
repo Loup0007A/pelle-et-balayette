@@ -1,5 +1,27 @@
 # Journal des versions
 
+## 1.2.0
+
+**FR**
+- **Mouton de poussière** : en balayant, la poussière détale parfois sur ses pattes. Offrez-lui de la poussière et il vous adopte, vous suit, avale ce qui traîne… et éternue une trouvaille au neuvième repas. On peut le faire asseoir, le teindre et le reprendre en main.
+- **Taxi !** Les chats montent s'asseoir sur l'aspirateur robot et se font promener.
+- **Couleurs** : clic avec une teinture sur le robot, la balayeuse ou un mouton de poussière. La couleur et le nom restent sur l'objet quand on le reprend.
+- **Trouvailles** : balayer déterre de temps en temps un petit trésor, différent selon le sol. Tables modifiables par pack de données (`balayage/…`).
+- **Sept nouveaux succès**, dont un défi.
+- Mode d'emploi : scènes plus grandes, un chapitre sur le mouton de poussière, une étape de plus pour le robot.
+- L'ancien objet « Mouton de poussière » s'appelle maintenant « Boule de poussière ».
+- Corrigé : le nom donné à un engin se perdait quand on le reposait.
+
+**EN**
+- **Dust bunny**: while you sweep, the dust sometimes runs off on its own feet. Offer it dust and it adopts you, follows you, gobbles up what's lying around… and sneezes out a find after its ninth meal. Make it sit, dye it, pick it up.
+- **Taxi!** Cats climb onto the robot vacuum and go for a ride.
+- **Colours**: click the robot, the sweeper or a dust bunny with a dye. Colour and name stay on the item when you pick it up.
+- **Finds**: sweeping now and then turns up a little treasure, depending on the floor. Tables can be changed by data packs (`balayage/…`).
+- **Seven new advancements**, including a challenge.
+- Manual: larger scenes, a chapter on the dust bunny, one more step for the robot.
+- The old "Dust Bunny" item is now called "Dust Ball".
+- Fixed: a machine lost its custom name when placed again.
+
 ## 1.1.0
 
 **FR**

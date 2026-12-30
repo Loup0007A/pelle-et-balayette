@@ -57,6 +57,9 @@ public class LisseuseItem extends OutilMaintenu {
         }
         level.playSound(null, center.getX() + 0.5, center.getY() + 1.0, center.getZ() + 0.5, PelleEtBalayette.SON_LISSER.get(),
             SoundSource.PLAYERS, faites > 0 ? 0.8f : 0.45f, 0.95f + level.getRandom().nextFloat() * 0.1f);
-        if (faites > 0) Compat.wear(stack, player, hand);
+        if (faites > 0) {
+            Compat.wear(stack, player, hand);
+            Compat.award(player, "miroir");
+        }
     }
 }

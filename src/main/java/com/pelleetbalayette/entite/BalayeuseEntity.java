@@ -91,6 +91,7 @@ public class BalayeuseEntity extends Machine {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        if (teindre(this, player, hand)) return InteractionResult.SUCCESS;
         if (!level().isClientSide()) {
             if (player.isShiftKeyDown()) {
                 player.openMenu(new SimpleMenuProvider((id, inv, p) -> ChestMenu.threeRows(id, inv, trappe),
@@ -98,6 +99,7 @@ public class BalayeuseEntity extends Machine {
             } else if (!isVehicle()) {
                 player.setYRot(getYRot());
                 player.startRiding(this);
+                Compat.award(player, "permis");
             }
         }
         return InteractionResult.SUCCESS;
@@ -208,6 +210,11 @@ public class BalayeuseEntity extends Machine {
         Vec3 cote = new Vec3(-f.z, 0, f.x);
         for (int i = -1; i <= 1; i += 2) sol.miettes(server, nez.add(cote.scale(i * 0.8)), 3);
         if (sol.poussiere(server, 0.7f)) Conteneurs.poser(trappe, new ItemStack(PelleEtBalayette.POUSSIERE.get()));
+        ItemStack found = sol.trouvaille(server, nez, 0.7f);
+        if (!found.isEmpty()) {
+            if (!Conteneurs.poser(trappe, found)) net.minecraft.world.level.block.Block.popResource(server, blockPosition(), found);
+            Compat.award(player, "trouvaille");
+        }
     }
 
     // ── Animation ──

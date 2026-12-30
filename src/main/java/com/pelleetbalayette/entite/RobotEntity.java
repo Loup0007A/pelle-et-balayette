@@ -16,12 +16,15 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
+import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -104,6 +107,7 @@ public class RobotEntity extends Machine {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        if (teindre(this, player, hand)) return InteractionResult.SUCCESS;
         if (!level().isClientSide()) {
             if (player.isShiftKeyDown()) {
                 if (player.getAbilities().mayBuild) demonter(player);
@@ -115,6 +119,61 @@ public class RobotEntity extends Machine {
             }
         }
         return InteractionResult.SUCCESS;
+    }
+
+    // ── Le chat ──
+
+    private int balade, sansChat = 60;
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level() instanceof ServerLevel server) chat(server);
+    }
+
+    /** Un chat debout dans les parages vient s'asseoir dessus, se fait promener une minute environ, puis descend. */
+    private void chat(ServerLevel server) {
+        boolean roule = etat() == MENAGE || etat() == RETOUR;
+        if (getFirstPassenger() instanceof Cat cat) {
+            cat.setInSittingPose(true);
+            if (++balade % 40 == 0) {
+                for (Player p : server.players()) if (p.distanceToSqr(this) < 400) Compat.award(p, "taxi");
+            }
+            if (!roule || balade > 1200 && getRandom().nextInt(200) == 0) cat.stopRiding();
+            return;
+        }
+        if (!roule || --sansChat > 0 || tickCount % 10 != 0) return;
+        for (Cat cat : server.getEntitiesOfClass(Cat.class, getBoundingBox().inflate(6, 1.5, 6))) {
+            // Un chat à qui on a dit « assis » reste où il est.
+            if (cat.isPassenger() || cat.isOrderedToSit() || cat.isSleeping()) continue;
+            if (cat.distanceToSqr(this) < 1.4) {
+                balade = 0;
+                if (cat.startRiding(this)) return;
+            } else {
+                cat.getNavigation().moveTo(this, 1.0);
+            }
+        }
+    }
+
+    @Override
+    protected void removePassenger(Entity passenger) {
+        super.removePassenger(passenger);
+        if (passenger instanceof Cat cat) cat.setInSittingPose(cat.isOrderedToSit());
+        sansChat = 600;
+    }
+
+    /** Le passager ne conduit pas. */
+    @Override
+    public LivingEntity getControllingPassenger() {
+        return null;
+    }
+
+    @Override
+    protected void positionRider(Entity passenger, Entity.MoveFunction move) {
+        if (!hasPassenger(passenger)) return;
+        move.accept(passenger, getX(), getY() + 0.27, getZ());
+        passenger.setYRot(yBodyRot);
+        if (passenger instanceof LivingEntity vivant) vivant.yBodyRot = yBodyRot;
     }
 
     /** Aspire un objet au sol. */
@@ -222,6 +281,11 @@ public class RobotEntity extends Machine {
                     List<ItemStack> piles = contenu();
                     if (Conteneurs.ajouter(piles, new ItemStack(PelleEtBalayette.POUSSIERE.get()), CAPACITE) > 0) contenu(piles);
                 }
+                ItemStack found = sol == null ? ItemStack.EMPTY : sol.trouvaille(server, position(), 0.3f);
+                if (!found.isEmpty()) {
+                    List<ItemStack> piles = contenu();
+                    if (Conteneurs.ajouter(piles, found, CAPACITE) > 0) contenu(piles);
+                }
             }
 
             if (cible != null && (!cible.isAlive() || cible.hasPickUpDelay())) cible = null;
@@ -290,6 +354,7 @@ public class RobotEntity extends Machine {
                 getNavigation().stop();
                 oisif = 0;
                 if (arrive && seVider()) {
+                    for (Player p : server.players()) if (p.distanceToSqr(RobotEntity.this) < 1024) Compat.award(p, "employe_du_mois");
                     playSound(PelleEtBalayette.SON_ROBOT_FINI.get(), 0.5f, 1f);
                     etat(MENAGE);
                     attente = 40;

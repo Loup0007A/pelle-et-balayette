@@ -2,7 +2,7 @@
 # Test en jeu d'un jar : vrai serveur (mise en scène) + vrai client (portablemc, Xvfb, rendu logiciel)
 # qui balaie, ramasse, vide la pelle dans un coffre et prend des captures.
 # Usage : tools/ci_test.sh <jar> <loader: forge|neoforge> <version du loader> <nom du test>
-#   ex.   tools/ci_test.sh out/pelle-et-balayette-1.1.0-forge-1.21.1.jar forge 1.21.1-52.0.7 forge-1.21.1
+#   ex.   tools/ci_test.sh out/pelle-et-balayette-1.2.0-forge-1.21.1.jar forge 1.21.1-52.0.7 forge-1.21.1
 set -u
 JAR="$(realpath "$1")"; LOADER="$2"; LV="$3"; NAME="$4"
 OUT="$PWD/ci-out/$NAME"; mkdir -p "$OUT/screenshots"
@@ -22,6 +22,7 @@ echo "eula=true" > eula.txt
 printf 'online-mode=false\nwhite-list=false\nenforce-whitelist=false\nspawn-protection=0\nlevel-type=minecraft\\:flat\ngenerate-structures=false\ngamemode=creative\nspawn-monsters=false\n' > server.properties
 mkdir -p mods && cp "$JAR" mods/
 printf -- '\n-Dpelleetbalayette.selftest=true\n' >> user_jvm_args.txt
+[ -n "${VITRINE:-}" ] && echo '-Dpelleetbalayette.vitrine=true' >> user_jvm_args.txt
 chmod +x run.sh
 (timeout 1700 ./run.sh nogui < /dev/null > "$OUT/selftest.log" 2>&1; echo "server exit $?" >> "$OUT/selftest.log") &
 cd ..
@@ -47,10 +48,22 @@ fi
 LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x720x24" timeout 1700 \
   portablemc --main-dir "$PWD/mcmain" start --mc-dir "$PWD/client" "${LAUNCH[@]}" "$VERSION" \
   -u Tester --join-server 127.0.0.1 --resolution 1280x720 \
-  --jvm-arg=-Xmx3G,-Dpelleetbalayette.clienttest=true > "$OUT/clienttest.log" 2>&1
+  --jvm-arg=-Xmx3G,-Dpelleetbalayette.clienttest=true${VITRINE:+,-Dpelleetbalayette.vitrine=true} > "$OUT/clienttest.log" 2>&1
 echo "client exit $?"
 grep -E "CLIENTTEST|PelleEtBalayette|pelle_et_balayette|Exception|ERROR|GL error|shader" "$OUT/clienttest.log" | head -150
 grep -q "CLIENTTEST\] RESULT" "$OUT/clienttest.log" || tail -80 "$OUT/clienttest.log"
+if [ -n "${VITRINE:-}" ]; then
+  # Tournage : chaque plan « nom_000.png… » devient une vidéo ; on garde une image sur dix.
+  for f in client/screenshots/*_000.png; do
+    n=$(basename "$f" _000.png)
+    ffmpeg -v error -y -framerate 10 -i "client/screenshots/${n}_%03d.png" -c:v libx264 -crf 14 -pix_fmt yuv420p "$OUT/$n.mp4" || true
+    cp client/screenshots/${n}_*0.png "$OUT/screenshots/"
+  done
+  cp client/crash-reports/*.txt "$OUT/" 2>/dev/null || true
+  pkill -f "nogui" || true
+  ls -l "$OUT"
+  exit 0
+fi
 cp client/screenshots/*.png "$OUT/screenshots/" 2>/dev/null || true
 cp client/crash-reports/*.txt "$OUT/" 2>/dev/null || true
 ls "$OUT/screenshots" | wc -l

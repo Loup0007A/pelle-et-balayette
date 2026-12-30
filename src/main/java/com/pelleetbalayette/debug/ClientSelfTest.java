@@ -3,6 +3,8 @@ package com.pelleetbalayette.debug;
 import com.pelleetbalayette.PelleEtBalayette;
 import com.pelleetbalayette.client.ClientEvents;
 import com.pelleetbalayette.entite.BalayeuseEntity;
+import com.pelleetbalayette.entite.MoutonEntity;
+import com.pelleetbalayette.entite.RobotEntity;
 import com.pelleetbalayette.manuel.EcranManuel;
 import com.pelleetbalayette.platform.Compat;
 import net.minecraft.client.CameraType;
@@ -13,6 +15,8 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
@@ -46,11 +50,11 @@ public final class ClientSelfTest {
     private static int inGame, waited, failures;
     private static double spreadBefore;
 
-    private static Minecraft mc() {
+    static Minecraft mc() {
         return Minecraft.getInstance();
     }
 
-    private static void step(int wait, Runnable action) {
+    static void step(int wait, Runnable action) {
         STEPS.add(new Step(wait, action));
     }
 
@@ -63,7 +67,7 @@ public final class ClientSelfTest {
         }
     }
 
-    private static void shot(String name) {
+    static void shot(String name) {
         Minecraft mc = mc();
         //#if mc26
         //$$ mc.gui.toastManager().clear();
@@ -74,7 +78,7 @@ public final class ClientSelfTest {
         //#endif
     }
 
-    private static void open(Screen screen) {
+    static void open(Screen screen) {
         //#if mc26
         //$$ mc().gui.setScreen(screen);
         //#else
@@ -82,7 +86,7 @@ public final class ClientSelfTest {
         //#endif
     }
 
-    private static void select(int slot) {
+    static void select(int slot) {
         //#if mc26
         //$$ mc().player.getInventory().setSelectedSlot(slot);
         //#else
@@ -90,7 +94,7 @@ public final class ClientSelfTest {
         //#endif
     }
 
-    private static void look(float yaw, float pitch) {
+    static void look(float yaw, float pitch) {
         mc().player.setYRot(yaw);
         mc().player.setXRot(pitch);
     }
@@ -121,6 +125,10 @@ public final class ClientSelfTest {
 
     private static void build() {
         built = true;
+        if (Boolean.getBoolean("pelleetbalayette.vitrine")) {
+            Vitrine.tourner();
+            return;
+        }
         step(1, () -> { select(0); look(0, 8); });
         step(60, () -> {
             check(held().getItem() == PelleEtBalayette.BALAYETTE.get(), "balayette en main");
@@ -158,8 +166,8 @@ public final class ClientSelfTest {
             ClientEvents.simuler = false;
             check(ecran() instanceof EcranManuel, "la touche ouvre le mode d'emploi");
         });
-        String[] scenes = {"balayette", "pelle", "lisseuse", "poubelle", "robot", "balayeuse"};
-        float[] instants = {292, 262, 232, 215, 325, 190};
+        String[] scenes = {"balayette", "pelle", "lisseuse", "poubelle", "robot", "balayeuse", "mouton"};
+        float[] instants = {292, 262, 232, 215, 325, 190, 366};
         for (int i = 0; i < scenes.length; i++) {
             String scene = scenes[i];
             float instant = instants[i];
@@ -237,7 +245,16 @@ public final class ClientSelfTest {
             balayeuse = mc().level.getEntitiesOfClass(BalayeuseEntity.class, mc().player.getBoundingBox().inflate(8)).stream().findFirst().orElse(null);
             check(balayeuse != null, "balayeuse posée");
             shot("32_balayeuse");
-            commande("ride @s mount @e[type=pelle_et_balayette:balayeuse,limit=1,sort=nearest]");
+            tenir("minecraft:pink_dye");
+        });
+        step(10, () -> toucher(balayeuse));
+        step(10, () -> {
+            check(balayeuse.couleur() == 0xF38BAA, "balayeuse repeinte en rose (" + Integer.toHexString(balayeuse.couleur()) + ")");
+            shot("32b_balayeuse_rose");
+            tenir("minecraft:air");
+        });
+        step(10, () -> {
+            toucher(balayeuse);
         });
         step(15, () -> {
             check(mc().player.getVehicle() == balayeuse && balayeuse != null, "à bord");
@@ -294,17 +311,76 @@ public final class ClientSelfTest {
         step(700, () -> {
             shot("39_robot_rentre");
             check(objetsPres(-5.5, 7, 5) == 0, "le robot n'a rien laissé (reste " + objetsPres(-5.5, 7, 5) + ")");
+            robot = mc().level.getEntitiesOfClass(RobotEntity.class, mc().player.getBoundingBox().inflate(20)).stream().findFirst().orElse(null);
+            check(robot != null, "robot toujours là");
+            // Un chat apprivoisé, debout, à portée du robot.
+            commande("execute at @e[type=pelle_et_balayette:robot,limit=1] run summon cat ~1.5 ~ ~1.5");
+        });
+        step(5, () -> commande("data modify entity @e[type=cat,limit=1] Owner set from entity @s UUID"));
+        step(200, () -> {
+            check(robot.getFirstPassenger() instanceof Cat, "un chat est monté sur le robot (" + robot.getFirstPassenger() + ")");
+            float cap = (float) Math.toDegrees(Math.atan2(-(robot.getX() - mc().player.getX()), robot.getZ() - mc().player.getZ()));
+            look(cap, 25);
+        });
+        step(3, () -> { shot("40_chat_sur_robot"); commande("kill @e[type=cat]"); });
+
+        // Mascotte : poser, nourrir jusqu'à l'éternuement, teindre, reprendre
+        step(5, () -> { commande("tp @s 0.5 -60 -4.5 180 35"); tenir("pelle_et_balayette:mouton"); });
+        step(20, () -> mc().gameMode.useItemOn(mc().player, InteractionHand.MAIN_HAND,
+            new BlockHitResult(new Vec3(0.5, -60, -6.5), Direction.UP, new BlockPos(0, -61, -7), false)));
+        step(20, () -> {
+            mouton = mc().level.getEntitiesOfClass(MoutonEntity.class, mc().player.getBoundingBox().inflate(8)).stream().findFirst().orElse(null);
+            check(mouton != null, "mouton de poussière posé");
+            tenir("minecraft:light_blue_dye");
+        });
+        step(10, () -> toucher(mouton));
+        step(10, () -> {
+            check(mouton.couleur() == 0x3AB3DA, "mouton teint (" + Integer.toHexString(mouton.couleur()) + ")");
+            commande("kill @e[type=item]");
+            tenir("pelle_et_balayette:poussiere");
+        });
+        for (int i = 0; i < MoutonEntity.REPAS; i++) step(i == 0 ? 10 : 4, () -> toucher(mouton));
+        step(6, () -> shot("41_mouton_eternue"));
+        step(12, () -> {
+            check(!items().isEmpty(), "il a éternué une trouvaille " + items().stream().map(e -> e.getItem().toString()).toList());
+            tenir("minecraft:air");
+        });
+        step(10, () -> toucher(mouton));
+        step(12, () -> { check(mouton.assis(), "assis sur demande"); shot("42_mouton_assis"); mc().options.keyShift.setDown(true); });
+        step(8, () -> toucher(mouton));
+        step(12, () -> {
+            mc().options.keyShift.setDown(false);
+            check(mouton.isRemoved() && held().getItem() == PelleEtBalayette.MOUTON.get() && Compat.color(held()) == 0x3AB3DA, "repris en main avec sa couleur");
+            shot("43_mouton_en_main");
             PelleEtBalayette.LOGGER.info("[CLIENTTEST] RESULT: {}", failures == 0 ? "OK" : "ÉCHEC (" + failures + ")");
         });
         step(5, () -> mc().stop());
     }
 
+    /** Met un objet dans la main (case 9, vide au repos). */
+    static void tenir(String id) {
+        select(8);
+        commande("item replace entity @s hotbar.8 with " + id);
+    }
+
+    /** Clic droit sur une entité, comme un vrai joueur. */
+    static void toucher(Entity e) {
+        if (e == null) return;
+        //#if mc26
+        //$$ mc().gameMode.interact(mc().player, e, new net.minecraft.world.phys.EntityHitResult(e), InteractionHand.MAIN_HAND);
+        //#else
+        mc().gameMode.interact(mc().player, e, InteractionHand.MAIN_HAND);
+        //#endif
+    }
+
+    private static RobotEntity robot;
+    private static MoutonEntity mouton;
     private static BalayeuseEntity balayeuse;
     private static Vec3 depart = Vec3.ZERO;
     private static float capAvant;
     private static int robotDepart;
 
-    private static Screen ecran() {
+    static Screen ecran() {
         //#if mc26
         //$$ return mc().gui.screen();
         //#else
@@ -312,11 +388,11 @@ public final class ClientSelfTest {
         //#endif
     }
 
-    private static void camera(CameraType type) {
+    static void camera(CameraType type) {
         mc().options.setCameraType(type);
     }
 
-    private static void commande(String commande) {
+    static void commande(String commande) {
         mc().player.connection.sendCommand(commande);
     }
 

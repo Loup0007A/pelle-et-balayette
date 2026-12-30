@@ -71,8 +71,22 @@ def livre():
         w(f'{O263}/data/{ID}/advancement/recipes/{nom}.json', adv(item, 'recipes'))
 
 
+# nom : (icône, parent, cadre)
+SUCCES = {
+    'coup_de_balai': ('balayette', None, 'task'),
+    'grand_menage': ('poubelle', 'coup_de_balai', 'goal'),
+    'miroir': ('lisseuse', 'coup_de_balai', 'task'),
+    'trouvaille': ('pelle', 'coup_de_balai', 'task'),
+    'adopte': ('mouton', 'trouvaille', 'goal'),
+    'employe_du_mois': ('robot', 'grand_menage', 'goal'),
+    'taxi': ('robot', 'employe_du_mois', 'challenge'),
+    'permis': ('balayeuse', 'grand_menage', 'goal'),
+    'sur_mesure': ('balayeuse', 'permis', 'task'),
+}
+
+
 def succes():
-    for nom, icone, parent, cadre in (('coup_de_balai', 'balayette', None, 'task'), ('grand_menage', 'poubelle', 'coup_de_balai', 'goal')):
+    for nom, (icone, parent, cadre) in SUCCES.items():
         def adv(cle_icone, fond):
             a = {'criteria': {'fait': {'trigger': 'minecraft:impossible'}},
                  'display': {'icon': {cle_icone: f'{ID}:{icone}'}, 'frame': cadre,
@@ -86,6 +100,39 @@ def succes():
         w(f'{SRC}/data/{ID}/advancement/{nom}.json', adv('id', 'minecraft:textures/block/smooth_stone.png'))
         w(f'{O120}/data/{ID}/advancements/{nom}.json', adv('item', 'minecraft:textures/block/smooth_stone.png'))
         w(f'{O263}/data/{ID}/advancement/{nom}.json', adv('id', 'minecraft:block/smooth_stone'))
+
+
+# Ce qu'on trouve en balayant, selon le sol : objet → poids. Un pack de données peut remplacer chaque table.
+COMMUN = {'iron_nugget': 14, 'gold_nugget': 8, 'string': 10, 'paper': 8, 'stick': 6}
+TROUVAILLES = {
+    'pierre': {'flint': 14, 'coal': 12, 'raw_copper': 8, 'lapis_lazuli': 3, 'redstone': 5, 'emerald': 1},
+    'bois': {'stick': 10, 'oak_button': 10, 'candle': 5, 'book': 3, 'gold_nugget': 6, 'emerald': 1},
+    'terre': {'bone_meal': 12, 'flint': 10, 'beetroot_seeds': 8, 'clay_ball': 8, 'bone': 6, 'emerald': 1},
+    'herbe': {'wheat_seeds': 14, 'pumpkin_seeds': 5, 'melon_seeds': 5, 'sweet_berries': 6, 'feather': 8, 'honeycomb': 1},
+    'sable': {'nautilus_shell': 2, 'prismarine_crystals': 4, 'gold_nugget': 12, 'cactus': 5, 'bone': 8, 'emerald': 2},
+    'tissu': {'string': 20, 'gold_nugget': 12, 'cookie': 8, 'emerald': 3, 'name_tag': 1, 'lead': 2},
+    'metal': {'iron_nugget': 24, 'redstone': 10, 'gold_nugget': 8, 'iron_ingot': 3},
+    'verre': {'glowstone_dust': 10, 'amethyst_shard': 8, 'glass_bottle': 10, 'quartz': 5},
+    'neige': {'snowball': 16, 'carrot': 6, 'stick': 8, 'rabbit_foot': 1},
+}
+ETERNUEMENT = {'string': 14, 'gold_nugget': 14, 'feather': 10, 'cookie': 10, 'slime_ball': 8, 'amethyst_shard': 7, 'glowstone_dust': 7,
+               'gold_ingot': 5, 'emerald': 5, 'experience_bottle': 5, 'name_tag': 2, 'diamond': 1}
+
+
+def table(poids, prefixe='minecraft:'):
+    return {'type': 'minecraft:empty', 'pools': [{'rolls': 1, 'entries': [
+        {'type': 'minecraft:item', 'name': prefixe + k, 'weight': v} for k, v in poids.items() if v]}]}
+
+
+def trouvailles():
+    tables = {sol: table({**COMMUN, **p}) for sol, p in TROUVAILLES.items()}
+    tables['eternuement'] = table(ETERNUEMENT)
+    for nom, t in tables.items():
+        w(f'{SRC}/data/{ID}/loot_table/balayage/{nom}.json', t)
+        w(f'{O120}/data/{ID}/loot_tables/balayage/{nom}.json', t)
+    corps = {**table({'poussiere': 1}, ID + ':'), 'type': 'minecraft:entity'}
+    w(f'{SRC}/data/{ID}/loot_table/entities/mouton.json', corps)
+    w(f'{O120}/data/{ID}/loot_tables/entities/mouton.json', corps)
 
 
 def blocs():
@@ -112,8 +159,13 @@ LANG = {
     I + 'lisseuse': ('Lisseuse', 'Floor Polisher'),
     I + 'lisseuse.usage': ('Maintenir le clic droit : lisser le sol visé', 'Hold right-click: polish the floor'),
     I + 'lisseuse.effet': ('3 jours sans poussière, et on marche plus vite', '3 days without dust, and you walk faster'),
-    I + 'poussiere': ('Mouton de poussière', 'Dust Bunny'),
-    I + 'poussiere.usage': ('9 moutons font un bloc de gravier', '9 bunnies make a block of gravel'),
+    I + 'poussiere': ('Boule de poussière', 'Dust Ball'),
+    I + 'poussiere.usage': ('9 boules font un bloc de gravier', '9 balls make a block of gravel'),
+    I + 'poussiere.mouton': ('Les moutons de poussière en raffolent', 'Dust bunnies love it'),
+    I + 'mouton': ('Mouton de poussière', 'Dust Bunny'),
+    I + 'mouton.usage': ('Clic droit au sol : le poser, il vous suit', 'Right-click the floor: put it down, it follows you'),
+    I + 'mouton.nourrir': ('Mange la poussière et éternue des trouvailles', 'Eats dust and sneezes out finds'),
+    I + 'mouton.reprendre': ('Accroupi + clic droit à main vide : le reprendre', 'Sneak + right-click empty-handed: pick it up'),
     I + 'robot': ('Aspirateur robot', 'Robot Vacuum'),
     I + 'robot.usage': ("Se pose au sol : c'est sa base", 'Place it on the floor: that is its base'),
     I + 'robot.vide': ('Un conteneur collé à la base : il s\'y vide seul', 'Container next to the base: it empties itself'),
@@ -132,6 +184,10 @@ LANG = {
     E + 'robot': ('Aspirateur robot', 'Robot Vacuum'),
     E + 'robot.marche': ('Aspirateur robot : en marche', 'Robot vacuum: on'),
     E + 'robot.arret': ("Aspirateur robot : à l'arrêt", 'Robot vacuum: off'),
+    E + 'mouton': ('Mouton de poussière', 'Dust Bunny'),
+    E + 'mouton.adopte': ('Il vous adopte !', 'It has adopted you!'),
+    E + 'mouton.reste': ('Il vous attend ici', 'It waits here'),
+    E + 'mouton.suit': ('Il vous suit', 'It follows you'),
     E + 'balayeuse': ('Balayeuse autoportée', 'Ride-On Sweeper'),
     S + 'balayer': ('Coup de balayette', 'Brush sweeps'),
     S + 'pelle_ramasse': ('Pelle qui racle', 'Dustpan scrapes'),
@@ -144,10 +200,27 @@ LANG = {
     S + 'robot_marche': ('Robot mis en marche', 'Robot starts'),
     S + 'robot_arret': ('Robot arrêté', 'Robot stops'),
     S + 'robot_fini': ('Robot de retour', 'Robot is back'),
+    S + 'mouton_couine': ('Mouton de poussière qui couine', 'Dust bunny squeaks'),
+    S + 'mouton_eternue': ('Mouton de poussière qui éternue', 'Dust bunny sneezes'),
+    S + 'trouvaille': ('Trouvaille', 'Something turns up'),
     A + 'coup_de_balai.title': ('Coup de balai', 'Clean Sweep'),
     A + 'coup_de_balai.description': ('Balayer pour la première fois', 'Sweep for the first time'),
     A + 'grand_menage.title': ('Grand ménage', 'Spring Cleaning'),
     A + 'grand_menage.description': ('Vider sa pelle dans une poubelle', 'Empty your dustpan into a trash can'),
+    A + 'miroir.title': ('Miroir, mon beau miroir', 'You Could Eat Off It'),
+    A + 'miroir.description': ('Lisser un sol', 'Polish a floor'),
+    A + 'trouvaille.title': ('Ça peut servir', 'Might Come in Handy'),
+    A + 'trouvaille.description': ("Trouver un petit trésor en balayant", 'Find a little treasure while sweeping'),
+    A + 'adopte.title': ('Adopté !', 'Finders Keepers'),
+    A + 'adopte.description': ('Apprivoiser un mouton de poussière en lui offrant de la poussière', 'Tame a dust bunny by offering it dust'),
+    A + 'employe_du_mois.title': ('Employé du mois', 'Employee of the Month'),
+    A + 'employe_du_mois.description': ("Avoir un aspirateur robot qui rentre se vider tout seul", 'Own a robot vacuum that goes home to empty itself'),
+    A + 'taxi.title': ('Taxi !', 'Taxi!'),
+    A + 'taxi.description': ("Voir un chat se promener sur un aspirateur robot", 'Watch a cat ride a robot vacuum'),
+    A + 'permis.title': ('Permis de balayer', 'Licence to Sweep'),
+    A + 'permis.description': ('Prendre le volant de la balayeuse', 'Take the wheel of the sweeper'),
+    A + 'sur_mesure.title': ('Sur mesure', 'Custom Paint Job'),
+    A + 'sur_mesure.description': ('Repeindre un engin ou une mascotte avec une teinture', 'Dye a machine or a dust bunny'),
     # mode d'emploi
     M + 'touche': ("Maintenir [%s] : mode d'emploi", 'Hold [%s]: how to use'),
     M + 'titre': ("Mode d'emploi", 'How to use'),
@@ -157,7 +230,7 @@ LANG = {
     M + 'accroupi': ('Accroupi + clic droit', 'Sneak + right-click'),
     M + 'balayette.1': ('Des objets traînent partout ? La balayette les rassemble.', 'Items lying around? The hand brush gathers them.'),
     M + 'balayette.2': ('Chaque coup les pousse vers un seul tas, juste devant vous.', 'Each stroke pushes them into a single pile right in front of you.'),
-    M + 'balayette.3': ('Balayer décolle parfois un mouton de poussière. Souvent sur la moquette, rarement sur le métal.', 'Sweeping sometimes lifts a dust bunny. Often on carpet, rarely on metal.'),
+    M + 'balayette.3': ('Balayer décolle de la poussière, surtout sur la laine. Et de temps en temps, une vraie trouvaille !', 'Sweeping lifts dust, especially off wool. And now and then, a real find!'),
     M + 'balayette.4': ("Avec la pelle dans l'autre main, tout part directement dedans.", 'With the dustpan in your other hand, everything goes straight in.'),
     M + 'pelle.1': ("La pelle ramasse les objets visés, jusqu'à 9 piles.", 'The dustpan scoops up the items you aim at, up to 9 stacks.'),
     M + 'pelle.2': ("La jauge sous l'icône montre la place qui reste.", 'The bar under its icon shows how full it is.'),
@@ -176,6 +249,11 @@ LANG = {
     M + 'robot.2': ("Il cherche seul les objets et la poussière, jusqu'à 12 blocs.", 'It finds items and dust by itself, up to 12 blocks away.'),
     M + 'robot.3': ('Une poubelle ou un coffre collé à la base ? Il rentre s\'y vider.', 'A trash can or chest next to the base? It goes home to empty itself.'),
     M + 'robot.4': ("Un clic l'arrête ou le relance.", 'A click stops or restarts it.'),
+    M + 'robot.5': ('Une teinture en main, un clic le repeint. Et les chats adorent monter dessus.', 'Click with a dye to repaint it. And cats love riding on it.'),
+    M + 'mouton.1': ('En balayant, il arrive que la poussière détale sur ses pattes.', 'While you sweep, the dust sometimes runs off on its own feet.'),
+    M + 'mouton.2': ("Offrez-lui une boule de poussière ou deux : il vous adopte et vous suit.", 'Offer it a dust ball or two: it adopts you and follows you.'),
+    M + 'mouton.3': ('Il avale la poussière qui traîne. À la neuvième, il éternue une trouvaille !', 'It gobbles up dust lying around. After the ninth, it sneezes out a find!'),
+    M + 'mouton.4': ('Les teintures lui vont bien. À main vide : assis, ou debout.', 'Dyes suit it. Empty-handed: sit, or stand up.'),
 }
 
 
@@ -187,4 +265,4 @@ def langues():
 if __name__ == '__main__':
     for d in (f'{SRC}/data', f'{O120}/data', f'{O263}/data'):
         shutil.rmtree(d, ignore_errors=True)
-    recettes(); livre(); succes(); blocs(); langues()
+    recettes(); livre(); succes(); trouvailles(); blocs(); langues()

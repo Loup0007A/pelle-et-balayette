@@ -22,7 +22,7 @@ import java.util.Map;
 public final class Mesh {
 
     /** Une face : quatre sommets (x, y, z), sa normale, et ses coordonnées dans la planche de matériaux. */
-    public record Quad(float[] p, float nx, float ny, float nz, float[] uv) {}
+    public record Quad(float[] p, float nx, float ny, float nz, float[] uv, boolean teignable) {}
 
     public record Piece(float px, float py, float pz, Quad[] quads) {}
 
@@ -32,6 +32,8 @@ public final class Mesh {
     }
 
     private static final int COLONNES = 16, LIGNES = 2;
+    /** Matières neutres « peinture », « peinture_fonce » et « duvet » de la planche (tools/assets.py). */
+    private static final int TEIGNABLE_MIN = 24, TEIGNABLE_MAX = 26;
     private static final Map<String, Mesh> CACHE = new HashMap<>();
 
     private final Map<String, Piece> pieces = new LinkedHashMap<>();
@@ -91,7 +93,8 @@ public final class Mesh {
             float w = Math.min(15.9f, tailles[f][0]), h = Math.min(15.9f, tailles[f][1]);
             float u0 = (tex % COLONNES * 16 + 0.05f) / (COLONNES * 16), v0 = (tex / COLONNES * 16 + 0.05f) / (LIGNES * 16);
             float u1 = u0 + w / (COLONNES * 16), v1 = v0 + h / (LIGNES * 16);
-            out[at + f] = new Quad(p, n.x, n.y, n.z, new float[]{u0, v0, u0, v1, u1, v1, u1, v0});
+            out[at + f] = new Quad(p, n.x, n.y, n.z, new float[]{u0, v0, u0, v1, u1, v1, u1, v0},
+                tex >= TEIGNABLE_MIN && tex <= TEIGNABLE_MAX);
         }
     }
 
@@ -102,6 +105,18 @@ public final class Mesh {
     /** Dessine une pièce ; {@code m} place le modèle entier. */
     public void dessiner(Toile toile, Matrix4f m, String nom, int argb) {
         for (Quad q : pieces.get(nom).quads) toile.quad(m, q, argb);
+    }
+
+    /** Pareil, mais les parties peintes prennent {@code couleur}. */
+    public void dessiner(Toile toile, Matrix4f m, String nom, int argb, int couleur) {
+        int peint = Rgb.mele(argb, couleur);
+        for (Quad q : pieces.get(nom).quads) toile.quad(m, q, q.teignable() ? peint : argb);
+    }
+
+    /** Matrice qui étire une pièce depuis son pivot. */
+    public Matrix4f etirer(Matrix4f m, String nom, float sx, float sy, float sz) {
+        Piece p = pieces.get(nom);
+        return new Matrix4f(m).translate(p.px, p.py, p.pz).scale(sx, sy, sz).translate(-p.px, -p.py, -p.pz);
     }
 
     /** Matrice qui fait tourner une pièce autour de son pivot (angles en degrés). */

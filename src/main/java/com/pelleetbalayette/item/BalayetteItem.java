@@ -1,6 +1,7 @@
 package com.pelleetbalayette.item;
 
 import com.pelleetbalayette.PelleEtBalayette;
+import com.pelleetbalayette.entite.MoutonEntity;
 import com.pelleetbalayette.platform.Compat;
 import com.pelleetbalayette.sol.Sol;
 import net.minecraft.core.particles.ParticleTypes;
@@ -70,7 +71,18 @@ public class BalayetteItem extends OutilMaintenu {
             sol.bruit(level, at, 0.9f);
             for (int i = -1; i <= 1; i++) sol.miettes(level, player.position().add(forward.scale(1.6)).add(side.scale(i * 0.5)), 3);
             dust = sol.poussiere(level, 1f);
-            if (dust) poussiere(level, player, new Vec3(at.x, sol.pos().getY() + 1.1, at.z), pile, duo ? other : ItemStack.EMPTY);
+            Vec3 surface = new Vec3(at.x, sol.pos().getY() + 1.1, at.z);
+            ItemStack pan = duo ? other : ItemStack.EMPTY;
+            if (dust && !MoutonEntity.peutEtre(level, surface)) {
+                level.sendParticles(ParticleTypes.POOF, surface.x, surface.y, surface.z, 2, 0.1, 0.05, 0.15, 0.01);
+                sortir(level, new ItemStack(PelleEtBalayette.POUSSIERE.get()), surface, pile, pan);
+            }
+            ItemStack found = sol.trouvaille(level, surface, 1f);
+            if (!found.isEmpty()) {
+                dust = true;
+                sortir(level, found, surface, pile, pan);
+                Compat.award(player, "trouvaille");
+            }
         }
 
         // La balayette ne s'use que lorsqu'elle sert vraiment.
@@ -80,9 +92,8 @@ public class BalayetteItem extends OutilMaintenu {
         }
     }
 
-    private static void poussiere(ServerLevel level, Player player, Vec3 at, Vec3 pile, ItemStack pan) {
-        level.sendParticles(ParticleTypes.POOF, at.x, at.y, at.z, 2, 0.1, 0.05, 0.15, 0.01);
-        ItemStack dust = new ItemStack(PelleEtBalayette.POUSSIERE.get());
+    /** Ce qui sort du sol : dans la pelle s'il y en a une, sinon vers le tas. */
+    private static void sortir(ServerLevel level, ItemStack dust, Vec3 at, Vec3 pile, ItemStack pan) {
         if (!pan.isEmpty()) {
             List<ItemStack> contents = Compat.contents(pan);
             if (Conteneurs.ajouter(contents, dust, PelleItem.CAPACITY) > 0) Compat.setContents(pan, contents);

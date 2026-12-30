@@ -1,6 +1,12 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "pelle_et_balayette:item/balayeuse"
+  "model": "pelle_et_balayette:item/balayeuse",
+  "tints": [
+   {
+    "type": "minecraft:dye",
+    "default": -541652
+   }
+  ]
  }
 }

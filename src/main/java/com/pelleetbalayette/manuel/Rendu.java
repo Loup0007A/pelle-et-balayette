@@ -41,7 +41,7 @@ public final class Rendu implements Mesh.Toile {
 
     /** Vue orbitale autour de (cx, cy, cz) ; {@code blocs} = largeur visible, en blocs. */
     public void camera(float cx, float cy, float cz, float lacet, float tangage, float blocs) {
-        echelle = Math.min(w / blocs, h / (blocs * 0.62f));
+        echelle = Math.min(w / blocs, h / (blocs * 0.54f));
         vue.identity().rotateX((float) Math.toRadians(tangage)).rotateY((float) Math.toRadians(lacet)).translate(-cx, -cy, -cz);
     }
 

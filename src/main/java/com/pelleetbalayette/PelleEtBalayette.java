@@ -4,6 +4,7 @@ import com.pelleetbalayette.bloc.PoubelleBlock;
 import com.pelleetbalayette.bloc.PoubelleBlockEntity;
 import com.pelleetbalayette.bloc.SolLisseBlock;
 import com.pelleetbalayette.entite.BalayeuseEntity;
+import com.pelleetbalayette.entite.MoutonEntity;
 import com.pelleetbalayette.entite.RobotEntity;
 import com.pelleetbalayette.item.BalayetteItem;
 import com.pelleetbalayette.item.LisseuseItem;
@@ -71,6 +72,9 @@ public class PelleEtBalayette {
     public static final Supplier<EntityType<BalayeuseEntity>> BALAYEUSE_TYPE =
         ENTITES.register("balayeuse", () -> Compat.entityType("balayeuse", BalayeuseEntity::new, 1.6f, 1.35f));
 
+    public static final Supplier<EntityType<MoutonEntity>> MOUTON_TYPE =
+        ENTITES.register("mouton", () -> Compat.entityType("mouton", MoutonEntity::new, 0.5f, 0.5f));
+
     // ── Objets ──
     public static final Supplier<Item> BALAYETTE =
         ITEMS.register("balayette", () -> new BalayetteItem(Compat.sweepSpeed(Compat.properties("balayette").durability(384))));
@@ -87,6 +91,9 @@ public class PelleEtBalayette {
     public static final Supplier<Item> POUSSIERE =
         ITEMS.register("poussiere", () -> new PoussiereItem(Compat.properties("poussiere")));
 
+    public static final Supplier<Item> MOUTON =
+        ITEMS.register("mouton", () -> new MachineItem(Compat.properties("mouton").stacksTo(1), "mouton", "usage", "nourrir", "reprendre"));
+
     // ── Sons ──
     public static final Supplier<SoundEvent> SON_PELLE = son("pelle_ramasse");
     public static final Supplier<SoundEvent> SON_VIDER = son("pelle_vide");
@@ -98,6 +105,9 @@ public class PelleEtBalayette {
     public static final Supplier<SoundEvent> SON_ROBOT_MARCHE = son("robot_marche");
     public static final Supplier<SoundEvent> SON_ROBOT_ARRET = son("robot_arret");
     public static final Supplier<SoundEvent> SON_ROBOT_FINI = son("robot_fini");
+    public static final Supplier<SoundEvent> SON_COUINE = son("mouton_couine");
+    public static final Supplier<SoundEvent> SON_ETERNUE = son("mouton_eternue");
+    public static final Supplier<SoundEvent> SON_TROUVAILLE = son("trouvaille");
 
     public static final Supplier<CreativeModeTab> ONGLET = ONGLETS.register("principal", () -> CreativeModeTab.builder()
         .title(Component.translatable("itemGroup." + MOD_ID))
@@ -106,7 +116,7 @@ public class PelleEtBalayette {
         .build());
 
     public static List<Supplier<Item>> tousLesObjets() {
-        return List.of(BALAYETTE, PELLE, LISSEUSE, POUBELLE_ITEM, ROBOT, BALAYEUSE, POUSSIERE);
+        return List.of(BALAYETTE, PELLE, LISSEUSE, POUBELLE_ITEM, ROBOT, BALAYEUSE, MOUTON, POUSSIERE);
     }
 
     public static ResourceLocation id(String path) {
@@ -143,5 +153,6 @@ public class PelleEtBalayette {
     private static void attributs(EntityAttributeCreationEvent event) {
         event.put(ROBOT_TYPE.get(), RobotEntity.attributs().build());
         event.put(BALAYEUSE_TYPE.get(), BalayeuseEntity.attributs().build());
+        event.put(MOUTON_TYPE.get(), MoutonEntity.attributs().build());
     }
 }

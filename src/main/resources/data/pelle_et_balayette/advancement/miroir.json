@@ -1,0 +1,20 @@
+{
+  "criteria": {
+    "fait": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "pelle_et_balayette:lisseuse"
+    },
+    "frame": "task",
+    "title": {
+      "translate": "advancements.pelle_et_balayette.miroir.title"
+    },
+    "description": {
+      "translate": "advancements.pelle_et_balayette.miroir.description"
+    }
+  },
+  "parent": "pelle_et_balayette:coup_de_balai"
+}

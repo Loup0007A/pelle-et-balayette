@@ -1,6 +1,9 @@
 package com.pelleetbalayette.entite;
 
 import com.pelleetbalayette.platform.Compat;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -21,7 +24,9 @@ import java.util.List;
  * Base commune des deux engins. Ce sont des « mobs » pour profiter du déplacement et de la synchronisation du jeu,
  * mais ils n'ont ni vie, ni bousculade, ni disparition : seuls les coups d'un joueur les démontent.
  */
-public abstract class Machine extends PathfinderMob {
+public abstract class Machine extends PathfinderMob implements Teintable {
+
+    private static final EntityDataAccessor<Integer> COULEUR = SynchedEntityData.defineId(Machine.class, EntityDataSerializers.INT);
 
     /** Appelé côté client quand un engin apparaît (branche le bruit du moteur). Rempli par ClientInit. */
     public static java.util.function.Consumer<Machine> surApparition = m -> {};
@@ -30,6 +35,56 @@ public abstract class Machine extends PathfinderMob {
         super(type, level);
         setPersistenceRequired();
     }
+
+    @Override
+    public int couleur() {
+        return entityData.get(COULEUR);
+    }
+
+    @Override
+    public void couleur(int rgb) {
+        entityData.set(COULEUR, rgb);
+    }
+
+    //#if mc1201
+    //$$ @Override
+    //$$ protected void defineSynchedData() {
+    //$$     super.defineSynchedData();
+    //$$     entityData.define(COULEUR, -1);
+    //$$ }
+    //#else
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(COULEUR, -1);
+    }
+    //#endif
+
+    //#if mc26
+    //$$ @Override
+    //$$ protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
+    //$$     super.addAdditionalSaveData(out);
+    //$$     out.putInt("Couleur", couleur());
+    //$$ }
+    //$$
+    //$$ @Override
+    //$$ protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
+    //$$     super.readAdditionalSaveData(in);
+    //$$     couleur(in.getIntOr("Couleur", -1));
+    //$$ }
+    //#else
+    @Override
+    public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putInt("Couleur", couleur());
+    }
+
+    @Override
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (tag.contains("Couleur")) couleur(tag.getInt("Couleur"));
+    }
+    //#endif
 
     /** L'objet rendu quand on démonte l'engin. */
     protected abstract Item objet();
@@ -59,6 +114,7 @@ public abstract class Machine extends PathfinderMob {
         if (player == null || !player.getAbilities().instabuild) {
             ItemStack stack = new ItemStack(objet());
             if (hasCustomName()) Compat.name(stack, getCustomName());
+            if (couleur() >= 0) Compat.setColor(stack, couleur());
             Block.popResource(server, blockPosition(), stack);
         }
         playSound(SoundEvents.METAL_BREAK, 0.8f, 1.0f);

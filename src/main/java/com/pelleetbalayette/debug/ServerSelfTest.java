@@ -40,6 +40,7 @@ public final class ServerSelfTest {
             //#endif
         run(server, "op " + name);
         run(server, "gamemode creative " + name);
+        if (Boolean.getBoolean("pelleetbalayette.vitrine")) return;
         run(server, "time set 6000");
         // Le nom de la règle a changé en 26.x ; l'autre commande est simplement refusée.
         run(server, "gamerule sendCommandFeedback false");
@@ -90,7 +91,7 @@ public final class ServerSelfTest {
             //#endif
             verifie(connue, "recette « " + recette + " » dans le livre de craft");
         }
-        for (String succes : new String[]{"coup_de_balai", "grand_menage"}) {
+        for (String succes : new String[]{"coup_de_balai", "grand_menage", "miroir", "adopte", "employe_du_mois", "taxi", "permis", "sur_mesure"}) {
             //#if mc1201
             //$$ var adv = server.getAdvancements().getAdvancement(PelleEtBalayette.id(succes));
             //#else
@@ -99,12 +100,24 @@ public final class ServerSelfTest {
             verifie(adv != null && player.getAdvancements().getOrStartProgress(adv).isDone(), "succès « " + succes + " »");
         }
         var level = server.overworld();
+        for (com.pelleetbalayette.sol.TypeSol sol : com.pelleetbalayette.sol.TypeSol.values()) table(level, sol.name().toLowerCase(java.util.Locale.ROOT));
+        table(level, "eternuement");
         int piles = 0;
         if (level.getBlockEntity(new net.minecraft.core.BlockPos(-6, -60, 11)) instanceof net.minecraft.world.Container c) {
             for (int i = 0; i < c.getContainerSize(); i++) if (!c.getItem(i).isEmpty()) piles++;
         }
         verifie(piles >= 4, "le robot s'est vidé dans son coffre (" + piles + " piles)");
         PelleEtBalayette.LOGGER.info("[SELFTEST] RESULT: {}", echecs == 0 ? "OK" : "ÉCHEC (" + echecs + ")");
+    }
+
+    /** Une table de trouvailles doit toujours donner quelque chose. */
+    private static void table(net.minecraft.server.level.ServerLevel level, String nom) {
+        java.util.Set<String> vus = new java.util.TreeSet<>();
+        for (int i = 0; i < 60; i++) {
+            var stack = com.pelleetbalayette.platform.Compat.loot(level, "balayage/" + nom);
+            vus.add(stack.isEmpty() ? "RIEN" : stack.getItem().toString());
+        }
+        verifie(!vus.contains("RIEN") && vus.size() >= 4, "trouvailles « " + nom + " » : " + vus);
     }
 
     private static void frame(MinecraftServer server, int x, String item) {

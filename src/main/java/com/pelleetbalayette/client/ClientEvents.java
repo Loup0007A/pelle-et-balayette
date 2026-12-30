@@ -30,7 +30,9 @@ public final class ClientEvents {
     /** Clé du mode d'emploi de cet objet, ou null. */
     public static String notice(ItemStack stack) {
         var id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        return id != null && id.getNamespace().equals("pelle_et_balayette") && Scenes.existe(id.getPath()) ? id.getPath() : null;
+        if (id == null || !id.getNamespace().equals("pelle_et_balayette")) return null;
+        String cle = id.getPath().equals("poussiere") ? "mouton" : id.getPath();
+        return Scenes.existe(cle) ? cle : null;
     }
 
     /** Simule la touche enfoncée (tests en jeu uniquement). */

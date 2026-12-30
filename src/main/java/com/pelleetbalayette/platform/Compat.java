@@ -186,6 +186,69 @@ public final class Compat {
         //#endif
     }
 
+    // ── Couleurs ──
+
+    /** Couleur de cette teinture (0xRRGGBB), ou −1 si ce n'en est pas une. */
+    public static int dye(ItemStack stack) {
+        //#if mc26
+        //$$ net.minecraft.world.item.DyeColor dye = stack.get(DataComponents.DYE);
+        //$$ return dye == null ? -1 : dye.getTextureDiffuseColor() & 0xFFFFFF;
+        //#else
+        if (!(stack.getItem() instanceof net.minecraft.world.item.DyeItem dye)) return -1;
+        //#if mc1201
+        //$$ float[] c = dye.getDyeColor().getTextureDiffuseColors();
+        //$$ return (int) (c[0] * 255) << 16 | (int) (c[1] * 255) << 8 | (int) (c[2] * 255);
+        //#else
+        return dye.getDyeColor().getTextureDiffuseColor() & 0xFFFFFF;
+        //#endif
+        //#endif
+    }
+
+    /** Couleur gardée par l'objet, ou −1. */
+    public static int color(ItemStack stack) {
+        //#if mc1201
+        //$$ CompoundTag tag = stack.getTag();
+        //$$ return tag != null && tag.contains("Couleur") ? tag.getInt("Couleur") : -1;
+        //#else
+        var color = stack.get(DataComponents.DYED_COLOR);
+        return color == null ? -1 : color.rgb() & 0xFFFFFF;
+        //#endif
+    }
+
+    public static void setColor(ItemStack stack, int rgb) {
+        //#if mc1201
+        //$$ stack.getOrCreateTag().putInt("Couleur", rgb);
+        //#elif mc26
+        //$$ stack.set(DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(rgb));
+        //#else
+        stack.set(DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(rgb, false));
+        //#endif
+    }
+
+    /** Tire une trouvaille dans une table de butin du mod (vide si elle ne donne rien). */
+    public static ItemStack loot(net.minecraft.server.level.ServerLevel level, String table) {
+        var id = PelleEtBalayette.id(table);
+        //#if mc1201
+        //$$ var loot = level.getServer().getLootData().getLootTable(id);
+        //#else
+        var loot = level.getServer().reloadableRegistries().getLootTable(
+            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, id));
+        //#endif
+        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+            .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.EMPTY);
+        List<ItemStack> found = loot.getRandomItems(params);
+        return found.isEmpty() ? ItemStack.EMPTY : found.get(0);
+    }
+
+    /** Nom donné à l'enclume, ou null. */
+    public static Component customName(ItemStack stack) {
+        //#if mc1201
+        //$$ return stack.hasCustomHoverName() ? stack.getHoverName() : null;
+        //#else
+        return stack.get(DataComponents.CUSTOM_NAME);
+        //#endif
+    }
+
     public static void name(ItemStack stack, Component name) {
         //#if mc1201
         //$$ stack.setHoverName(name);

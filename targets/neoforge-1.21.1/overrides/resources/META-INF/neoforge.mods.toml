@@ -12,10 +12,12 @@ displayURL="https://github.com/Loup0007A/pelle-et-balayette"
 enumExtensions="META-INF/enumextensions.json"
 logoFile="pelle_et_balayette_logo.png"
 description='''
-Real cleaning tools in 3D: hand brush, dustpan, floor polisher, trash can, robot vacuum and ride-on sweeper.
+Real cleaning tools in 3D: hand brush, dustpan, floor polisher, trash can, robot vacuum (cats love it),
+ride-on sweeper, and a dust bunny that adopts you.
 Hold the Forward key over an item for its animated manual.
 
-De vrais outils de ménage en 3D : balayette, pelle, lisseuse, poubelle, aspirateur robot et balayeuse.
+De vrais outils de ménage en 3D : balayette, pelle, lisseuse, poubelle, aspirateur robot (les chats adorent),
+balayeuse, et un mouton de poussière qui vous adopte.
 Maintenez la touche Avancer sur un objet pour voir son mode d'emploi animé.
 '''
 

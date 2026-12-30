@@ -2,7 +2,10 @@ package com.pelleetbalayette.item;
 
 import com.pelleetbalayette.PelleEtBalayette;
 import com.pelleetbalayette.entite.BalayeuseEntity;
+import com.pelleetbalayette.entite.MoutonEntity;
 import com.pelleetbalayette.entite.RobotEntity;
+import com.pelleetbalayette.entite.Teintable;
+import com.pelleetbalayette.platform.Compat;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -19,7 +22,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-/** Pose le robot ou la balayeuse sur le sol visé. */
+/** Pose le robot, la balayeuse ou la mascotte sur le sol visé, avec sa couleur et son nom. */
 public class MachineItem extends Item {
 
     private final String nom;
@@ -39,9 +42,11 @@ public class MachineItem extends Item {
         if (!player.mayUseItemAt(context.getClickedPos().above(), Direction.UP, context.getItemInHand())) return InteractionResult.FAIL;
 
         Vec3 at = context.getClickLocation();
-        Mob machine = nom.equals("robot")
-            ? new RobotEntity(PelleEtBalayette.ROBOT_TYPE.get(), level)
-            : new BalayeuseEntity(PelleEtBalayette.BALAYEUSE_TYPE.get(), level);
+        Mob machine = switch (nom) {
+            case "robot" -> new RobotEntity(PelleEtBalayette.ROBOT_TYPE.get(), level);
+            case "mouton" -> new MoutonEntity(PelleEtBalayette.MOUTON_TYPE.get(), level);
+            default -> new BalayeuseEntity(PelleEtBalayette.BALAYEUSE_TYPE.get(), level);
+        };
         // Le robot se pose au centre de la case : sa base est un bloc précis.
         double x = nom.equals("robot") ? context.getClickedPos().getX() + 0.5 : at.x;
         double z = nom.equals("robot") ? context.getClickedPos().getZ() + 0.5 : at.z;
@@ -56,8 +61,11 @@ public class MachineItem extends Item {
             machine.setYBodyRot(yaw);
             machine.setYHeadRot(yaw);
             if (machine instanceof RobotEntity robot) robot.definirBase(machine.blockPosition());
+            if (machine instanceof MoutonEntity mouton) mouton.adopter(player);
+            if (Compat.color(context.getItemInHand()) >= 0) ((Teintable) machine).couleur(Compat.color(context.getItemInHand()));
+            if (Compat.customName(context.getItemInHand()) != null) machine.setCustomName(Compat.customName(context.getItemInHand()));
             level.addFreshEntity(machine);
-            level.playSound(null, x, at.y, z, SoundEvents.METAL_PLACE, SoundSource.BLOCKS, 0.8f, 1.1f);
+            level.playSound(null, x, at.y, z, nom.equals("mouton") ? PelleEtBalayette.SON_COUINE.get() : SoundEvents.METAL_PLACE, SoundSource.BLOCKS, 0.8f, 1.1f);
             if (!player.getAbilities().instabuild) context.getItemInHand().shrink(1);
         }
         return InteractionResult.SUCCESS;

@@ -120,7 +120,7 @@ public class EcranManuel extends Screen {
         Rendu r = plateau.r;
         int[] ciel = scene.ciel(temps);
         r.effacer(ciel[0], ciel[1]);
-        r.camera(scene.cx, -0.1f, scene.cz, lacet, tangage, scene.blocs);
+        r.camera(scene.cx, -0.35f, scene.cz, lacet, tangage, scene.blocs);
         scene.dessiner(plateau, temps);
         Dessin.copier(r.pixels, image);
         texture.upload();

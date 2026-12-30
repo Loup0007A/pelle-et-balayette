@@ -1,6 +1,12 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "pelle_et_balayette:item/robot"
+  "model": "pelle_et_balayette:item/robot",
+  "tints": [
+   {
+    "type": "minecraft:dye",
+    "default": -13260875
+   }
+  ]
  }
 }
