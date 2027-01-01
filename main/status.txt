@@ -1,0 +1,6 @@
+build: success  test: success  dc084110f4892caa0290b6ed8ac5ef7b360388a6
+forge-1.20.1: client RESULT: OK, serveur RESULT: OK
+forge-1.21.1: client RESULT: OK, serveur RESULT: OK
+forge-1.21: client RESULT: OK, serveur RESULT: OK
+neoforge-1.21.1: client RESULT: OK, serveur RESULT: OK
+neoforge-26.3: client RESULT: OK, serveur RESULT: OK

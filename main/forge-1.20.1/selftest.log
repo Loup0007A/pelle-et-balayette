@@ -1,0 +1,398 @@
+2027-01-01 19:35:12,003 main WARN Advanced terminal features are not available in this environment
+[19:35:12] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.23, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[19:35:12] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[19:35:12] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /home/runner/work/pelle-et-balayette/pelle-et-balayette/ci-work/forge-1.20.1/srv/config/fml.toml is not correct. Correcting
+[19:35:12] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[19:35:12] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[19:35:12] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[19:35:12] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[19:35:12] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[19:35:12] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/work/pelle-et-balayette/pelle-et-balayette/ci-work/forge-1.20.1/srv/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[19:35:12] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/work/pelle-et-balayette/pelle-et-balayette/ci-work/forge-1.20.1/srv/libraries/net/minecraftforge/fmlcore/1.20.1-47.4.23/fmlcore-1.20.1-47.4.23.jar is missing mods.toml file
+[19:35:12] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/work/pelle-et-balayette/pelle-et-balayette/ci-work/forge-1.20.1/srv/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.4.23/javafmllanguage-1.20.1-47.4.23.jar is missing mods.toml file
+[19:35:12] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/work/pelle-et-balayette/pelle-et-balayette/ci-work/forge-1.20.1/srv/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.4.23/lowcodelanguage-1.20.1-47.4.23.jar is missing mods.toml file
+[19:35:12] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/work/pelle-et-balayette/pelle-et-balayette/ci-work/forge-1.20.1/srv/libraries/net/minecraftforge/mclanguage/1.20.1-47.4.23/mclanguage-1.20.1-47.4.23.jar is missing mods.toml file
+[19:35:12] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[19:35:13] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[19:35:17] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.23, for MC 1.20.1 with MCP 20230612.114412
+[19:35:17] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.4.23 Initialized
+[19:35:17] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[19:35:18] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.23 Target: 47.4.32
+[19:35:18] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [pelle_et_balayette] Starting version check at https://raw.githubusercontent.com/Loup0007A/pelle-et-balayette/main/updates.json
+[19:35:18] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[19:35:18] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [pelle_et_balayette] Found status: UP_TO_DATE Current: 1.3.0 Target: null
+[19:35:18] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/pelle-et-balayette/pelle-et-balayette/ci-work/forge-1.20.1/srv/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23103!/assets/.mcassetsroot' uses unexpected schema
+[19:35:18] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/pelle-et-balayette/pelle-et-balayette/ci-work/forge-1.20.1/srv/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23103!/data/.mcassetsroot' uses unexpected schema
+[19:35:18] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[19:35:19] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[19:35:19] [main/INFO] [minecraft/AdvancementList]: Loaded 1287 advancements
+[19:35:19] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[19:35:19] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[19:35:19] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: CREATIVE
+[19:35:19] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[19:35:19] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[19:35:19] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[19:35:19] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[19:35:19] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[19:35:19] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[19:35:19] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[19:35:19] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./world/serverconfig/pelle_et_balayette-server.toml is not correct. Correcting
+[19:35:19] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key dustMultiplier was corrected from null to its default, 1.0. 
+[19:35:19] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key findChance was corrected from null to its default, 0.02. 
+[19:35:19] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key dustBunnyChance was corrected from null to its default, 0.04. 
+[19:35:19] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key polishDays was corrected from null to its default, 3. 
+[19:35:19] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key robotRange was corrected from null to its default, 12. 
+[19:35:19] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key catsRideRobots was corrected from null to its default, true. 
+[19:35:19] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./world/serverconfig/forge-server.toml is not correct. Correcting
+[19:35:19] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[19:35:19] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[19:35:19] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[19:35:19] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[19:35:19] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[19:35:19] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[19:35:19] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[19:35:19] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[19:35:19] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. 
+[19:35:19] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[19:35:20] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[19:35:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:35:20] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:35:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 32%
+[19:35:21] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 1356 ms
+[19:35:21] [Server thread/INFO] [minecraft/DedicatedServer]: Done (1.899s)! For help, type "help"
+[19:35:21] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[19:35:21] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] READY
+[19:36:06] [Server thread/INFO] [minecraft/PlayerList]: Tester[/127.0.0.1:57272] logged in with entity id 1 at (1.5, -60.0, 6.5)
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Tester joined the game
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Made Tester a server operator
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 6000
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule sendCommandFeedback is now set to: false
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Incorrect argument for command
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: gamerule send_command_feedback false<--[HERE]
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Set the weather to clear
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Tester to 0.500000, -60.000000, 0.500000
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: No blocks were filled
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 575 block(s)
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 800 block(s)
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 36 block(s)
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at -3, -60, 1
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at 3, -60, 1
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Item Frame
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Item Frame
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Item Frame
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Item Frame
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Cobblestone
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Apple
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Iron Ingot
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Bread
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Coal
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Gold Ingot
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Stick
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Diamond
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Gave 1 [Hand Brush] to Tester
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Gave 1 [Dustpan] to Tester
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Gave 1 [Floor Polisher] to Tester
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Gave 1 [Trash Can] to Tester
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Gave 1 [Robot Vacuum] to Tester
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Gave 1 [Ride-On Sweeper] to Tester
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Gave 1 [Dust Ball] to Tester
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Gave 1 [Wheat] to Tester
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Acquire Hardware]
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Gave 1 [Iron Ingot] to Tester
+[19:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Gave 1 [Honeycomb] to Tester
+[19:36:06] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] scène prête pour Tester
+[19:36:22] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Clean Sweep]
+[19:36:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, -2.500000]
+[19:36:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Apple]
+[19:36:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Bread]
+[19:36:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Coal]
+[19:36:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Stick]
+[19:36:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[19:36:40] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has reached the goal [Spring Cleaning]
+[19:36:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -5.500000, -60.000000, -3.500000]
+[19:36:44] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [You Could Eat Off It]
+[19:36:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 49 block(s)]
+[19:36:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 8.500000, -60.000000, -5.500000]
+[19:36:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 18.500000, -60.000000, 4.500000]
+[19:36:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Ride-On Sweeper]
+[19:36:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Apple]
+[19:36:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Bread]
+[19:36:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Coal]
+[19:36:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Stick]
+[19:36:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Apple]
+[19:36:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Bread]
+[19:36:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Coal]
+[19:36:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Stick]
+[19:37:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Pink Dye]]
+[19:37:01] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Custom Paint Job]
+[19:37:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Air]]
+[19:37:02] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has reached the goal [Licence to Sweep]
+[19:37:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at -6, -60, 11]
+[19:37:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Robot Vacuum]
+[19:37:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Apple]
+[19:37:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Bread]
+[19:37:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Coal]
+[19:37:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Stick]
+[19:37:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Diamond]
+[19:37:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -5.500000, -60.000000, 1.500000]
+[19:37:11] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: Tester moved too quickly! -42.701119384379744,0.0,-8.481372388204253
+[19:37:11] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 10 (-5.5, -60.0, 10.5) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:12] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 20 (-5.439685455954855, -60.0, 9.827320936541927) etat=1 cible=(-6.4, -60.0, 6.9) d=3.0808136 chemin=BlockPos{x=-7, y=-60, z=6} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:12] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 30 (-5.544494337054018, -60.0, 8.991009199655368) etat=1 cible=(-6.4, -60.0, 6.9) d=2.2592497 chemin=BlockPos{x=-7, y=-60, z=6} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:13] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 40 (-6.003694655242075, -60.0, 8.26297777878208) etat=1 cible=(-6.4, -60.0, 6.9) d=1.4194247 chemin=BlockPos{x=-7, y=-60, z=6} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:13] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 50 (-6.192556882968152, -60.0, 7.6851373783972186) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:14] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 60 (-5.819865257685039, -60.0, 7.01440832453309) etat=1 cible=(-5.3, -60.0, 6.0) d=1.1398615 chemin=null ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:14] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 70 (-5.658202743025492, -60.0, 6.696420330153525) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=2 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:15] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 80 (-5.00501922254313, -60.0, 6.778300054625542) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=3 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:15] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 90 (-4.311967211730394, -60.0, 6.410312448337398) etat=1 cible=(-3.1, -60.0, 6.0) d=1.2795393 chemin=null ignores={} piles=3 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:16] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 100 (-3.657752499095853, -60.0, 6.394759506346031) etat=1 cible=null d=-1.0 chemin=BlockPos{x=0, y=-60, z=2} ignores={} piles=4 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:16] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 110 (-4.307288502801616, -60.0, 6.5088676638977585) etat=1 cible=(-7.5, -60.0, 6.0) d=3.23301 chemin=BlockPos{x=-8, y=-60, z=6} ignores={} piles=4 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:17] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 120 (-5.170198284774047, -60.0, 6.506236911872055) etat=1 cible=(-7.5, -60.0, 6.0) d=2.384167 chemin=BlockPos{x=-8, y=-60, z=6} ignores={} piles=4 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:17] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 130 (-6.033623179017528, -60.0, 6.504455507319913) etat=1 cible=(-7.5, -60.0, 6.0) d=1.5507212 chemin=BlockPos{x=-8, y=-60, z=6} ignores={} piles=4 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:18] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 140 (-6.758485467063227, -60.0, 6.2970591982394994) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:18] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 150 (-6.782607512806581, -60.0, 6.2919580159183734) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:19] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 160 (-6.782607512806581, -60.0, 6.2919580159183734) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:19] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 170 (-6.773641522017239, -60.0, 6.354019103532111) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=12} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:20] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 180 (-7.0861304548663, -60.0, 6.903647347882147) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=12} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:20] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 190 (-7.4847614671090295, -60.0, 7.4780957494851235) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=12} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:21] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 200 (-7.970247944707691, -60.0, 7.9797886368172595) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=12} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:21] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 210 (-8.469244836893841, -60.0, 8.469823699428444) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=12} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:22] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 220 (-8.545938400449332, -60.0, 9.121497905255893) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=12} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:22] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 230 (-8.481468537458955, -60.0, 9.808537556302413) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=12} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:23] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 240 (-8.496498357971994, -60.0, 10.50680775845925) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=12} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:23] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 250 (-8.949245518838213, -60.0, 11.00721401534079) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=12} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:24] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 260 (-9.47037594102297, -60.0, 11.473547066563153) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=12} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:24] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 270 (-9.527519761160788, -60.0, 11.524611632452396) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=12} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:25] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 280 (-9.345907524882852, -60.0, 11.561720622307254) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=11} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:25] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 290 (-8.659148127076705, -60.0, 11.53001741770468) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=11} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:26] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 300 (-7.964126208527458, -60.0, 11.501676236952488) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=11} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:26] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 310 (-7.308342033962288, -60.0, 11.60140927175061) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=11} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:27] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 320 (-6.83909490432619, -60.0, 12.113871666067038) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=11} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:27] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 330 (-6.330214473833176, -60.0, 12.53416887946096) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=11} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:28] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 340 (-5.636734510712791, -60.0, 12.517805570154199) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=11} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:28] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 350 (-4.939688911261786, -60.0, 12.50262450930619) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=11} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:29] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 360 (-4.301237509087656, -60.0, 12.355888841001393) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=11} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:29] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 370 (-3.822482992245958, -60.0, 11.84931418524338) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=11} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:30] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 380 (-3.442640240952478, -60.0, 11.43785321827411) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=11} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:30] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 390 (-3.438424363139733, -60.0, 11.433285886268559) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=11} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:31] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 400 (-3.438424363139733, -60.0, 11.433285886268559) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=11} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:31] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 410 (-3.438424363139733, -60.0, 11.433285886268559) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=11} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:32] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 420 (-3.4904181172808726, -60.0, 11.574689465534616) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=16} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:32] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 430 (-3.9924111766777557, -60.0, 12.041021104969165) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=16} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:33] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 440 (-4.513867383118776, -60.0, 12.459705365780616) etat=2 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=10} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:33] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 450 (-4.534592310249621, -60.0, 11.702608214084533) etat=2 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=10} ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:34] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 460 (-4.702499985694885, -60.0, 11.040292972514543) etat=2 cible=null d=-1.0 chemin=null ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:34] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 470 (-4.740636627378726, -60.0, 10.666359278961956) etat=2 cible=null d=-1.0 chemin=null ignores={} piles=5 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:34] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has reached the goal [Employee of the Month]
+[19:37:35] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 480 (-5.204828756353973, -60.0, 10.55880879684314) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:35] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 490 (-5.204828756353973, -60.0, 10.55880879684314) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:36] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 500 (-5.204828756353973, -60.0, 10.55880879684314) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:36] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 510 (-5.204828756353973, -60.0, 10.55880879684314) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:37] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 520 (-5.204828756353973, -60.0, 10.55880879684314) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=10} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:37] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 530 (-5.204828756353973, -60.0, 10.55880879684314) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=10} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:38] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 540 (-5.204828756353973, -60.0, 10.55880879684314) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=10} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:38] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 550 (-5.204828756353973, -60.0, 10.55880879684314) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=10} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 560 (-5.236548115670333, -60.0, 10.557369390718488) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-9, y=-60, z=13} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 570 (-5.8851613810409305, -60.0, 10.55851698693338) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-9, y=-60, z=13} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:40] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 580 (-6.4878557375990065, -60.0, 10.81396482307929) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-9, y=-60, z=13} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:40] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 590 (-7.0662577931025226, -60.0, 11.203281737704586) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-9, y=-60, z=13} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:41] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 600 (-7.62709709951485, -60.0, 11.617937242958922) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-9, y=-60, z=13} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:41] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 610 (-8.119979845058223, -60.0, 12.113776616748336) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-9, y=-60, z=13} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:42] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 620 (-8.553798030036369, -60.0, 12.554680486321098) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-9, y=-60, z=13} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:42] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 630 (-8.566142406308272, -60.0, 12.567224903974493) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-9, y=-60, z=13} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:43] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 640 (-8.566142406308272, -60.0, 12.567224903974493) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-9, y=-60, z=13} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:43] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 650 (-8.566142406308272, -60.0, 12.567224903974493) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-9, y=-60, z=13} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:44] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 660 (-8.551912049489276, -60.0, 12.904049449865356) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-9, y=-60, z=15} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:44] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 670 (-8.492939266181414, -60.0, 13.591946176607618) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-9, y=-60, z=15} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:45] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 680 (-8.493564998762166, -60.0, 14.309430014309243) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-9, y=-60, z=15} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:45] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 690 (-8.499454727145272, -60.0, 14.646250081132521) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-9, y=-60, z=15} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:46] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 700 (-8.357029428815997, -60.0, 14.639774836223085) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=14} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:46] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 710 (-7.645319373945409, -60.0, 14.527587532671774) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=14} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:47] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 720 (-6.949501854570342, -60.0, 14.493007696029508) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=14} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:47] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 730 (-6.453375529791345, -60.0, 14.497424273762444) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=14} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:48] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 740 (-6.59045810867978, -60.0, 14.555541811056536) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-14, y=-60, z=16} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:48] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 750 (-7.221685157702032, -60.0, 14.751967398747563) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-14, y=-60, z=16} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:49] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 760 (-7.82537217522273, -60.0, 15.104705737174541) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-14, y=-60, z=16} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:49] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 770 (-8.42879185148915, -60.0, 15.458289088411151) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-14, y=-60, z=16} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:50] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 780 (-8.866801260767646, -60.0, 15.457862820880223) etat=2 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=10} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:50] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 790 (-8.16331931918771, -60.0, 15.272779663800694) etat=2 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=10} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:51] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 800 (-7.601671559918113, -60.0, 14.62054339656458) etat=2 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=10} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:51] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 810 (-7.005803587108671, -60.0, 13.99675063875699) etat=2 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=10} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:52] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 820 (-6.4610891424471735, -60.0, 13.361896190227682) etat=2 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=10} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:52] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 830 (-6.461332263605404, -60.0, 12.508269351074302) etat=2 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=10} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:53] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 840 (-6.47194381798707, -60.0, 11.645242276155662) etat=2 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=10} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:53] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 850 (-6.297500014305115, -60.0, 10.995671434911166) etat=2 cible=null d=-1.0 chemin=null ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:54] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 860 (-6.200343599188696, -60.0, 10.648020779815802) etat=2 cible=null d=-1.0 chemin=null ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:54] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 870 (-5.795584686718631, -60.0, 10.559997215844495) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:55] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 880 (-5.795584686718631, -60.0, 10.559997215844495) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:55] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 890 (-5.795584686718631, -60.0, 10.559997215844495) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:56] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 900 (-5.795584686718631, -60.0, 10.559997215844495) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:56] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 910 (-6.0480151029386775, -60.0, 10.610424238887445) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:57] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 920 (-6.6325789165957625, -60.0, 10.892621772121062) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:57] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 930 (-7.205281250892769, -60.0, 11.292866385198305) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:58] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 940 (-7.746664779651995, -60.0, 11.731502919982816) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:58] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 950 (-8.236497145054004, -60.0, 12.23060788549424) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:59] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 960 (-8.531496935287496, -60.0, 12.807377107321622) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:37:59] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 970 (-8.506327920889067, -60.0, 13.50363519130856) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:00] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 980 (-8.50180830824507, -60.0, 14.21007132469553) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:00] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 990 (-8.763962285827716, -60.0, 14.86433703753633) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:01] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1000 (-9.314502576724685, -60.0, 15.342112253633003) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:01] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1010 (-9.532709927123319, -60.0, 15.527881817027104) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:02] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1020 (-9.532709927123319, -60.0, 15.527881817027104) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:02] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1030 (-9.532709927123319, -60.0, 15.527881817027104) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-10, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Cat]
+[19:38:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -9.532710, -60.000000, 11.527882]
+[19:38:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Modified entity data of Cat]
+[19:38:03] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1040 (-9.42400732281949, -60.0, 15.528427396379433) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-8, y=-60, z=18} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:03] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1050 (-8.949859414645525, -60.0, 16.01918313624409) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-8, y=-60, z=18} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:04] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1060 (-8.471312194894606, -60.0, 16.529135048362118) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-8, y=-60, z=18} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:04] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1070 (-7.977337870415064, -60.0, 17.024201157155357) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-8, y=-60, z=18} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:05] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1080 (-7.481999944897737, -60.0, 17.517939347791962) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-8, y=-60, z=18} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:05] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1090 (-7.427724446076754, -60.0, 17.572042938699898) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-8, y=-60, z=18} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:06] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1100 (-7.372329612370761, -60.0, 17.51323396892456) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-1, y=-60, z=14} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:06] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has completed the challenge [Taxi!]
+[19:38:06] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1110 (-6.931691326000223, -60.0, 17.002807632967894) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-1, y=-60, z=14} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:07] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1120 (-6.474422387282374, -60.0, 16.473805549870477) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-1, y=-60, z=14} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:07] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1130 (-5.981366587572209, -60.0, 15.977973953988442) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-1, y=-60, z=14} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:08] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1140 (-5.485084142827777, -60.0, 15.485185563197904) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-1, y=-60, z=14} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:08] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1150 (-4.811854147481404, -60.0, 15.460626727234896) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-1, y=-60, z=14} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:09] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1160 (-4.122546553006451, -60.0, 15.515631974129928) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-1, y=-60, z=14} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:09] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1170 (-3.423988757621932, -60.0, 15.503024622148468) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-1, y=-60, z=14} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:10] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1180 (-2.7247437387460978, -60.0, 15.501627346298514) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-1, y=-60, z=14} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:10] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1190 (-2.151121943542909, -60.0, 15.206712272926874) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-1, y=-60, z=14} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:11] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1200 (-1.6771515861174875, -60.0, 14.692964054817091) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-1, y=-60, z=14} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:11] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1210 (-1.4361380094245881, -60.0, 14.43042844172575) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-1, y=-60, z=14} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:12] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1220 (-1.4361380094245881, -60.0, 14.43042844172575) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-1, y=-60, z=14} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:12] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1230 (-1.4361380094245881, -60.0, 14.43042844172575) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-1, y=-60, z=14} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:13] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1240 (-1.5800470370663118, -60.0, 14.663468911235267) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-5, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed Cat]
+[19:38:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, -4.500000]
+[19:38:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Dust Bunny]]
+[19:38:13] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1250 (-2.093400463800282, -60.0, 15.132163112327534) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-5, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:14] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1260 (-2.609190115809322, -60.0, 15.60434293926783) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-5, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:14] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has reached the goal [Finders Keepers]
+[19:38:14] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1270 (-3.102900956998662, -60.0, 16.099658868281306) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-5, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:15] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1280 (-3.5384908856383075, -60.0, 16.538813185788904) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-5, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Light Blue Dye]]
+[19:38:15] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1290 (-3.550885828612073, -60.0, 16.551307643167615) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-5, y=-60, z=16} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:16] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1300 (-3.573425966328959, -60.0, 16.528944015695057) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=9} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed Dust Ball]
+[19:38:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Dust Ball]]
+[19:38:16] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1310 (-3.5328696969401445, -60.0, 15.90789847786581) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=9} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:17] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1320 (-3.521229810766814, -60.0, 15.209537601275443) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=9} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:17] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1330 (-3.5167884925428563, -60.0, 14.510246215001729) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=9} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:18] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1340 (-3.5128494574125453, -60.0, 13.810929481999858) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=9} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:18] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1350 (-3.5094400419215064, -60.0, 13.111587364773857) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=9} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:19] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1360 (-3.5073334816413118, -60.0, 12.412221467331172) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=9} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:19] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1370 (-3.294312864457356, -60.0, 11.772629187839328) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=9} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:20] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1380 (-2.9245693893166522, -60.0, 11.179191242943253) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=9} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed Slimeball]
+[19:38:20] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1390 (-2.5538648521278655, -60.0, 10.586135865078218) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=9} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:21] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Air]]
+[19:38:21] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1400 (-2.476165296176695, -60.0, 10.461851017073252) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=9} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:21] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1410 (-2.7725732164807484, -60.0, 10.183415603016591) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-5, y=-60, z=4} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:22] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1420 (-3.2734301048003824, -60.0, 9.697036110982694) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-5, y=-60, z=4} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:22] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1430 (-3.7739740711162586, -60.0, 9.208580556625856) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-5, y=-60, z=4} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Dust Bunny]
+[19:38:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Dust Bunny]
+[19:38:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Dust Bunny]
+[19:38:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Dust Bunny]
+[19:38:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Dust Ball]
+[19:38:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Dust Ball]
+[19:38:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Dust Ball]
+[19:38:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Dust Ball]
+[19:38:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Dust Ball]
+[19:38:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Dust Ball]
+[19:38:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Dust Ball]
+[19:38:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Dust Ball]
+[19:38:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Dust Ball]
+[19:38:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Dust Ball]
+[19:38:23] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1440 (-4.066442214029194, -60.0, 8.58008437184288) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-5, y=-60, z=4} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:23] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1450 (-4.30471489786049, -60.0, 8.360000014305115) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-5, y=-60, z=4} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:24] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1460 (-4.4183168713435235, -60.0, 8.024637725863304) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-5, y=-60, z=4} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:24] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1470 (-4.437826608714638, -60.0, 7.328840983006351) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-5, y=-60, z=4} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:25] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1480 (-4.493348781268768, -60.0, 7.766446593836832) etat=2 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=10} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:25] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1490 (-4.528046747392586, -60.0, 8.61625611772729) etat=2 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=10} ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:26] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1500 (-5.120900180940349, -60.0, 9.211624989875713) etat=2 cible=null d=-1.0 chemin=null ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:26] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1510 (-5.376659800585108, -60.0, 10.026318779992662) etat=2 cible=null d=-1.0 chemin=null ignores={} piles=1 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:27] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1520 (-5.420492362433724, -60.0, 10.205417649867659) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:27] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1530 (-5.420492362433724, -60.0, 10.205417649867659) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:28] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1540 (-5.420492362433724, -60.0, 10.205417649867659) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:28] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1550 (-5.420492362433724, -60.0, 10.205417649867659) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:29] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1560 (-5.5234818760745945, -60.0, 10.597681599062422) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-6, y=-60, z=10} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:29] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1570 (-5.4445509696838865, -60.0, 10.615860918861358) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=12} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:30] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1580 (-4.778149207425367, -60.0, 10.559403851892947) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=12} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:30] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1590 (-4.193221160397358, -60.0, 10.729523146607763) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=12} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:31] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1600 (-3.725344970731915, -60.0, 11.247806112498314) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=12} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:31] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1610 (-3.2478787856466464, -60.0, 11.758453754894553) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=12} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:32] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1620 (-2.7513326839404226, -60.0, 12.250966284403308) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=12} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:32] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1630 (-2.4484888536594323, -60.0, 12.55103403596676) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=12} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:33] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1640 (-2.4484888536594323, -60.0, 12.55103403596676) etat=1 cible=null d=-1.0 chemin=BlockPos{x=-3, y=-60, z=12} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:33] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1650 (-2.4270024683079474, -60.0, 12.026998509962526) etat=1 cible=null d=-1.0 chemin=BlockPos{x=1, y=-60, z=6} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:34] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1660 (-2.4444396835531714, -60.0, 11.329104956833207) etat=1 cible=null d=-1.0 chemin=BlockPos{x=1, y=-60, z=6} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:34] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1670 (-2.7070183092237787, -60.0, 10.706347191687115) etat=1 cible=null d=-1.0 chemin=BlockPos{x=1, y=-60, z=6} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:35] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1680 (-3.0990423535441156, -60.0, 10.12799303821135) etat=1 cible=null d=-1.0 chemin=BlockPos{x=1, y=-60, z=6} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:35] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1690 (-3.553195568711887, -60.0, 9.596394009382392) etat=1 cible=null d=-1.0 chemin=BlockPos{x=1, y=-60, z=6} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:36] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1700 (-3.966071557378947, -60.0, 9.041293253142276) etat=1 cible=null d=-1.0 chemin=BlockPos{x=1, y=-60, z=6} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:36] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1710 (-4.198205654513028, -60.0, 8.382579338995937) etat=1 cible=null d=-1.0 chemin=BlockPos{x=1, y=-60, z=6} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:37] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1720 (-4.376388986989399, -60.0, 8.328637314883407) etat=1 cible=null d=-1.0 chemin=BlockPos{x=1, y=-60, z=6} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:37] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1730 (-4.426399622188549, -60.0, 7.67777970566245) etat=1 cible=null d=-1.0 chemin=BlockPos{x=1, y=-60, z=6} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:38] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1740 (-4.360000014305115, -60.0, 7.039146112883842) etat=1 cible=null d=-1.0 chemin=BlockPos{x=1, y=-60, z=6} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:38] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1750 (-4.360000014305115, -60.0, 6.730845958326799) etat=1 cible=null d=-1.0 chemin=BlockPos{x=1, y=-60, z=6} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1760 (-4.15898775721865, -60.0, 6.588453393854807) etat=1 cible=null d=-1.0 chemin=BlockPos{x=1, y=-60, z=6} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:39] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Tester lost connection: Disconnected
+[19:38:39] [Server thread/INFO] [minecraft/MinecraftServer]: Tester left the game
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : recette « balayette » dans le livre de craft
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : recette « pelle » dans le livre de craft
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : recette « lisseuse » dans le livre de craft
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : recette « poubelle » dans le livre de craft
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : recette « robot » dans le livre de craft
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : recette « balayeuse » dans le livre de craft
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : recette « gravier » dans le livre de craft
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : succès « coup_de_balai »
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : succès « grand_menage »
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : succès « miroir »
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : succès « adopte »
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : succès « employe_du_mois »
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : succès « taxi »
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : succès « permis »
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : succès « sur_mesure »
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : trouvailles « pierre » : [coal, emerald, flint, gold_nugget, iron_nugget, paper, raw_copper, redstone, stick, string]
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : trouvailles « bois » : [book, candle, emerald, gold_nugget, iron_nugget, oak_button, paper, stick, string]
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : trouvailles « terre » : [beetroot_seeds, bone, bone_meal, clay_ball, flint, gold_nugget, iron_nugget, paper, stick, string]
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : trouvailles « herbe » : [feather, gold_nugget, iron_nugget, melon_seeds, paper, pumpkin_seeds, stick, string, sweet_berries, wheat_seeds]
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : trouvailles « sable » : [bone, cactus, emerald, gold_nugget, iron_nugget, nautilus_shell, paper, prismarine_crystals, stick, string]
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : trouvailles « tissu » : [cookie, emerald, gold_nugget, iron_nugget, lead, name_tag, paper, stick, string]
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : trouvailles « metal » : [gold_nugget, iron_ingot, iron_nugget, paper, redstone, stick, string]
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : trouvailles « verre » : [amethyst_shard, glass_bottle, glowstone_dust, gold_nugget, iron_nugget, paper, quartz, stick, string]
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : trouvailles « neige » : [carrot, gold_nugget, iron_nugget, paper, snowball, stick, string]
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : trouvailles « eternuement » : [amethyst_shard, cookie, diamond, emerald, experience_bottle, feather, glowstone_dust, gold_ingot, gold_nugget, slime_ball, string]
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : le robot s'est vidé dans son coffre (6 piles)
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : réglages chargés
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : un sol ravivé repart pour sa durée entière (Block{pelle_et_balayette:sol_lisse}[usure=0])
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : un mur protège les objets
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : sans mur, l'objet est à portée
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 0 (-7.5, -60.0, -5.5) etat=1 cible=null d=-1.0 chemin=null ignores={} piles=0 progres=0 base=BlockPos{x=-8, y=-60, z=-6}
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : la pelle vide le robot ([5 apple])
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : une flèche ne démonte pas le robot
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : un coup démonte le robot
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : un entonnoir voit le bac de la balayeuse
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : détruite par commande, elle rend son contenu (7 pommes)
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : et garde son nom
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : un mouton adopté se roule en boule au lieu de mourir
+[19:38:39] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at -8, -60, -6
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : les tuyaux des autres mods voient la poubelle
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : et peuvent la remplir (reste 0)
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : une pelle aussi
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : le comparateur mesure son remplissage (7)
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : cassée, elle rend son contenu
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : et garde son nom
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : 1 balayette se répare et s'enchante (true, true)
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] ok : 1 lisseuse se répare et s'enchante (true, true)
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] RESULT: OK
+[19:38:39] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1770 (-3.4730202953332747, -60.0, 6.496479431200354) etat=1 cible=null d=-1.0 chemin=BlockPos{x=1, y=-60, z=6} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:40] [Server thread/INFO] [PelleEtBalayette/]: [SELFTEST] robot 1780 (-2.7743799867844863, -60.0, 6.495052544131838) etat=1 cible=null d=-1.0 chemin=BlockPos{x=1, y=-60, z=6} ignores={} piles=0 progres=0 base=BlockPos{x=-6, y=-60, z=10}
+[19:38:40] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[19:38:40] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[19:38:40] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[19:38:40] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
