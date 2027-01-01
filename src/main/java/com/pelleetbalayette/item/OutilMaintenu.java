@@ -35,7 +35,15 @@ public abstract class OutilMaintenu extends Item {
     protected abstract void geste(ServerLevel level, Player player, InteractionHand hand, ItemStack stack);
 
     /** Lignes de l'infobulle. */
-    protected abstract String[] infobulle();
+    protected abstract List<Component> infobulle();
+
+    //#if !mc26
+    /** Enchantable comme un outil en fer : Solidité, Raccommodage. (En 26.x : Compat.outil.) */
+    @Override
+    public int getEnchantmentValue() {
+        return Compat.ENCHANTABILITE;
+    }
+    //#endif
 
     private boolean commencer(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
@@ -106,7 +114,7 @@ public abstract class OutilMaintenu extends Item {
     //#endif
 
     private void lignes(Consumer<Component> out) {
-        for (String ligne : infobulle()) out.accept(Component.translatable(ligne).withStyle(ChatFormatting.GRAY));
+        for (Component ligne : infobulle()) out.accept(ligne.copy().withStyle(ChatFormatting.GRAY));
     }
 
     //#if mc26

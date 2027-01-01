@@ -9,6 +9,7 @@ version="${version}"
 displayName="Pelle & Balayette"
 authors="Loup0007A"
 displayURL="https://github.com/Loup0007A/pelle-et-balayette"
+updateJSONURL="https://raw.githubusercontent.com/Loup0007A/pelle-et-balayette/main/updates.json"
 enumExtensions="META-INF/enumextensions.json"
 logoFile="pelle_et_balayette_logo.png"
 description='''

@@ -28,8 +28,10 @@ public abstract class Machine extends PathfinderMob implements Teintable {
 
     private static final EntityDataAccessor<Integer> COULEUR = SynchedEntityData.defineId(Machine.class, EntityDataSerializers.INT);
 
-    /** Appelé côté client quand un engin apparaît (branche le bruit du moteur). Rempli par ClientInit. */
-    public static java.util.function.Consumer<Machine> surApparition = m -> {};
+    /** Entretient le bruit du moteur, côté client. Rempli par ClientInit. */
+    public static java.util.function.Consumer<Machine> ronron = m -> {};
+    /** Le son en cours (client uniquement). */
+    public Object moteur;
 
     protected Machine(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -99,10 +101,13 @@ public abstract class Machine extends PathfinderMob implements Teintable {
     public void tick() {
         super.tick();
         if (level().isClientSide()) {
-            if (tickCount == 1) surApparition.accept(this);
+            if (tourne() && tickCount % 10 == 1) ronron.accept(this);
             animer();
         }
     }
+
+    /** Le moteur tourne-t-il ? */
+    public abstract boolean tourne();
 
     /** Animation, côté client, une fois par tick. */
     protected abstract void animer();
@@ -111,18 +116,27 @@ public abstract class Machine extends PathfinderMob implements Teintable {
         if (!(level() instanceof ServerLevel server) || isRemoved()) return;
         ejectPassengers();
         for (ItemStack stack : contenu()) if (!stack.isEmpty()) Block.popResource(server, blockPosition(), stack.copy());
-        if (player == null || !player.getAbilities().instabuild) {
-            ItemStack stack = new ItemStack(objet());
-            if (hasCustomName()) Compat.name(stack, getCustomName());
-            if (couleur() >= 0) Compat.setColor(stack, couleur());
-            Block.popResource(server, blockPosition(), stack);
-        }
+        if (player == null || !player.getAbilities().instabuild) Block.popResource(server, blockPosition(), enObjet());
         playSound(SoundEvents.METAL_BREAK, 0.8f, 1.0f);
         discard();
     }
 
+    /** L'engin redevenu objet, avec sa couleur et son nom. */
+    private ItemStack enObjet() {
+        ItemStack stack = new ItemStack(objet());
+        if (hasCustomName()) Compat.name(stack, getCustomName());
+        if (couleur() >= 0) Compat.setColor(stack, couleur());
+        return stack;
+    }
+
     private boolean encaisser(DamageSource source) {
-        if (source.getEntity() instanceof Player player && player.getAbilities().mayBuild) {
+        // Détruit par une commande ou par le vide : il rend son contenu, comme un wagonnet.
+        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            demonter(null);
+            return true;
+        }
+        // Seul un coup porté à la main démonte : une flèche perdue rebondit.
+        if (source.getDirectEntity() instanceof Player player && player.getAbilities().mayBuild) {
             if (player.getAbilities().instabuild || coup(player)) demonter(player);
             return true;
         }
@@ -132,19 +146,46 @@ public abstract class Machine extends PathfinderMob implements Teintable {
     //#if mc26
     //$$ @Override
     //$$ public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-    //$$     return source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) ? super.hurtServer(level, source, amount) : encaisser(source);
+    //$$     return encaisser(source);
     //$$ }
     //#else
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurt(source, amount);
         return !level().isClientSide() && encaisser(source);
     }
     //#endif
 
     @Override
     public ItemStack getPickResult() {
-        return new ItemStack(objet());
+        return enObjet();
+    }
+
+    /** Ni barque, ni wagonnet, ni laisse, ni potion : c'est une machine. */
+    @Override
+    protected boolean canRide(Entity vehicle) {
+        return false;
+    }
+
+    //#if mc1201
+    //$$ @Override
+    //$$ public boolean canBeLeashed(Player player) {
+    //$$     return false;
+    //$$ }
+    //#else
+    @Override
+    public boolean canBeLeashed() {
+        return false;
+    }
+    //#endif
+
+    @Override
+    public boolean isAffectedByPotions() {
+        return false;
+    }
+
+    @Override
+    public boolean canBeAffected(net.minecraft.world.effect.MobEffectInstance effect) {
+        return false;
     }
 
     @Override

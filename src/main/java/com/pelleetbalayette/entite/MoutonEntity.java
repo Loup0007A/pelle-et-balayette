@@ -3,6 +3,7 @@ package com.pelleetbalayette.entite;
 import com.pelleetbalayette.PelleEtBalayette;
 import com.pelleetbalayette.item.BalayetteItem;
 import com.pelleetbalayette.platform.Compat;
+import com.pelleetbalayette.platform.Reglages;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -47,9 +48,7 @@ public class MoutonEntity extends PathfinderMob implements Teintable {
 
     /** Poussières avalées avant d'éternuer. */
     public static final int REPAS = 9;
-    /** Une poussière balayée sur vingt-cinq est vivante… */
-    private static final int RARETE = 25;
-    /** … s'il n'y en a pas déjà assez autour. */
+    /** Au-delà, la poussière reste de la poussière. */
     private static final int FOULE = 4;
 
     private UUID maitre;
@@ -68,7 +67,7 @@ public class MoutonEntity extends PathfinderMob implements Teintable {
 
     /** Tire au sort si la poussière qu'on vient de décoller s'enfuit sur ses pattes. */
     public static boolean peutEtre(ServerLevel level, Vec3 at) {
-        if (level.getRandom().nextInt(RARETE) != 0) return false;
+        if (level.getRandom().nextFloat() >= Reglages.moutons()) return false;
         if (level.getEntitiesOfClass(MoutonEntity.class, new AABB(at, at).inflate(24)).size() >= FOULE) return false;
         MoutonEntity mouton = new MoutonEntity(PelleEtBalayette.MOUTON_TYPE.get(), level);
         mouton.setPos(at.x, at.y, at.z);
@@ -151,6 +150,20 @@ public class MoutonEntity extends PathfinderMob implements Teintable {
     private void reprendre(Player player, InteractionHand hand) {
         playSound(PelleEtBalayette.SON_COUINE.get(), 0.8f, 1.3f);
         player.setItemInHand(hand, enObjet());
+        Compat.lacher(this);
+        discard();
+    }
+
+    /** Un mouton adopté ne meurt pas : il se roule en boule, et on le ramasse avec son nom et sa couleur. */
+    @Override
+    public void die(DamageSource source) {
+        if (!adopte() || source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY) || !(level() instanceof ServerLevel server) || isRemoved()) {
+            super.die(source);
+            return;
+        }
+        server.sendParticles(ParticleTypes.POOF, getX(), getY() + 0.25, getZ(), 10, 0.2, 0.15, 0.2, 0.03);
+        net.minecraft.world.level.block.Block.popResource(server, blockPosition(), enObjet());
+        Compat.lacher(this);
         discard();
     }
 

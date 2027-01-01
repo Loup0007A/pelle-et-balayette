@@ -49,6 +49,10 @@
       "net.neoforged.neoforge.common.ModConfigSpec"
     ],
     [
+      "ModConfig.Type.SERVER",
+      "ModConfig.Type.SYNCED"
+    ],
+    [
       "ForgeConfigSpec",
       "ModConfigSpec"
     ],
@@ -83,6 +87,10 @@
     [
       "PushReaction.DESTROY",
       "PushReaction.POPPED"
+    ],
+    [
+      "net.minecraft.world.entity.projectile.Arrow",
+      "net.minecraft.world.entity.projectile.arrow.Arrow"
     ],
     [
       "net.minecraft.world.entity.animal.Cat",

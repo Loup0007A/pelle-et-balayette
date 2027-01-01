@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -78,7 +77,7 @@ public class PelleItem extends Item {
 
         if (player.isShiftKeyDown()) {
             BlockEntity be = level.getBlockEntity(pos);
-            if (be instanceof Container) {
+            if (Conteneurs.existe(level, pos, context.getClickedFace())) {
                 if (!level.isClientSide()) unload(context, player, pan, be);
                 return InteractionResult.SUCCESS;
             }
@@ -127,10 +126,8 @@ public class PelleItem extends Item {
         //#endif
         if (be instanceof BaseContainerBlockEntity locked && !locked.canOpen(player)) return;
 
-        Container target = Conteneurs.a(level, pos);
-        if (target == null) return;
         List<ItemStack> contents = Compat.contents(pan);
-        if (Conteneurs.vider(contents, target)) {
+        if (Conteneurs.vider(contents, level, pos, context.getClickedFace())) {
             Compat.setContents(pan, contents);
             play(level, player, PelleEtBalayette.SON_VIDER.get(), 1.0f);
             Compat.swing(player, context.getHand());

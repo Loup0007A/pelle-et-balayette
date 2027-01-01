@@ -174,6 +174,20 @@ public final class ClientSelfTest {
             step(3, () -> { if (ecran() instanceof EcranManuel m) m.figer(scene, instant); });
             step(8, () -> shot("1" + java.util.List.of(scenes).indexOf(scene) + "_manuel_" + scene));
         }
+        step(3, () -> {
+            if (!(ecran() instanceof EcranManuel m)) return;
+            m.figer("pelle", 0);
+            m.touche(com.mojang.blaze3d.platform.InputConstants.KEY_RIGHT);
+            check(m.position().equals("pelle/2"), "flèche droite : étape suivante (" + m.position() + ")");
+            m.touche(com.mojang.blaze3d.platform.InputConstants.KEY_DOWN);
+            check(m.position().equals("lisseuse/1"), "flèche bas : chapitre suivant (" + m.position() + ")");
+            check(com.pelleetbalayette.platform.Reglages.SERVEUR.isLoaded(), "réglages du serveur reçus");
+        });
+        //#if neoforge
+        //$$ step(3, () -> open(new net.neoforged.neoforge.client.gui.ConfigurationScreen(
+        //$$     net.neoforged.fml.ModList.get().getModContainerById(PelleEtBalayette.MOD_ID).orElseThrow(), null)));
+        //$$ step(8, () -> shot("18_reglages"));
+        //#endif
         step(3, () -> open(null));
 
         // Pelle dans le coffre
@@ -282,6 +296,16 @@ public final class ClientSelfTest {
         });
         step(20, () -> { camera(CameraType.THIRD_PERSON_BACK); look(balayeuse.getYRot() + 90, 12); });
         step(8, () -> shot("35_conducteur_de_profil"));
+        // La touche d'inventaire, à bord, ouvre le bac.
+        step(2, () -> {
+            check(mc().gameMode.isServerControlledInventory(), "la touche d'inventaire est confiée à la balayeuse");
+            mc().player.sendOpenInventory();
+        });
+        step(15, () -> {
+            check(ecran() instanceof net.minecraft.client.gui.screens.inventory.ContainerScreen, "le bac s'ouvre à bord");
+            shot("35b_bac_ouvert");
+            mc().player.closeContainer();
+        });
         step(5, () -> mc().options.keyShift.setDown(true));
         step(12, () -> {
             mc().options.keyShift.setDown(false);

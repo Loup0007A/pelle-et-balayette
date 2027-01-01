@@ -3,6 +3,7 @@ package com.pelleetbalayette.item;
 import com.pelleetbalayette.bloc.PoubelleBlockEntity;
 import com.pelleetbalayette.platform.Compat;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -18,7 +19,7 @@ public final class Conteneurs {
     private Conteneurs() {}
 
     /** Le conteneur à cet endroit (coffre double compris), ou null. */
-    public static Container a(Level level, BlockPos pos) {
+    private static Container a(Level level, BlockPos pos) {
         BlockEntity be = level.getBlockEntity(pos);
         if (!(be instanceof Container simple)) return null;
         BlockState state = level.getBlockState(pos);
@@ -27,8 +28,33 @@ public final class Conteneurs {
         return simple;
     }
 
+    /** Y a-t-il ici de quoi ranger (coffre, poubelle, rangement d'un autre mod) ? */
+    public static boolean existe(Level level, BlockPos pos, Direction face) {
+        BlockEntity be = level.getBlockEntity(pos);
+        return be instanceof Container || be != null && Compat.rangement(level, pos, be, face);
+    }
+
+    /** Vide la liste dans ce qui se trouve là, par cette face ; ce qui ne rentre pas y reste. */
+    public static boolean vider(List<ItemStack> contents, Level level, BlockPos pos, Direction face) {
+        BlockEntity be = level.getBlockEntity(pos);
+        if (be == null) return false;
+        if (be instanceof Container) {
+            Container cible = a(level, pos);
+            return cible != null && vider(contents, cible);
+        }
+        // Rangement d'un autre mod : on passe par l'interface commune du chargeur.
+        boolean moved = false;
+        for (ItemStack stack : contents) {
+            int avant = stack.getCount();
+            stack.setCount(Compat.ranger(level, pos, be, face, stack.copy()));
+            moved |= stack.getCount() < avant;
+        }
+        contents.removeIf(ItemStack::isEmpty);
+        return moved;
+    }
+
     /** Vide la liste dans le conteneur ; ce qui ne rentre pas y reste. Renvoie vrai si quelque chose a bougé. */
-    public static boolean vider(List<ItemStack> contents, Container target) {
+    private static boolean vider(List<ItemStack> contents, Container target) {
         boolean moved = false;
         for (ItemStack stack : contents) moved |= poser(target, stack);
         contents.removeIf(ItemStack::isEmpty);

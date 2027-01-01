@@ -5,6 +5,7 @@ import com.pelleetbalayette.entite.MoutonEntity;
 import com.pelleetbalayette.platform.Compat;
 import com.pelleetbalayette.sol.Sol;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -27,9 +28,16 @@ public class BalayetteItem extends OutilMaintenu {
     }
 
     @Override
-    protected String[] infobulle() {
-        return new String[]{"item.pelle_et_balayette.balayette.usage", "item.pelle_et_balayette.balayette.duo"};
+    protected List<Component> infobulle() {
+        return List.of(Component.translatable("item.pelle_et_balayette.balayette.usage"), Component.translatable("item.pelle_et_balayette.balayette.duo"));
     }
+
+    //#if !mc26
+    @Override
+    public boolean isValidRepairItem(ItemStack outil, ItemStack materiau) {
+        return materiau.is(net.minecraft.world.item.Items.WHEAT);
+    }
+    //#endif
 
     @Override
     protected void geste(ServerLevel level, Player player, InteractionHand hand, ItemStack brush) {
@@ -43,7 +51,7 @@ public class BalayetteItem extends OutilMaintenu {
         List<ItemEntity> swept = Floor.around(level, player.position(), REACH);
         swept.removeIf(e -> {
             Vec3 to = new Vec3(e.getX() - player.getX(), 0, e.getZ() - player.getZ());
-            return to.lengthSqr() > 1.0e-4 && to.normalize().dot(forward) < 0.5;
+            return to.lengthSqr() > 1.0e-4 && to.normalize().dot(forward) < 0.5 || !Floor.visible(player, e);
         });
         int touched = swept.size();
 

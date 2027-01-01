@@ -1,5 +1,51 @@
 # Journal des versions
 
+## 1.3.0
+
+**FR**
+
+Corrigé :
+- La pelle, la balayette, le robot et la balayeuse n'attrapent plus les objets à travers les murs.
+- Raviver un sol lissé lui rend bien toute sa durée.
+- Une flèche ne démonte plus les engins à distance ; une commande `/kill` ne fait plus perdre leur contenu.
+- L'aspirateur robot bloqué loin de sa base retente de rentrer tout seul, au lieu d'attendre pour toujours.
+- Les engins ne montent plus dans les barques et les wagonnets.
+- Le bruit des moteurs revient après un changement de pack de ressources, et un engin à l'arrêt n'occupe plus de canal sonore.
+- La poubelle garde son nom quand on la casse. Le bouton du milieu garde la couleur et le nom des engins.
+
+Nouveau :
+- **Réglages** : poussière, trouvailles, moutons de poussière, rayon du robot, durée du sol lissé, chats, volume des moteurs. Écran de configuration sur NeoForge, fichiers `.toml` sur Forge.
+- **Balayeuse** : la touche d'inventaire ouvre le bac à bord, un entonnoir placé dessous la vide, et elle prévient quand le bac est plein.
+- **Aspirateur robot** : clic avec une pelle pour récupérer ce qu'il a ramassé, sans le démonter. Il affiche le remplissage de son bac.
+- **Balayette et lisseuse** : réparables à l'enclume (blé, rayon de miel) et enchantables (Solidité, Raccommodage).
+- **Poubelle** : lisible par un comparateur.
+- **Autres mods** : la pelle et le robot se vident dans leurs rangements, leurs tuyaux accèdent à la poubelle, et leurs blocs sonnent plus juste sous la balayette (étiquettes `pelle_et_balayette:sols/…`).
+- **Mode d'emploi** au clavier : flèches, espace, touche d'inventaire pour fermer.
+- Un mouton de poussière adopté ne meurt plus : il se roule en boule et on le ramasse.
+- La liste des mods signale les nouvelles versions.
+
+**EN**
+
+Fixed:
+- The dustpan, hand brush, robot and sweeper no longer grab items through walls.
+- Polishing a worn floor again gives it its full duration back.
+- Arrows no longer dismantle machines from afar, and `/kill` no longer destroys their contents.
+- A robot vacuum stuck away from its base now tries to get home again instead of waiting forever.
+- Machines no longer climb into boats and minecarts.
+- Engine sounds come back after changing resource packs, and a stopped machine no longer uses a sound channel.
+- The trash can keeps its name when broken. Pick-block keeps a machine's colour and name.
+
+New:
+- **Settings**: dust, finds, dust bunnies, robot range, polish duration, cats, engine volume. Config screen on NeoForge, `.toml` files on Forge.
+- **Sweeper**: the inventory key opens the hopper while driving, a hopper block underneath empties it, and it tells you when it is full.
+- **Robot vacuum**: click it with a dustpan to take what it picked up, without dismantling it. It shows how full its bin is.
+- **Hand brush and polisher**: repairable on an anvil (wheat, honeycomb) and enchantable (Unbreaking, Mending).
+- **Trash can**: readable by a comparator.
+- **Other mods**: the dustpan and robot empty into their storage, their pipes reach the trash can, and their blocks sound right when swept (tags `pelle_et_balayette:sols/…`).
+- **Manual** with the keyboard: arrows, space, inventory key to close.
+- An adopted dust bunny no longer dies: it curls up into a ball for you to pick up.
+- The mod list tells you about new versions.
+
 ## 1.2.1
 
 **FR**

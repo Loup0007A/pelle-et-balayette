@@ -75,8 +75,19 @@ public final class Compat {
         //#endif
     }
 
+    public static final int ENCHANTABILITE = 14;
+
+    /** Outil qu'on garde en main : allure correcte, réparation à l'enclume et enchantements (avant 26.x : voir OutilMaintenu). */
+    public static Item.Properties outil(Item.Properties p, Item materiau) {
+        //#if mc26
+        //$$ return sweepSpeed(p).repairable(materiau).enchantable(ENCHANTABILITE);
+        //#else
+        return p;
+        //#endif
+    }
+
     /** On garde un pas correct en balayant (avant 26.x : voir ClientEvents.onMove). */
-    public static Item.Properties sweepSpeed(Item.Properties p) {
+    private static Item.Properties sweepSpeed(Item.Properties p) {
         //#if mc26
         //$$ return p.component(DataComponents.USE_EFFECTS, new net.minecraft.world.item.component.UseEffects(false, true, 0.6f));
         //#else
@@ -183,6 +194,74 @@ public final class Compat {
         //$$ return ItemStack.isSameItemSameTags(a, b);
         //#else
         return ItemStack.isSameItemSameComponents(a, b);
+        //#endif
+    }
+
+    /** Détache et rend la laisse avant de faire disparaître l'animal. */
+    public static void lacher(net.minecraft.world.entity.Mob mob) {
+        if (!mob.isLeashed()) return;
+        //#if mc26
+        //$$ mob.dropLeash();
+        //#else
+        mob.dropLeash(true, true);
+        //#endif
+    }
+
+    // ── Rangements des autres mods ──
+
+    //#if neoforge
+    //#if mc26
+    //$$ /** Les tuyaux des autres mods peuvent remplir et vider la poubelle et la balayeuse. */
+    //$$ public static void capacites(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) {
+    //$$     event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, PelleEtBalayette.POUBELLE_ENTITE.get(),
+    //$$         (be, face) -> net.neoforged.neoforge.transfer.item.VanillaContainerWrapper.of(be));
+    //$$     event.registerEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.ENTITY_AUTOMATION, PelleEtBalayette.BALAYEUSE_TYPE.get(),
+    //$$         (b, face) -> net.neoforged.neoforge.transfer.item.VanillaContainerWrapper.of(b.bac()));
+    //$$ }
+    //$$
+    //$$ private static net.neoforged.neoforge.transfer.ResourceHandler<net.neoforged.neoforge.transfer.item.ItemResource> handler(net.minecraft.world.level.Level level, BlockPos pos, net.minecraft.core.Direction face) {
+    //$$     return level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, pos, face);
+    //$$ }
+    //#else
+    //$$ /** Les tuyaux des autres mods peuvent remplir et vider la poubelle et la balayeuse. */
+    //$$ public static void capacites(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) {
+    //$$     event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, PelleEtBalayette.POUBELLE_ENTITE.get(),
+    //$$         (be, face) -> new net.neoforged.neoforge.items.wrapper.InvWrapper(be));
+    //$$     event.registerEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.ENTITY_AUTOMATION, PelleEtBalayette.BALAYEUSE_TYPE.get(),
+    //$$         (b, face) -> new net.neoforged.neoforge.items.wrapper.InvWrapper(b.bac()));
+    //$$ }
+    //$$
+    //$$ private static net.neoforged.neoforge.items.IItemHandler handler(net.minecraft.world.level.Level level, BlockPos pos, net.minecraft.core.Direction face) {
+    //$$     return level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, pos, face);
+    //$$ }
+    //#endif
+    //#endif
+
+    /** Ce bloc expose-t-il un inventaire par l'interface commune du chargeur ? */
+    public static boolean rangement(net.minecraft.world.level.Level level, BlockPos pos, BlockEntity be, net.minecraft.core.Direction face) {
+        //#if neoforge
+        //$$ return handler(level, pos, face) != null;
+        //#else
+        return be.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER, face).isPresent();
+        //#endif
+    }
+
+    /** Range la pile par cette interface. Renvoie le nombre d'objets restants. */
+    public static int ranger(net.minecraft.world.level.Level level, BlockPos pos, BlockEntity be, net.minecraft.core.Direction face, ItemStack stack) {
+        //#if mc26
+        //$$ var handler = handler(level, pos, face);
+        //$$ if (handler == null) return stack.getCount();
+        //$$ try (var transaction = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
+        //$$     int n = net.neoforged.neoforge.transfer.ResourceHandlerUtil.insertStacking(handler, net.neoforged.neoforge.transfer.item.ItemResource.of(stack), stack.getCount(), transaction);
+        //$$     transaction.commit();
+        //$$     return stack.getCount() - n;
+        //$$ }
+        //#elif neoforge
+        //$$ var handler = handler(level, pos, face);
+        //$$ return handler == null ? stack.getCount() : net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(handler, stack, false).getCount();
+        //#else
+        var handler = be.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER, face).resolve();
+        return handler.isEmpty() ? stack.getCount() : net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(handler.get(), stack, false).getCount();
         //#endif
     }
 

@@ -6,7 +6,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -19,13 +18,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Le vernis laissé par la lisseuse : une pellicule sans épaisseur posée sur le sol.
- * Elle n'a aucune boîte de sélection (on vise, casse et construit à travers) et s'use d'un cran par jour.
+ * Elle n'a aucune boîte de sélection (on vise, casse et construit à travers) et s'use en trois stades (un par jour, sauf réglage).
  */
 public class SolLisseBlock extends Block {
 
     /** 0 = neuf, 2 = dernier jour. */
     public static final IntegerProperty USURE = IntegerProperty.create("usure", 0, 2);
-    public static final int UN_JOUR = 24000;
     /** Environ 10 % de vitesse en plus à la marche ; plus haut, on glisserait sans fin en sautant. */
     public static final float VITESSE = 1.08f;
 
@@ -40,8 +38,13 @@ public class SolLisseBlock extends Block {
         return state.isFaceSturdy(level, sol, Direction.UP) && state.getBlock().getFriction() <= 0.61f;
     }
 
+    /** Durée de chacun des trois stades d'usure, en ticks. */
+    private static int stade() {
+        return com.pelleetbalayette.platform.Reglages.jours() * 24000 / 3;
+    }
+
     /** Lisse ou ravive une case. Renvoie faux s'il n'y avait rien à faire. */
-    public static boolean lisser(Level level, BlockPos sol) {
+    public static boolean lisser(ServerLevel level, BlockPos sol) {
         BlockPos dessus = sol.above();
         BlockState actuel = level.getBlockState(dessus);
         Block vernis = PelleEtBalayette.SOL_LISSE.get();
@@ -50,7 +53,9 @@ public class SolLisseBlock extends Block {
         if (!deja && !actuel.isAir()) return false;
         if (!lissable(level, sol)) return false;
         level.setBlock(dessus, vernis.defaultBlockState(), 3);
-        level.scheduleTick(dessus, vernis, UN_JOUR);
+        // Sans cela, l'ancienne échéance resterait en place et le sol ravivé ternirait trop tôt.
+        level.getBlockTicks().clearArea(new net.minecraft.world.level.levelgen.structure.BoundingBox(dessus));
+        level.scheduleTick(dessus, vernis, stade());
         return true;
     }
 
@@ -66,7 +71,7 @@ public class SolLisseBlock extends Block {
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
         } else {
             level.setBlock(pos, state.setValue(USURE, usure + 1), 3);
-            level.scheduleTick(pos, this, UN_JOUR);
+            level.scheduleTick(pos, this, stade());
         }
     }
 

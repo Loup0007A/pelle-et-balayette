@@ -3,9 +3,11 @@ package com.pelleetbalayette.item;
 import com.pelleetbalayette.PelleEtBalayette;
 import com.pelleetbalayette.bloc.SolLisseBlock;
 import com.pelleetbalayette.platform.Compat;
+import com.pelleetbalayette.platform.Reglages;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -28,9 +30,17 @@ public class LisseuseItem extends OutilMaintenu {
     }
 
     @Override
-    protected String[] infobulle() {
-        return new String[]{"item.pelle_et_balayette.lisseuse.usage", "item.pelle_et_balayette.lisseuse.effet"};
+    protected List<Component> infobulle() {
+        return List.of(Component.translatable("item.pelle_et_balayette.lisseuse.usage"),
+            Component.translatable("item.pelle_et_balayette.lisseuse.effet", Reglages.jours()));
     }
+
+    //#if !mc26
+    @Override
+    public boolean isValidRepairItem(ItemStack outil, ItemStack materiau) {
+        return materiau.is(net.minecraft.world.item.Items.HONEYCOMB);
+    }
+    //#endif
 
     @Override
     protected void geste(ServerLevel level, Player player, InteractionHand hand, ItemStack stack) {

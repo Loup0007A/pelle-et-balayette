@@ -53,6 +53,7 @@ public final class ServerSelfTest {
         run(server, "fill -4 -60 7 4 -57 7 spruce_planks");
         run(server, "setblock -3 -60 1 chest");
         run(server, "setblock 3 -60 1 pelle_et_balayette:poubelle[facing=west]");
+        Verifications.preparer(server.overworld());
         frame(server, -3, "pelle_et_balayette:balayette");
         frame(server, -1, "pelle_et_balayette:pelle");
         frame(server, 1, "pelle_et_balayette:lisseuse");
@@ -107,6 +108,12 @@ public final class ServerSelfTest {
             for (int i = 0; i < c.getContainerSize(); i++) if (!c.getItem(i).isEmpty()) piles++;
         }
         verifie(piles >= 4, "le robot s'est vidé dans son coffre (" + piles + " piles)");
+        try {
+            Verifications.tout(level, player, ServerSelfTest::verifie);
+        } catch (RuntimeException e) {
+            echecs++;
+            PelleEtBalayette.LOGGER.error("[SELFTEST] ÉCHEC : vérifications interrompues", e);
+        }
         PelleEtBalayette.LOGGER.info("[SELFTEST] RESULT: {}", echecs == 0 ? "OK" : "ÉCHEC (" + echecs + ")");
     }
 

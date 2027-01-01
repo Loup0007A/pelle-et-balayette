@@ -61,7 +61,13 @@ Chaque coup de balai a 2 % de chance de déterrer quelque chose, différent selo
 
 ### ⚙️ Les engins
 
-Un clic sur le robot l'arrête ou le relance ; accroupi + clic droit le reprend. Accroupi + clic droit ouvre le bac de la balayeuse ; trois coups la récupèrent.
+- **Robot** : un clic l'arrête ou le relance, un clic avec une pelle récupère ce qu'il a ramassé, accroupi + clic droit le reprend.
+- **Balayeuse** : accroupi + clic droit, ou touche d'inventaire à bord, ouvre le bac. Garée au-dessus d'un entonnoir, elle se vide seule. Trois coups la récupèrent.
+- **Poubelle** : un comparateur lit son remplissage.
+
+### 🔧 Entretien
+
+La balayette se répare à l'enclume avec du blé, la lisseuse avec du rayon de miel. Les deux acceptent Solidité et Raccommodage.
 
 ### 🌫️ Poussière
 
@@ -72,6 +78,24 @@ Chance par coup de balayette (aucune sur un sol lissé) :
 | 45 % | 32 % | 28 % | 20 % | 18 % | 10 % | 6 % | 5 % | 4 % |
 
 Neuf boules de poussière font un bloc de gravier. Chaque sol a aussi son propre bruit de balayage.
+
+## 🎛️ Réglages
+
+Sur NeoForge : liste des mods → Pelle & Balayette → Configuration. Sur Forge : fichiers `.toml` créés par le mod, celui du monde dans son dossier `serverconfig`.
+
+| Réglage | Par défaut | Effet |
+|---|---|---|
+| `dustMultiplier` | 1 | Fréquence de la poussière (0 : jamais) |
+| `findChance` | 0,02 | Chance de trouvaille par coup de balayette |
+| `dustBunnyChance` | 0,04 | Chance que la poussière soit un mouton vivant |
+| `polishDays` | 3 | Durée d'un sol lissé, en jours de jeu |
+| `robotRange` | 12 | Rayon d'action du robot, en blocs |
+| `catsRideRobots` | oui | Les chats montent sur le robot |
+| `machineVolume` | 1 | Volume des moteurs (chaque joueur a le sien) |
+
+Les autres réglages appartiennent au monde : sur un serveur, c'est lui qui décide.
+
+**Blocs des autres mods** : pour choisir le bruit et la poussière d'un bloc, l'ajouter à l'une des étiquettes `pelle_et_balayette:sols/<sol>` (`pierre`, `bois`, `terre`, `herbe`, `sable`, `tissu`, `metal`, `verre`, `neige`).
 
 ## 🔨 Recettes
 

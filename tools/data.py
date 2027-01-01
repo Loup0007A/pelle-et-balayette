@@ -136,13 +136,31 @@ def trouvailles():
 
 
 def blocs():
-    table = {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'{ID}:poubelle'}]}]}
-    w(f'{SRC}/data/{ID}/loot_table/blocks/poubelle.json', table)
-    w(f'{O120}/data/{ID}/loot_tables/blocks/poubelle.json', table)
+    # La poubelle cassée garde le nom donné à l'enclume : chaque format l'écrit à sa façon.
+    def table(nom):
+        return {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'{ID}:poubelle', **nom}]}]}
+    copie = {'source': 'block_entity', 'include': ['minecraft:custom_name']}
+    w(f'{SRC}/data/{ID}/loot_table/blocks/poubelle.json', table({'functions': [{'function': 'minecraft:copy_components', **copie}]}))
+    w(f'{O120}/data/{ID}/loot_tables/blocks/poubelle.json', table({'functions': [{'function': 'minecraft:copy_name', 'source': 'block_entity'}]}))
+    w(f'{O263}/data/{ID}/loot_table/blocks/poubelle.json', table({'modifier': {'type': 'minecraft:copy_components', **copie}}))
+    # Solidité et Raccommodage (en 1.20.1, tout objet qui s'use y a droit).
+    w(f'{SRC}/data/minecraft/tags/item/enchantable/durability.json', {'replace': False, 'values': [f'{ID}:balayette', f'{ID}:lisseuse']})
     tag = {'replace': False, 'values': [f'{ID}:poubelle']}
     w(f'{SRC}/data/minecraft/tags/block/mineable/pickaxe.json', tag)
     w(f'{O120}/data/minecraft/tags/blocks/mineable/pickaxe.json', tag)
 
+
+# Réglages (platform/Reglages.java) : clé, nom, explication
+REGLAGES = [
+    ('dustMultiplier', ('Poussière', 'Dust'), ('Fréquence de la poussière. 1 : normale. 0 : jamais.', 'How often sweeping lifts dust. 1: normal. 0: never.')),
+    ('findChance', ('Trouvailles', 'Finds'), ('Chance de trouvaille à chaque coup de balayette.', 'Chance per brush stroke to turn up a find.')),
+    ('dustBunnyChance', ('Moutons de poussière', 'Dust bunnies'), ('Chance que la poussière soulevée détale sur ses pattes.', 'Chance that lifted dust runs off on its own feet.')),
+    ('polishDays', ("Durée d'un sol lissé", 'Polished floor duration'), ('En jours de jeu.', 'In in-game days.')),
+    ('robotRange', ('Rayon du robot', 'Robot range'), ('Distance de travail autour de la base, en blocs.', 'Working distance around its base, in blocks.')),
+    ('catsRideRobots', ('Chats sur le robot', 'Cats on the robot'), ('Les chats peuvent monter sur le robot.', 'Cats may ride the robot vacuum.')),
+    ('machineVolume', ('Volume des moteurs', 'Engine volume'), ('Robot et balayeuse.', 'Robot and sweeper.')),
+]
+C = f'{ID}.configuration.'
 
 # clé : (français, anglais)
 I, B, E, S, A, M = f'item.{ID}.', f'block.{ID}.', f'entity.{ID}.', f'subtitles.{ID}.', f'advancements.{ID}.', f'manuel.{ID}.'
@@ -158,7 +176,7 @@ LANG = {
     I + 'pelle.dump': ('Accroupi + clic droit ailleurs : renverser', 'Sneak + right-click elsewhere: tip it out'),
     I + 'lisseuse': ('Lisseuse', 'Floor Polisher'),
     I + 'lisseuse.usage': ('Maintenir le clic droit : lisser le sol visé', 'Hold right-click: polish the floor'),
-    I + 'lisseuse.effet': ('3 jours sans poussière, et on marche plus vite', '3 days without dust, and you walk faster'),
+    I + 'lisseuse.effet': ('%s jour(s) sans poussière, et on marche plus vite', '%s day(s) without dust, and you walk faster'),
     I + 'poussiere': ('Boule de poussière', 'Dust Ball'),
     I + 'poussiere.usage': ('9 boules font un bloc de gravier', '9 balls make a block of gravel'),
     I + 'poussiere.mouton': ('Les moutons de poussière en raffolent', 'Dust bunnies love it'),
@@ -169,10 +187,11 @@ LANG = {
     I + 'robot': ('Aspirateur robot', 'Robot Vacuum'),
     I + 'robot.usage': ("Se pose au sol : c'est sa base", 'Place it on the floor: that is its base'),
     I + 'robot.vide': ('Un conteneur collé à la base : il s\'y vide seul', 'Container next to the base: it empties itself'),
+    I + 'robot.pelle': ('Clic droit avec une pelle : récupérer son contenu', 'Right-click with a dustpan: take what it picked up'),
     I + 'robot.reprendre': ('Accroupi + clic droit : le reprendre', 'Sneak + right-click: pick it up'),
     I + 'balayeuse': ('Balayeuse autoportée', 'Ride-On Sweeper'),
     I + 'balayeuse.usage': ('Clic droit : monter à bord', 'Right-click: climb aboard'),
-    I + 'balayeuse.coffre': ('Accroupi + clic droit : ouvrir le bac', 'Sneak + right-click: open the hopper'),
+    I + 'balayeuse.coffre': ("Accroupi + clic droit, ou touche d'inventaire à bord : ouvrir le bac", 'Sneak + right-click, or inventory key aboard: open the hopper'),
     I + 'balayeuse.reprendre': ('Trois coups : la récupérer', 'Three hits: take it back'),
     B + 'poubelle': ('Poubelle', 'Trash Can'),
     B + 'poubelle.ouvrir': ('Clic droit : ouvrir', 'Right-click: open'),
@@ -182,8 +201,11 @@ LANG = {
     B + 'poubelle.jete': ('Poubelle vidée', 'Trash can emptied'),
     B + 'sol_lisse': ('Sol lissé', 'Polished Floor'),
     E + 'robot': ('Aspirateur robot', 'Robot Vacuum'),
-    E + 'robot.marche': ('Aspirateur robot : en marche', 'Robot vacuum: on'),
-    E + 'robot.arret': ("Aspirateur robot : à l'arrêt", 'Robot vacuum: off'),
+    E + 'robot.marche': ('Aspirateur robot : en marche (bac %s/%s)', 'Robot vacuum: on (bin %s/%s)'),
+    E + 'robot.arret': ("Aspirateur robot : à l'arrêt (bac %s/%s)", 'Robot vacuum: off (bin %s/%s)'),
+    E + 'robot.vide': ("Le bac de l'aspirateur est vide", "The robot's bin is empty"),
+    E + 'robot.pelle_pleine': ('La pelle est pleine', 'The dustpan is full'),
+    E + 'balayeuse.plein': ('Le bac de la balayeuse est plein', "The sweeper's hopper is full"),
     E + 'mouton': ('Mouton de poussière', 'Dust Bunny'),
     E + 'mouton.adopte': ('Il vous adopte !', 'It has adopted you!'),
     E + 'mouton.reste': ('Il vous attend ici', 'It waits here'),
@@ -221,10 +243,20 @@ LANG = {
     A + 'permis.description': ('Prendre le volant de la balayeuse', 'Take the wheel of the sweeper'),
     A + 'sur_mesure.title': ('Sur mesure', 'Custom Paint Job'),
     A + 'sur_mesure.description': ('Repeindre un engin ou une mascotte avec une teinture', 'Dye a machine or a dust bunny'),
+    # réglages (écran de configuration de NeoForge)
+    C + 'title': ('Pelle & Balayette : réglages', 'Pelle & Balayette: settings'),
+    C + 'section.pelle.et.balayette.server.toml': ('Monde', 'World'),
+    C + 'section.pelle.et.balayette.synced.toml': ('Monde', 'World'),
+    C + 'section.pelle.et.balayette.client.toml': ('Son', 'Sound'),
+    C + 'section.pelle.et.balayette.server.toml.title': ('Réglages du monde', 'World settings'),
+    C + 'section.pelle.et.balayette.synced.toml.title': ('Réglages du monde', 'World settings'),
+    C + 'section.pelle.et.balayette.client.toml.title': ('Réglages du son', 'Sound settings'),
+    **{C + k: v for nom, titre, aide in REGLAGES for k, v in ((nom, titre), (nom + '.tooltip', aide))},
     # mode d'emploi
     M + 'touche': ("Maintenir [%s] : mode d'emploi", 'Hold [%s]: how to use'),
     M + 'titre': ("Mode d'emploi", 'How to use'),
     M + 'tourner': ('Glisser : tourner la vue', 'Drag: rotate the view'),
+    M + 'clavier': ('Glisser : tourner · Flèches : étapes · Espace : pause', 'Drag: rotate · Arrows: steps · Space: pause'),
     M + 'clic': ('Clic droit', 'Right-click'),
     M + 'maintenir': ('Maintenir le clic droit', 'Hold right-click'),
     M + 'accroupi': ('Accroupi + clic droit', 'Sneak + right-click'),
@@ -238,17 +270,17 @@ LANG = {
     M + 'pelle.4': ('Ailleurs, elle se renverse au sol.', 'Anywhere else, it tips out onto the floor.'),
     M + 'lisseuse.1': ('La lisseuse fait briller le sol, sur 3 blocs de côté.', 'The polisher makes the floor shine, 3 blocks across.'),
     M + 'lisseuse.2': ('Sur un sol lisse, plus de poussière, et on marche un peu plus vite.', 'A polished floor makes no dust, and you walk a little faster.'),
-    M + 'lisseuse.3': ("L'éclat faiblit chaque jour et disparaît au bout de 3 jours. Repassez pour le raviver.", 'The shine fades each day and is gone after 3 days. Polish again to renew it.'),
+    M + 'lisseuse.3': ("L'éclat faiblit chaque jour et finit par disparaître. Repassez pour le raviver.", 'The shine fades each day and finally disappears. Polish again to renew it.'),
     M + 'poubelle.1': ("La poubelle garde 27 piles, comme un coffre. Le couvercle s'ouvre tout seul.", 'The trash can holds 27 stacks, like a chest. The lid opens by itself.'),
     M + 'poubelle.2': ("La pelle, l'aspirateur robot et les entonnoirs peuvent s'y vider.", 'The dustpan, the robot vacuum and hoppers can empty into it.'),
     M + 'poubelle.3': ('À main vide, deux fois de suite : tout est jeté pour de bon.', 'Empty-handed, twice in a row: everything is thrown away for good.'),
     M + 'balayeuse.1': ('La balayeuse se conduit : avancer, reculer, tourner.', 'Drive the sweeper: forward, back, turn.'),
     M + 'balayeuse.2': ('Ses brosses avalent tout sur 3 blocs de large, et gardent 27 piles.', 'Its brushes swallow everything 3 blocks wide and hold 27 stacks.'),
-    M + 'balayeuse.3': ('Pour vider le bac, on l\'ouvre comme un coffre.', 'Open its hopper like a chest to empty it.'),
+    M + 'balayeuse.3': ("Son bac s'ouvre comme un coffre. Garée au-dessus d'un entonnoir, elle se vide toute seule.", 'Its hopper opens like a chest. Parked over a hopper block, it empties itself.'),
     M + 'robot.1': ('Posez le robot : cet endroit devient sa base.', 'Place the robot: that spot becomes its base.'),
-    M + 'robot.2': ("Il cherche seul les objets et la poussière, jusqu'à 12 blocs.", 'It finds items and dust by itself, up to 12 blocks away.'),
+    M + 'robot.2': ('Il cherche seul les objets et la poussière, tout autour de sa base.', 'It finds items and dust by itself, all around its base.'),
     M + 'robot.3': ('Une poubelle ou un coffre collé à la base ? Il rentre s\'y vider.', 'A trash can or chest next to the base? It goes home to empty itself.'),
-    M + 'robot.4': ("Un clic l'arrête ou le relance.", 'A click stops or restarts it.'),
+    M + 'robot.4': ("Un clic l'arrête ou le relance. Avec une pelle en main, le clic récupère ce qu'il a ramassé.", 'A click stops or restarts it. With a dustpan in hand, the click takes what it picked up.'),
     M + 'robot.5': ('Une teinture en main, un clic le repeint. Et les chats adorent monter dessus.', 'Click with a dye to repaint it. And cats love riding on it.'),
     M + 'mouton.1': ('En balayant, il arrive que la poussière détale sur ses pattes.', 'While you sweep, the dust sometimes runs off on its own feet.'),
     M + 'mouton.2': ("Offrez-lui une boule de poussière ou deux : il vous adopte et vous suit.", 'Offer it a dust ball or two: it adopts you and follows you.'),
@@ -262,7 +294,15 @@ def langues():
     w(f'{SRC}/assets/{ID}/lang/en_us.json', {k: v[1] for k, v in LANG.items()})
 
 
+def mise_a_jour():
+    """Fichier lu par Forge et NeoForge pour signaler une nouvelle version dans la liste des mods."""
+    with open(os.path.join(ROOT, 'gradle.properties'), encoding='utf-8') as f:
+        version = next(l.split('=')[1].strip() for l in f if l.startswith('mod_version'))
+    promos = {f'{mc}-{etat}': version for mc in ('1.20.1', '1.21', '1.21.1', '26.3') for etat in ('latest', 'recommended')}
+    w(f'{ROOT}/updates.json', {'homepage': 'https://github.com/Loup0007A/pelle-et-balayette/releases', 'promos': promos})
+
+
 if __name__ == '__main__':
     for d in (f'{SRC}/data', f'{O120}/data', f'{O263}/data'):
         shutil.rmtree(d, ignore_errors=True)
-    recettes(); livre(); succes(); trouvailles(); blocs(); langues()
+    recettes(); livre(); succes(); trouvailles(); blocs(); langues(); mise_a_jour()

@@ -4,8 +4,11 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.pelleetbalayette.PelleEtBalayette;
 import com.pelleetbalayette.client.ClientEvents;
 import com.pelleetbalayette.client.Dessin;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.texture.DynamicTexture;
@@ -75,6 +78,60 @@ public class EcranManuel extends Screen {
         temps = t;
         lecture = false;
     }
+
+    private static void clic() {
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1f));
+    }
+
+    // ── Clavier : flèches pour les étapes et les chapitres, espace pour la pause ──
+
+    /** Renvoie vrai si la touche a servi. */
+    public boolean touche(int code) {
+        if (code == InputConstants.KEY_SPACE) lecture = !lecture;
+        else if (code == InputConstants.KEY_RIGHT) allerEtape(1);
+        else if (code == InputConstants.KEY_LEFT) allerEtape(-1);
+        else if (code == InputConstants.KEY_DOWN) allerChapitre(1);
+        else if (code == InputConstants.KEY_UP) allerChapitre(-1);
+        else return false;
+        return true;
+    }
+
+    private void allerEtape(int sens) {
+        int n = scene.etape(temps);
+        // En arrière, on revient d'abord au début de l'étape en cours.
+        if (sens < 0 && temps - scene.etapes.get(n).debut() > 20) sens = 0;
+        temps = scene.etapes.get(Math.floorMod(n + sens, scene.etapes.size())).debut();
+    }
+
+    private void allerChapitre(int sens) {
+        clic();
+        choisir(Scenes.toutes().get(Math.floorMod(Scenes.numero(scene.cle) + sens, icones.size())));
+    }
+
+    /** Où l'on en est : « chapitre/étape » (tests en jeu). */
+    public String position() {
+        return scene.cle + "/" + (scene.etape(temps) + 1);
+    }
+
+    //#if mc26
+    //$$ @Override
+    //$$ public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+    //$$     if (Minecraft.getInstance().options.keyInventory.matches(event)) {
+    //$$         onClose();
+    //$$         return true;
+    //$$     }
+    //$$     return touche(event.key()) || super.keyPressed(event);
+    //$$ }
+    //#else
+    @Override
+    public boolean keyPressed(int code, int scan, int modificateurs) {
+        if (Minecraft.getInstance().options.keyInventory.matches(code, scan)) {
+            onClose();
+            return true;
+        }
+        return touche(code) || super.keyPressed(code, scan, modificateurs);
+    }
+    //#endif
 
     @Override
     public boolean isPauseScreen() {
@@ -180,6 +237,9 @@ public class EcranManuel extends Screen {
         ligne(g, Component.translatable("manuel.pelle_et_balayette.titre").withStyle(ChatFormatting.GRAY), 8, 5, largeurCote);
         ligne(g, icones.get(Scenes.numero(scene.cle)).getHoverName().copy().withStyle(ChatFormatting.WHITE), 8, 16, largeurCote);
         Component aide = Component.translatable("manuel.pelle_et_balayette.tourner").withStyle(ChatFormatting.DARK_GRAY);
+        // La version longue si l'écran est assez large, la courte sinon.
+        Component complete = Component.translatable("manuel.pelle_et_balayette.clavier").withStyle(ChatFormatting.DARK_GRAY);
+        if (width - 30 - font.width(complete) > ongletX(icones.size()) + 8) aide = complete;
         int fin = width - 30, w = font.width(aide);
         if (fin - w > ongletX(icones.size()) + 8) Dessin.texte(g, aide.getVisualOrderText(), fin - w, 11, -1);
         boolean survol = dans(mx, my, width - 24, 6, 18, 18);
@@ -290,7 +350,11 @@ public class EcranManuel extends Screen {
                 Minecraft.getInstance().execute(this::onClose);
                 return;
             }
-            for (int i = 0; i < icones.size(); i++) if (dans(mx, my, ongletX(i), 4, 22, 22)) choisir(Scenes.toutes().get(i));
+            for (int i = 0; i < icones.size(); i++) {
+                if (!dans(mx, my, ongletX(i), 4, 22, 22)) continue;
+                clic();
+                choisir(Scenes.toutes().get(i));
+            }
             if (dans(mx, my, 10, friseY() - 6, 16, 16)) lecture = !lecture;
             tourne = dans(mx, my, 0, HAUT, width, vh);
         }

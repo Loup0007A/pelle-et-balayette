@@ -3,7 +3,9 @@ package com.pelleetbalayette.entite;
 import com.pelleetbalayette.PelleEtBalayette;
 import com.pelleetbalayette.item.Conteneurs;
 import com.pelleetbalayette.item.Floor;
+import com.pelleetbalayette.item.PelleItem;
 import com.pelleetbalayette.platform.Compat;
+import com.pelleetbalayette.platform.Reglages;
 import com.pelleetbalayette.sol.Sol;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -13,7 +15,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -46,8 +47,6 @@ public class RobotEntity extends Machine {
     private static final EntityDataAccessor<Byte> ETAT = SynchedEntityData.defineId(RobotEntity.class, EntityDataSerializers.BYTE);
 
     public static final int CAPACITE = 9;
-    /** Rayon d'action autour de la base. */
-    public static final double RAYON = 12;
 
     /** Trace pour les tests en jeu. */
     private static final boolean TRACE = Boolean.getBoolean("pelleetbalayette.selftest");
@@ -114,17 +113,36 @@ public class RobotEntity extends Machine {
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         if (teindre(this, player, hand)) return InteractionResult.SUCCESS;
+        ItemStack tenu = player.getItemInHand(hand);
         if (!level().isClientSide()) {
-            if (player.isShiftKeyDown()) {
+            if (tenu.getItem() instanceof PelleItem && !player.isShiftKeyDown()) {
+                transvaser(player, tenu);
+            } else if (player.isShiftKeyDown()) {
                 if (player.getAbilities().mayBuild) demonter(player);
             } else {
                 boolean marche = etat() == ARRET || etat() == PLEIN;
                 etat(marche ? MENAGE : ARRET);
                 playSound(marche ? PelleEtBalayette.SON_ROBOT_MARCHE.get() : PelleEtBalayette.SON_ROBOT_ARRET.get(), 0.6f, 1f);
-                Compat.overlay(player, Component.translatable("entity.pelle_et_balayette.robot." + (marche ? "marche" : "arret")));
+                Compat.overlay(player, Component.translatable("entity.pelle_et_balayette.robot." + (marche ? "marche" : "arret"), contenu().size(), CAPACITE));
             }
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** Vide le bac dans la pelle du joueur, sans démonter le robot. */
+    public void transvaser(Player player, ItemStack pelle) {
+        List<ItemStack> piles = contenu(), dedans = Compat.contents(pelle);
+        int pris = 0;
+        for (ItemStack pile : piles) pris += Conteneurs.ajouter(dedans, pile, PelleItem.CAPACITY);
+        if (pris == 0) {
+            Compat.overlay(player, Component.translatable("entity.pelle_et_balayette.robot." + (piles.isEmpty() ? "vide" : "pelle_pleine")));
+            return;
+        }
+        piles.removeIf(ItemStack::isEmpty);
+        contenu(piles);
+        Compat.setContents(pelle, dedans);
+        playSound(PelleEtBalayette.SON_PELLE.get(), 0.8f, 1f);
+        if (etat() == PLEIN && !plein()) etat(MENAGE);
     }
 
     // ── Le chat ──
@@ -139,7 +157,7 @@ public class RobotEntity extends Machine {
 
     /** Un chat debout dans les parages vient s'asseoir dessus, se fait promener une minute environ, puis descend. */
     private void chat(ServerLevel server) {
-        boolean roule = etat() == MENAGE || etat() == RETOUR;
+        boolean roule = tourne();
         if (getFirstPassenger() instanceof Cat cat) {
             cat.setInSittingPose(true);
             if (++balade % 40 == 0) {
@@ -148,7 +166,7 @@ public class RobotEntity extends Machine {
             if (!roule || balade > 1200 && getRandom().nextInt(200) == 0) cat.stopRiding();
             return;
         }
-        if (!roule || --sansChat > 0 || tickCount % 10 != 0) return;
+        if (!roule || --sansChat > 0 || tickCount % 10 != 0 || !Reglages.chats()) return;
         for (Cat cat : server.getEntitiesOfClass(Cat.class, getBoundingBox().inflate(6, 1.5, 6))) {
             // Un chat à qui on a dit « assis » reste où il est.
             if (cat.isPassenger() || cat.isOrderedToSit() || cat.isSleeping()) continue;
@@ -200,9 +218,7 @@ public class RobotEntity extends Machine {
         List<ItemStack> piles = contenu();
         if (piles.isEmpty()) return true;
         for (Direction dir : Direction.Plane.HORIZONTAL) {
-            Container cible = Conteneurs.a(level(), base.relative(dir));
-            if (cible == null) continue;
-            if (Conteneurs.vider(piles, cible)) {
+            if (Conteneurs.vider(piles, level(), base.relative(dir), dir.getOpposite())) {
                 contenu(piles);
                 playSound(PelleEtBalayette.SON_VIDER.get(), 0.7f, 1.1f);
             }
@@ -213,7 +229,7 @@ public class RobotEntity extends Machine {
 
     private boolean baseEquipee() {
         for (Direction dir : Direction.Plane.HORIZONTAL) {
-            if (Conteneurs.a(level(), base.relative(dir)) != null) return true;
+            if (Conteneurs.existe(level(), base.relative(dir), dir.getOpposite())) return true;
         }
         return false;
     }
@@ -225,6 +241,8 @@ public class RobotEntity extends Machine {
         private ItemEntity cible;
         private int recalcul, sansProgres, attente, oisif, retour;
         private double meilleure;
+        /** Nouvel essai de retour après un échec : sans bruit. */
+        private boolean relance;
         /** Objets inaccessibles, à ignorer jusqu'à cette heure de jeu. */
         private final Map<Integer, Long> ignores = new HashMap<>();
 
@@ -265,7 +283,13 @@ public class RobotEntity extends Machine {
                 case RETOUR -> retour(server);
                 case PLEIN -> {
                     getNavigation().stop();
-                    if (tickCount % 40 == 0 && distanceToSqr(centreBase()) < 2.5 && seVider()) etat(MENAGE);
+                    boolean chezLui = distanceToSqr(centreBase()) < 2.5;
+                    if (chezLui && tickCount % 40 == 0 && seVider()) etat(MENAGE);
+                    // Porte fermée, robot déplacé… : il retente de rentrer toutes les trente secondes.
+                    if (!chezLui && tickCount % 600 == 0) {
+                        rentrer();
+                        relance = true;
+                    }
                 }
                 default -> {}
             }
@@ -274,7 +298,7 @@ public class RobotEntity extends Machine {
         private void menage(ServerLevel server) {
             Vec3 devant = position();
             for (ItemEntity item : Floor.around(server, devant, 0.95)) {
-                if (!item.hasPickUpDelay() && !Compat.reserved(item)) aspirer(server, item);
+                if (!item.hasPickUpDelay() && Floor.visible(RobotEntity.this, item) && !Compat.reserved(item)) aspirer(server, item);
             }
             if (plein()) {
                 rentrer();
@@ -320,8 +344,9 @@ public class RobotEntity extends Machine {
             }
             if (getNavigation().isDone() && --attente <= 0) {
                 attente = 10 + getRandom().nextInt(30);
+                int rayon = Reglages.rayonRobot();
                 Vec3 vers = DefaultRandomPos.getPos(RobotEntity.this, 7, 2);
-                if (vers == null || vers.distanceToSqr(centreBase()) > RAYON * RAYON) vers = centreBase();
+                if (vers == null || vers.distanceToSqr(centreBase()) > (double) rayon * rayon) vers = centreBase();
                 getNavigation().moveTo(vers.x, vers.y, vers.z, 0.9);
             }
         }
@@ -329,12 +354,14 @@ public class RobotEntity extends Machine {
         private void chercher(ServerLevel server) {
             ignores.values().removeIf(t -> t < server.getGameTime());
             double best = Double.MAX_VALUE;
-            AABB zone = new AABB(base).inflate(RAYON, 3, RAYON);
+            int rayon = Reglages.rayonRobot();
+            AABB zone = new AABB(base).inflate(rayon, 3, rayon);
             for (ItemEntity item : server.getEntitiesOfClass(ItemEntity.class, zone)) {
-                if (!item.isAlive() || item.hasPickUpDelay() || Compat.reserved(item) || ignores.containsKey(item.getId())) continue;
-                if (item.getItem().getItem() instanceof com.pelleetbalayette.item.PelleItem || !item.getItem().getItem().canFitInsideContainerItems()) continue;
                 double d = distanceToSqr(item);
-                if (d < best) {
+                if (d >= best || !item.isAlive() || item.hasPickUpDelay() || ignores.containsKey(item.getId())) continue;
+                if (item.getItem().getItem() instanceof PelleItem || !item.getItem().getItem().canFitInsideContainerItems()) continue;
+                // En dernier : sur Forge, cette question coûte cher.
+                if (!Compat.reserved(item)) {
                     best = d;
                     cible = item;
                 }
@@ -347,6 +374,7 @@ public class RobotEntity extends Machine {
 
         private void rentrer() {
             etat(RETOUR);
+            relance = false;
             retour = sansProgres = 0;
             cible = null;
             recalcul = 0;
@@ -364,8 +392,8 @@ public class RobotEntity extends Machine {
                     playSound(PelleEtBalayette.SON_ROBOT_FINI.get(), 0.5f, 1f);
                     etat(MENAGE);
                     attente = 40;
-                } else if (plein() || !arrive) {
-                    playSound(PelleEtBalayette.SON_ROBOT_ARRET.get(), 0.5f, 1f);
+                } else if (plein()) {
+                    if (!relance) playSound(PelleEtBalayette.SON_ROBOT_ARRET.get(), 0.5f, 1f);
                     etat(PLEIN);
                 } else {
                     etat(MENAGE);
@@ -394,8 +422,13 @@ public class RobotEntity extends Machine {
     // ── Animation ──
 
     @Override
+    public boolean tourne() {
+        return etat() == MENAGE || etat() == RETOUR;
+    }
+
+    @Override
     protected void animer() {
-        boolean tourne = etat() == MENAGE || etat() == RETOUR;
+        boolean tourne = tourne();
         // Les brosses se lancent et s'arrêtent en douceur.
         regime += ((tourne ? 1 : 0) - regime) * 0.12f;
         brosseAvant = brosse;

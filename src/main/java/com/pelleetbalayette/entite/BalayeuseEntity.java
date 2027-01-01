@@ -13,6 +13,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -20,6 +21,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.HasCustomInventoryScreen;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -37,7 +39,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** La balayeuse autoportée : on la conduit, ses brosses avalent tout sur trois blocs de large. */
-public class BalayeuseEntity extends Machine {
+public class BalayeuseEntity extends Machine implements Container, HasCustomInventoryScreen {
 
     private static final EntityDataAccessor<Integer> DEGATS = SynchedEntityData.defineId(BalayeuseEntity.class, EntityDataSerializers.INT);
 
@@ -55,6 +57,7 @@ public class BalayeuseEntity extends Machine {
     private float allure;
     private Vec3 dernier = Vec3.ZERO;
     private double parcouru;
+    private int averti = -100;
 
     // Client
     public float roue, roueAvant, brosse, brosseAvant, braquage, braquageAvant, phare, phareAvant, regime, secousse;
@@ -94,8 +97,7 @@ public class BalayeuseEntity extends Machine {
         if (teindre(this, player, hand)) return InteractionResult.SUCCESS;
         if (!level().isClientSide()) {
             if (player.isShiftKeyDown()) {
-                player.openMenu(new SimpleMenuProvider((id, inv, p) -> ChestMenu.threeRows(id, inv, trappe),
-                    Component.translatable("entity.pelle_et_balayette.balayeuse")));
+                openCustomInventoryScreen(player);
             } else if (!isVehicle()) {
                 player.setYRot(getYRot());
                 player.startRiding(this);
@@ -103,6 +105,64 @@ public class BalayeuseEntity extends Machine {
             }
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** Aussi appelé par le jeu quand le conducteur appuie sur la touche d'inventaire. */
+    @Override
+    public void openCustomInventoryScreen(Player player) {
+        if (!level().isClientSide()) player.openMenu(new SimpleMenuProvider((id, inv, p) -> ChestMenu.threeRows(id, inv, trappe), getName()));
+    }
+
+    /** Le bac, pour les tuyaux des autres mods. */
+    public Container bac() {
+        return trappe;
+    }
+
+    // ── Bac visible du jeu : un entonnoir placé sous la machine garée le vide, comme un wagonnet à coffre ──
+
+    @Override
+    public int getContainerSize() {
+        return trappe.getContainerSize();
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return trappe.isEmpty();
+    }
+
+    @Override
+    public ItemStack getItem(int slot) {
+        return trappe.getItem(slot);
+    }
+
+    @Override
+    public ItemStack removeItem(int slot, int count) {
+        return trappe.removeItem(slot, count);
+    }
+
+    @Override
+    public ItemStack removeItemNoUpdate(int slot) {
+        return trappe.removeItemNoUpdate(slot);
+    }
+
+    @Override
+    public void setItem(int slot, ItemStack stack) {
+        trappe.setItem(slot, stack);
+    }
+
+    @Override
+    public void setChanged() {
+        trappe.setChanged();
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return trappe.stillValid(player);
+    }
+
+    @Override
+    public void clearContent() {
+        trappe.clearContent();
     }
 
     // ── Conduite ──
@@ -192,9 +252,15 @@ public class BalayeuseEntity extends Machine {
         Vec3 nez = position().add(f.scale(0.9));
         AABB zone = new AABB(nez.x - 1.5, getY() - 0.4, nez.z - 1.5, nez.x + 1.5, getY() + 0.9, nez.z + 1.5);
         for (ItemEntity item : server.getEntitiesOfClass(ItemEntity.class, zone)) {
-            if (!Floor.prenable(item, player)) continue;
+            if (!Floor.prenable(item, player, this)) continue;
             ItemStack stack = item.getItem().copy();
-            if (!Conteneurs.poser(trappe, stack)) continue;
+            if (!Conteneurs.poser(trappe, stack)) {
+                if (tickCount - averti > 60) {
+                    averti = tickCount;
+                    Compat.overlay(player, Component.translatable("entity.pelle_et_balayette.balayeuse.plein"));
+                }
+                continue;
+            }
             if (stack.isEmpty()) item.discard();
             else item.setItem(stack);
             playSound(SoundEvents.ITEM_PICKUP, 0.3f, 0.5f);
@@ -218,6 +284,11 @@ public class BalayeuseEntity extends Machine {
     }
 
     // ── Animation ──
+
+    @Override
+    public boolean tourne() {
+        return isVehicle();
+    }
 
     @Override
     protected void animer() {

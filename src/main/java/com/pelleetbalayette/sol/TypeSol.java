@@ -1,7 +1,11 @@
 package com.pelleetbalayette.sol;
 
 import com.pelleetbalayette.PelleEtBalayette;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -17,12 +21,15 @@ public enum TypeSol {
     /** Probabilité d'obtenir un mouton de poussière à chaque coup de balayette. */
     public final float chancePoussiere;
     public final Supplier<SoundEvent> son;
+    /** Étiquette « sols/… » : un pack de données ou un autre mod peut y ranger ses blocs. */
+    private final TagKey<Block> etiquette;
 
     private static final Map<SoundType, TypeSol> PAR_SON = new IdentityHashMap<>();
 
     TypeSol(float chance) {
         this.chancePoussiere = chance;
         this.son = PelleEtBalayette.son("balayer_" + name().toLowerCase(Locale.ROOT));
+        this.etiquette = TagKey.create(Registries.BLOCK, PelleEtBalayette.id("sols/" + name().toLowerCase(Locale.ROOT)));
     }
 
     /** Force l'enregistrement des sons au bon moment. */
@@ -48,6 +55,13 @@ public enum TypeSol {
     }
 
     public static TypeSol de(BlockState state) {
-        return PAR_SON.getOrDefault(state.getSoundType(), PIERRE);
+        for (TypeSol type : values()) if (state.is(type.etiquette)) return type;
+        TypeSol type = PAR_SON.get(state.getSoundType());
+        if (type != null) return type;
+        // Bloc d'un autre mod, avec son propre bruit de pas : l'outil qui le casse dit de quoi il est fait.
+        if (state.is(BlockTags.MINEABLE_WITH_AXE)) return BOIS;
+        if (state.is(BlockTags.MINEABLE_WITH_SHOVEL)) return TERRE;
+        if (state.is(BlockTags.MINEABLE_WITH_HOE)) return HERBE;
+        return PIERRE;
     }
 }

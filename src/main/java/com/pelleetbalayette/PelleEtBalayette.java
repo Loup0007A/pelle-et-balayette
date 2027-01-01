@@ -13,6 +13,7 @@ import com.pelleetbalayette.item.PelleItem;
 import com.pelleetbalayette.item.PoubelleItem;
 import com.pelleetbalayette.item.PoussiereItem;
 import com.pelleetbalayette.platform.Compat;
+import com.pelleetbalayette.platform.Reglages;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -21,6 +22,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -29,6 +31,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.DeferredRegister;
 //#if forge
@@ -77,15 +80,15 @@ public class PelleEtBalayette {
 
     // ── Objets ──
     public static final Supplier<Item> BALAYETTE =
-        ITEMS.register("balayette", () -> new BalayetteItem(Compat.sweepSpeed(Compat.properties("balayette").durability(384))));
+        ITEMS.register("balayette", () -> new BalayetteItem(Compat.outil(Compat.properties("balayette").durability(384), Items.WHEAT)));
     public static final Supplier<Item> PELLE =
         ITEMS.register("pelle", () -> new PelleItem(Compat.properties("pelle").stacksTo(1)));
     public static final Supplier<Item> LISSEUSE =
-        ITEMS.register("lisseuse", () -> new LisseuseItem(Compat.sweepSpeed(Compat.properties("lisseuse").durability(512))));
+        ITEMS.register("lisseuse", () -> new LisseuseItem(Compat.outil(Compat.properties("lisseuse").durability(512), Items.HONEYCOMB)));
     public static final Supplier<Item> POUBELLE_ITEM =
         ITEMS.register("poubelle", () -> new PoubelleItem(POUBELLE.get(), Compat.blockItemProperties("poubelle")));
     public static final Supplier<Item> ROBOT =
-        ITEMS.register("robot", () -> new MachineItem(Compat.properties("robot").stacksTo(1), "robot", "usage", "vide", "reprendre"));
+        ITEMS.register("robot", () -> new MachineItem(Compat.properties("robot").stacksTo(1), "robot", "usage", "vide", "pelle", "reprendre"));
     public static final Supplier<Item> BALAYEUSE =
         ITEMS.register("balayeuse", () -> new MachineItem(Compat.properties("balayeuse").stacksTo(1), "balayeuse", "usage", "coffre", "reprendre"));
     public static final Supplier<Item> POUSSIERE =
@@ -129,12 +132,21 @@ public class PelleEtBalayette {
     }
 
     //#if neoforge
-    //$$ public PelleEtBalayette(IEventBus modBus) {
+    //$$ public PelleEtBalayette(IEventBus modBus, net.neoforged.fml.ModContainer mod) {
     //$$     init(modBus);
+    //$$     modBus.addListener(Compat::capacites);
+    //$$     mod.registerConfig(ModConfig.Type.SERVER, Reglages.SERVEUR);
+    //$$     if (FMLEnvironment.dist.isClient()) {
+    //$$         mod.registerConfig(ModConfig.Type.CLIENT, Reglages.CLIENT);
+    //$$         com.pelleetbalayette.client.ClientInit.ecranReglages(mod);
+    //$$     }
     //$$ }
     //#else
     public PelleEtBalayette() {
         init(FMLJavaModLoadingContext.get().getModEventBus());
+        var mod = net.minecraftforge.fml.ModLoadingContext.get();
+        mod.registerConfig(ModConfig.Type.SERVER, Reglages.SERVEUR);
+        if (FMLEnvironment.dist.isClient()) mod.registerConfig(ModConfig.Type.CLIENT, Reglages.CLIENT);
     }
     //#endif
 

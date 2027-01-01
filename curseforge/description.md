@@ -26,8 +26,8 @@ Nine kinds of floor, each with its own sound, crumbs, dust and finds: seeds in t
 - **Dustpan**: scoops 9 stacks and empties into any container.
 - **Floor polisher**: 3 days without dust, and you walk a little faster.
 - **Trash can**: 27 slots, animated lid. Sneak + click empty-handed, twice, to throw it all away.
-- **Robot vacuum**: cleans up to 12 blocks around its base, then goes home to empty itself. Cats love it.
-- **Ride-on sweeper**: climb aboard and drive. It swallows everything 3 blocks wide.
+- **Robot vacuum**: cleans up to 12 blocks around its base, then goes home to empty itself. Click it with a dustpan to take what it found. Cats love it.
+- **Ride-on sweeper**: climb aboard and drive. It swallows everything 3 blocks wide. Park it over a hopper to empty it.
 
 ![Ride-on sweeper](https://raw.githubusercontent.com/Loup0007A/pelle-et-balayette/main/curseforge/screenshots/balayeuse.gif)
 
@@ -41,8 +41,8 @@ Hold the Forward key over any item to open its animated 3D manual. Rotate, pause
 
 ![Manual](https://raw.githubusercontent.com/Loup0007A/pelle-et-balayette/main/curseforge/screenshots/manuel.gif)
 
-**Also:** nine advancements, every recipe in the recipe book, English and French. Locked containers, spawn protection and adventure mode are respected.
+**Also:** nine advancements, every recipe in the recipe book, English and French. Locked containers, spawn protection and adventure mode are respected, and nothing grabs items through walls. Brush and polisher can be repaired and enchanted.
 
-**For modpacks:** finds are plain loot tables (`pelle_et_balayette:balayage/<floor>`), so data packs can change them.
+**For modpacks and servers:** dust, finds, dust bunnies, robot range, polish duration and cats are configurable per world. Finds are plain loot tables (`pelle_et_balayette:balayage/<floor>`), and block tags (`pelle_et_balayette:sols/<floor>`) decide how modded blocks sound when swept. The dustpan and robot empty into storage from other mods.
 
 Required on both server and client. Forge 1.20.1 and 1.21.1, NeoForge 1.21.1 and 26.3.

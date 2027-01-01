@@ -2,6 +2,7 @@ package com.pelleetbalayette.sol;
 
 import com.pelleetbalayette.PelleEtBalayette;
 import com.pelleetbalayette.platform.Compat;
+import com.pelleetbalayette.platform.Reglages;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -30,15 +31,12 @@ public record Sol(BlockPos pos, BlockState state, TypeSol type, boolean lisse) {
 
     /** Tire au sort un mouton de poussière. Un sol lissé n'en donne jamais. */
     public boolean poussiere(Level level, float facteur) {
-        return !lisse && level.getRandom().nextFloat() < type.chancePoussiere * facteur;
+        return !lisse && level.getRandom().nextFloat() < type.chancePoussiere * facteur * Reglages.poussiere();
     }
-
-    /** Chance de trouvaille par coup de balai. */
-    public static final float CHANCE_TROUVAILLE = 0.02f;
 
     /** Un petit trésor coincé dans ce sol : le plus souvent rien. La table dépend du type de sol (data/…/balayage). */
     public ItemStack trouvaille(ServerLevel level, Vec3 at, float facteur) {
-        if (lisse || level.getRandom().nextFloat() >= CHANCE_TROUVAILLE * facteur) return ItemStack.EMPTY;
+        if (lisse || level.getRandom().nextFloat() >= Reglages.trouvailles() * facteur) return ItemStack.EMPTY;
         ItemStack found = Compat.loot(level, "balayage/" + type.name().toLowerCase(java.util.Locale.ROOT));
         if (!found.isEmpty()) {
             level.playSound(null, at.x, at.y, at.z, PelleEtBalayette.SON_TROUVAILLE.get(), SoundSource.PLAYERS, 0.7f, 0.95f + level.getRandom().nextFloat() * 0.1f);

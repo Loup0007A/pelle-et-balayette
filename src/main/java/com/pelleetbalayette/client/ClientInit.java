@@ -27,8 +27,25 @@ public final class ClientInit {
         //#else
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(ClientEvents.class);
         //#endif
-        Machine.surApparition = m -> Minecraft.getInstance().getSoundManager().play(new MoteurSound(m));
+        Machine.ronron = ClientInit::ronron;
     }
+
+    /** Lance le bruit du moteur s'il manque : premier démarrage, ou sons rechargés par le jeu. */
+    private static void ronron(Machine m) {
+        var sons = Minecraft.getInstance().getSoundManager();
+        if (m.moteur instanceof MoteurSound s && !s.isStopped() && sons.isActive(s)) return;
+        MoteurSound s = new MoteurSound(m);
+        m.moteur = s;
+        sons.play(s);
+    }
+
+    //#if neoforge
+    //$$ /** Bouton « Configuration » dans la liste des mods. */
+    //$$ public static void ecranReglages(net.neoforged.fml.ModContainer mod) {
+    //$$     mod.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,
+    //$$         (c, precedent) -> new net.neoforged.neoforge.client.gui.ConfigurationScreen(c, precedent));
+    //$$ }
+    //#endif
 
     private static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(PelleEtBalayette.ROBOT_TYPE.get(), c -> new Renderers.DeMachine<>(c, 0.35f));

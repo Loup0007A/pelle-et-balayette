@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -115,11 +116,42 @@ public class PoubelleBlock extends BaseEntityBlock {
     }
     //#endif
 
-    //#if !mc26
+    //#if mc1201
+    //$$ /** Le nom donné à l'enclume suit la poubelle. */
+    //$$ @Override
+    //$$ public void setPlacedBy(Level level, BlockPos pos, BlockState state, net.minecraft.world.entity.LivingEntity placer, net.minecraft.world.item.ItemStack stack) {
+    //$$     if (stack.hasCustomHoverName() && level.getBlockEntity(pos) instanceof PoubelleBlockEntity poubelle) poubelle.setCustomName(stack.getHoverName());
+    //$$ }
+    //#endif
+
+    // ── Comparateur : mesure le remplissage ──
+
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    //#if mc26
+    //$$ @Override
+    //$$ protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction dir) {
+    //$$     return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
+    //$$ }
+    //$$
+    //$$ @Override
+    //$$ protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean moved) {
+    //$$     net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
+    //$$ }
+    //#else
+    @Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
+    }
+
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
         if (!state.is(next.getBlock()) && level.getBlockEntity(pos) instanceof PoubelleBlockEntity poubelle) {
             net.minecraft.world.Containers.dropContents(level, pos, poubelle);
+            level.updateNeighbourForOutputSignal(pos, this);
         }
         super.onRemove(state, level, pos, next, moved);
     }
