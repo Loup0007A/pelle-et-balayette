@@ -233,13 +233,13 @@ public final class ClientSelfTest {
 
         // Balayage continu sur de la laine : poussière
         step(2, () -> { select(0); commande("fill 5 -61 -7 11 -61 -1 red_wool"); commande("tp @s 8.5 -60 -5.5 0 35"); });
-        step(20, () -> mc().options.keyUse.setDown(true));
+        step(20, () -> { poussiereVue = false; mc().options.keyUse.setDown(true); });
         step(33, () -> shot("26_balayette_geste_a"));
         step(5, () -> shot("27_balayette_geste_b"));
         step(110, () -> {
             check(mc().player.isUsingItem(), "le balayage continue tant qu'on maintient le clic");
             mc().options.keyUse.setDown(false);
-            check(items().stream().anyMatch(e -> e.getItem().getItem() == PelleEtBalayette.POUSSIERE.get()), "poussière décollée de la laine");
+            check(poussiereVue, "poussière décollée de la laine");
             shot("28_poussiere");
         });
 
@@ -413,6 +413,8 @@ public final class ClientSelfTest {
     }
 
     private static boolean trouvaille;
+    /** Vue au moins une fois : un mouton sauvage a pu la manger avant la fin du balayage. */
+    private static boolean poussiereVue;
     private static int boules, perdu;
 
     private static int boules() {
@@ -471,6 +473,7 @@ public final class ClientSelfTest {
         }
         for (RobotEntity r : mc().level.getEntitiesOfClass(RobotEntity.class, mc().player.getBoundingBox().inflate(24))) robotHaut = Math.max(robotHaut, r.getY());
         if (mouton != null && !trouvaille) trouvaille = items().stream().anyMatch(e -> e.getItem().getItem() != PelleEtBalayette.POUSSIERE.get());
+        poussiereVue |= boules() > 0;
         Step next = STEPS.peek();
         if (next == null || ++waited < next.delay()) return;
         waited = 0;

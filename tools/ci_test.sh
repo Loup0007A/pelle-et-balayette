@@ -16,7 +16,7 @@ esac
 
 # ---- Serveur ----
 mkdir -p srv && cd srv
-curl -sSfL -o installer.jar "$INSTALLER" || { echo "installeur introuvable : $INSTALLER"; exit 1; }
+curl -sSfL --retry 6 --retry-delay 20 --retry-all-errors -o installer.jar "$INSTALLER" || { echo "installeur introuvable : $INSTALLER"; exit 1; }
 java -jar installer.jar --installServer . > installer.log 2>&1 || (tail -30 installer.log; exit 1)
 echo "eula=true" > eula.txt
 printf 'online-mode=false\nwhite-list=false\nenforce-whitelist=false\nspawn-protection=0\nlevel-type=minecraft\\:flat\ngenerate-structures=false\ngamemode=creative\nspawn-monsters=false\n' > server.properties
