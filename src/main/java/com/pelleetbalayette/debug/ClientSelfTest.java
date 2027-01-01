@@ -349,7 +349,7 @@ public final class ClientSelfTest {
             float cap = (float) Math.toDegrees(Math.atan2(-(robot.getX() - mc().player.getX()), robot.getZ() - mc().player.getZ()));
             look(cap, 25);
         });
-        step(3, () -> { shot("40_chat_sur_robot"); commande("kill @e[type=cat]"); });
+        step(3, () -> { shot("40_chat_sur_robot"); commande("kill @e[type=cat]"); commande("kill @e[type=pelle_et_balayette:mouton]"); });
 
         // Mascotte : poser, nourrir jusqu'à l'éternuement, teindre, reprendre
         step(5, () -> { commande("tp @s 0.5 -60 -4.5 180 35"); tenir("pelle_et_balayette:mouton"); });
@@ -366,7 +366,14 @@ public final class ClientSelfTest {
             commande("kill @e[type=item]");
             tenir("pelle_et_balayette:poussiere");
         });
-        for (int i = 0; i < MoutonEntity.REPAS + 5; i++) step(i == 0 ? 10 : 4, () -> { if (!trouvaille) toucher(mouton); });
+        for (int i = 0; i < MoutonEntity.REPAS + 5; i++) {
+            boolean premier = i == 0;
+            step(premier ? 10 : 4, () -> {
+                // Ce qui traînait avant le repas ne compte pas.
+                if (premier) trouvaille = false;
+                if (!trouvaille) toucher(mouton);
+            });
+        }
         step(6, () -> shot("41_mouton_eternue"));
         step(12, () -> {
             check(trouvaille, "il a éternué une trouvaille");
